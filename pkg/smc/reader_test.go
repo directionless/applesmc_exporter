@@ -25,14 +25,14 @@ func newScanned(t *testing.T, f *fakePort) *Reader {
 	return r
 }
 
-func near(a, b float64) bool { return math.Abs(a-b) < 0.005 }
+func near(a, b float64) bool { return math.Abs(a-b) < 0.0001 }
 
 func TestReadCached(t *testing.T) {
 	f := &fakePort{keys: powerKeys(t)}
 	r := newScanned(t, f)
 	for range 2 {
 		v, err := r.Read("PDTR", "flt")
-		if err != nil || !near(v, 31.11) {
+		if err != nil || !near(v, 31.1073) {
 			t.Fatalf("PDTR = %v, %v", v, err)
 		}
 	}
@@ -48,7 +48,7 @@ func TestReadStaleCacheRescans(t *testing.T) {
 	k := f.keys
 	f.keys = []fakeKey{k[0], k[2], k[3], k[1]}
 	v, err := r.Read("PDTR", "flt")
-	if err != nil || !near(v, 31.11) {
+	if err != nil || !near(v, 31.1073) {
 		t.Fatalf("PDTR = %v, %v", v, err)
 	}
 	if f.counts != 2 {
@@ -61,7 +61,7 @@ func TestReadStaleIndexPastEnd(t *testing.T) {
 	r := newScanned(t, f)
 	f.keys = []fakeKey{f.keys[2]} // fewer keys: PSTR's cached index 2 is now invalid
 	v, err := r.Read("PSTR", "sp87")
-	if err != nil || !near(v, 26.79) {
+	if err != nil || !near(v, 26.7891) {
 		t.Fatalf("PSTR = %v, %v", v, err)
 	}
 }

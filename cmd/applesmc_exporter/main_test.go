@@ -5,6 +5,8 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -72,5 +74,46 @@ func TestVersionFlag(t *testing.T) {
 	}
 	if !strings.Contains(errOut.String(), name+" dev") {
 		t.Errorf("usage lacks the version:\n%s", errOut.String())
+	}
+}
+
+func TestRunMissingSMC(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "nope")
+	for _, args := range [][]string{{"-smc-path", path}, {"-smc-path", path, "-dump"}} {
+		var out, errOut bytes.Buffer
+		if code := run(args, &out, &errOut); code != 1 {
+			t.Errorf("%v: exit %d, want 1", args, code)
+		}
+		if !strings.Contains(errOut.String(), path) {
+			t.Errorf("%v: stderr doesn't name the path:\n%s", args, errOut.String())
+		}
+	}
+}
+
+// A one-key SMC: a temp dir is enough when there's only index 0.
+func fakeSMC(t *testing.T) string {
+	t.Helper()
+	dir := t.TempDir()
+	for name, content := range map[string][]byte{
+		"key_count":         []byte("1\n"),
+		"key_at_index":      []byte("0\n"),
+		"key_at_index_name": []byte("PDTR\n"),
+		"key_at_index_type": []byte("flt \n"),
+		"key_at_index_data": {0xd0, 0xdb, 0xf8, 0x41},
+	} {
+		if err := os.WriteFile(filepath.Join(dir, name), content, 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return dir
+}
+
+func TestDumpFormat(t *testing.T) {
+	var out, errOut bytes.Buffer
+	if code := run([]string{"-smc-path", fakeSMC(t), "-dump"}, &out, &errOut); code != 0 {
+		t.Fatalf("exit %d: %s", code, errOut.String())
+	}
+	if want := "0\tPDTR\tflt\t4\td0dbf841\t31.1073\n"; out.String() != want {
+		t.Errorf("dump = %q, want %q", out.String(), want)
 	}
 }

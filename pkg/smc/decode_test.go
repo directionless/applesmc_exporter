@@ -22,9 +22,9 @@ func TestDecode(t *testing.T) {
 		want      float64
 	}{
 		// Sample bytes read from macbook1-3 on 2026-12-09.
-		{"flt", "d0dbf841", 31.11}, // PDTR
-		{"sp87", "0d65", 26.79},    // PSTR
-		{"flt", "000080bf", -1},    // negatives
+		{"flt", "d0dbf841", 31.1073}, // PDTR
+		{"sp87", "0d65", 26.7891},    // PSTR
+		{"flt", "000080bf", -1},      // negatives
 		{"sp87", "ff80", -1},
 		{"sp78", "5f00", 95},
 		{"sp78", "ff00", -1},
@@ -39,7 +39,7 @@ func TestDecode(t *testing.T) {
 			t.Errorf("%s %s: %v", c.typ, c.data, err)
 			continue
 		}
-		if math.Abs(got-c.want) > 0.005 {
+		if math.Abs(got-c.want) > 0.0001 {
 			t.Errorf("%s %s = %v, want %v", c.typ, c.data, got, c.want)
 		}
 	}

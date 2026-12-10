@@ -10,18 +10,24 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
+	"math"
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"syscall"
 	"time"
 
+	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"github.com/prometheus/common/version"
 
 	"github.com/directionless/applesmc_exporter/pkg/buildinfo"
+	"github.com/directionless/applesmc_exporter/pkg/collector"
 	"github.com/directionless/applesmc_exporter/pkg/debuglog"
+	"github.com/directionless/applesmc_exporter/pkg/keys"
 	_ "github.com/directionless/applesmc_exporter/pkg/metrics" // registers service_build_info
+	"github.com/directionless/applesmc_exporter/pkg/smc"
 )
 
 const name = "applesmc_exporter"
@@ -35,6 +41,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet(name, flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	listen := fs.String("listen", ":9111", "address to listen on")
+	smcPath := fs.String("smc-path", smc.DefaultDir, "the applesmc device's sysfs directory")
+	dump := fs.Bool("dump", false, "print every SMC key (index, name, type, length, hex data, decoded value) and exit")
 	showVersion := fs.Bool("version", false, "print the version and exit")
 	debug := fs.Bool("debug", false, "log every HTTP request and response, headers included (not for production)")
 	fs.Usage = func() {
@@ -52,8 +60,30 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 0
 	}
 
+	if _, err := os.Stat(*smcPath); err != nil {
+		fmt.Fprintf(stderr, "no applesmc at %s: %v (an Intel Mac with the applesmc module loaded?)\n", *smcPath, err)
+		return 1
+	}
+	reader := smc.NewReader(smc.Sysfs{Dir: *smcPath})
+	if *dump {
+		if err := dumpKeys(reader, stdout); err != nil {
+			fmt.Fprintf(stderr, "reading the SMC at %s: %v (writing key_at_index needs root)\n", *smcPath, err)
+			return 1
+		}
+		return 0
+	}
+
 	logger := newLogger(stderr, *debug)
 	slog.SetDefault(logger)
+	// Warm the name -> index cache, so the first scrape doesn't pay for a
+	// full scan, and fail now rather than serve nothing.
+	start := time.Now()
+	if err := reader.Scan(); err != nil {
+		fmt.Fprintf(stderr, "scanning the SMC at %s: %v (writing key_at_index needs root)\n", *smcPath, err)
+		return 1
+	}
+	slog.Info("scanned the SMC", "path", *smcPath, "took", time.Since(start).Round(time.Millisecond))
+	prometheus.MustRegister(collector.New(reader, keys.All, logger))
 	srv := &http.Server{
 		Addr:              *listen,
 		Handler:           handler(logger, *debug),
@@ -79,6 +109,28 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	return 0
+}
+
+// dumpKeys writes every SMC key, one per line, tab-separated: index, name,
+// type, length, data in hex, and the decoded value when the type has a
+// decoder (or the error, when reading the key failed).
+func dumpKeys(r *smc.Reader, w io.Writer) error {
+	var werr error
+	err := r.Dump(func(e smc.Entry) {
+		value := ""
+		if e.Err != nil {
+			value = "error: " + e.Err.Error()
+		} else if v, err := smc.Decode(e.Type, e.Data); err == nil {
+			value = strconv.FormatFloat(math.Round(v*1e4)/1e4, 'f', -1, 64)
+		}
+		if _, err := fmt.Fprintf(w, "%d\t%s\t%s\t%d\t%x\t%s\n", e.Index, e.Name, e.Type, len(e.Data), e.Data, value); err != nil && werr == nil {
+			werr = err
+		}
+	})
+	if err != nil {
+		return err
+	}
+	return werr
 }
 
 func newLogger(w io.Writer, debug bool) *slog.Logger {
