@@ -113,9 +113,26 @@ Confirmed here:
   contract, not measurements** (ID0R about 1.4 A), non-zero only on the charger's
   port and zeroed about 1 s before VD0R drops at unplug. `D?in/is/im/ii/if/ih` are
   the adapter's name/serial/maker/model/fw/hw strings (on all four ports).
-- Port map, charger moved through every port: `D1` / `AC-W`=1 bottom
-  left, `D2` bottom right, `D3` top left, `D4` top right. **`AC-W` = -1 on
-  battery.** `ACEN` 1 on AC, 0 on battery.
+- Port map: **in doubt**. The first pass (one adapter through every port)
+  read `D1` bottom left, `D2` bottom right, `D3` top left, `D4` top right.
+  A later pass with 140W "top right" and 61W "bottom right" read `D3` and
+  `D4`. The ioreg tree has two USB-C controllers (one per side on this
+  model, hence the right side's lower bandwidth) with two ports each, which
+  fits D1/D2 on one side and D3/D4 on the other, so the first map is
+  probably the wrong one. Redo: one adapter, one port at a time, called out
+  as it happens. **`AC-W` = -1 on battery.** `ACEN` 1 on AC, 0 on battery.
+- Two adapters (140W on D3, 61W on D4): each port's `D?VR`/`D?IR` shows its
+  own adapter's offer (D4: 20000 / 3000), in use or not. **`AC-W` picks the
+  bigger one**: unplug the 140W and AC-W goes 3 → 4 within a second; plug
+  it back and AC-W returns to 3 (D3 offers 3000 for a second, then 4700).
+  `D?LR` is the port's state: 0 in use, 2 attached but not in use (D4 with
+  both in), 1 nothing; after the 140W came back, D4 read 0 too, so
+  maybe 0 just means "sourcing" and 2 something else. `AC-p` 0 with one
+  adapter, 2 with two, 3 after the replug: unknown.
+- The `D?in/is/...` strings are the adapter in use, copied to all four
+  ports (all said 140W with the 61W also in). ioreg's AdapterDetails is
+  also not live: it said 140W / 94 W throughout, including the 25 s when
+  only the 61W was attached.
 - `AC-I` is a counter, not the adapter current (4301 → 4351 over the run,
   stepping at each plug event; macbook1's 110 → 121 fits). The 4301 vs
   4300 mA match was a coincidence.
