@@ -30,7 +30,9 @@ applesmc_exporter -version
 - `-smc-path`: the applesmc device's sysfs directory.
 - `-dump`: print every SMC key, tab-separated: index, name, type, length,
   data in hex, and the decoded value when the type has a decoder. For
-  finding out what a machine has.
+  finding out what a machine has. A running exporter moves the driver's
+  selected index too: rows it disturbs show `error: key_at_index moved`,
+  so stop the service first for a clean dump.
 - `-debug`: log every HTTP request in full.
 
 At startup it scans every key once, to learn where each one is, and exits

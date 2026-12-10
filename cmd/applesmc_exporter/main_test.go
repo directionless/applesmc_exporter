@@ -117,3 +117,17 @@ func TestDumpFormat(t *testing.T) {
 		t.Errorf("dump = %q, want %q", out.String(), want)
 	}
 }
+
+func TestDumpSmallValue(t *testing.T) {
+	dir := fakeSMC(t)
+	if err := os.WriteFile(filepath.Join(dir, "key_at_index_data"), []byte{0x82, 0xa8, 0xfb, 0x37}, 0o600); err != nil { // 3e-05
+		t.Fatal(err)
+	}
+	var out, errOut bytes.Buffer
+	if code := run([]string{"-smc-path", dir, "-dump"}, &out, &errOut); code != 0 {
+		t.Fatalf("exit %d: %s", code, errOut.String())
+	}
+	if !strings.HasSuffix(out.String(), "\t3e-05\n") {
+		t.Errorf("dump = %q, want the value 3e-05, not rounded to 0", out.String())
+	}
+}

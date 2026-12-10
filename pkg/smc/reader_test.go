@@ -119,3 +119,33 @@ func TestDump(t *testing.T) {
 		}
 	}
 }
+
+type deniedPort struct{ fakePort }
+
+func (d *deniedPort) Select(int) error { return errors.New("permission denied") }
+
+func TestDumpNotRoot(t *testing.T) {
+	r := NewReader(&deniedPort{fakePort{keys: powerKeys(t)}})
+	rows := 0
+	if err := r.Dump(func(Entry) { rows++ }); err == nil {
+		t.Error("Dump with no write access to key_at_index: no error")
+	}
+	if rows != 0 {
+		t.Errorf("%d rows printed before failing, want 0", rows)
+	}
+}
+
+func TestDumpMovedIndex(t *testing.T) {
+	f := &fakePort{keys: powerKeys(t)}
+	r := NewReader(f)
+	f.onData = func() { f.selected = 0 } // a running exporter selects another key
+	var got []Entry
+	if err := r.Dump(func(e Entry) { got = append(got, e) }); err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range got[1:] { // index 0 is where the other writer points, so it reads fine
+		if !errors.Is(e.Err, ErrMoved) {
+			t.Errorf("entry %d (%s): err %v, want ErrMoved", e.Index, e.Name, e.Err)
+		}
+	}
+}

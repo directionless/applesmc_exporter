@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"io"
 	"log/slog"
-	"math"
 	"net/http"
 	"os"
 	"os/signal"
@@ -121,7 +120,7 @@ func dumpKeys(r *smc.Reader, w io.Writer) error {
 		if e.Err != nil {
 			value = "error: " + e.Err.Error()
 		} else if v, err := smc.Decode(e.Type, e.Data); err == nil {
-			value = strconv.FormatFloat(math.Round(v*1e4)/1e4, 'f', -1, 64)
+			value = strconv.FormatFloat(v, 'g', 6, 64) // 6 significant digits: small values stay visible
 		}
 		if _, err := fmt.Fprintf(w, "%d\t%s\t%s\t%d\t%x\t%s\n", e.Index, e.Name, e.Type, len(e.Data), e.Data, value); err != nil && werr == nil {
 			werr = err

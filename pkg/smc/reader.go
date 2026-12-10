@@ -136,13 +136,21 @@ type Entry struct {
 }
 
 // Dump reads every key, in index order, and calls fn for each, holding the
-// lock throughout.
+// lock throughout. It fails before calling fn if it can't select a key at
+// all (not root). An entry whose index another writer moved mid-read (a
+// running exporter, say) gets ErrMoved, so its data isn't shown under the
+// wrong name.
 func (r *Reader) Dump(fn func(Entry)) error {
 	r.mu.Lock()
 	defer r.mu.Unlock()
 	n, err := r.port.Count()
 	if err != nil {
 		return fmt.Errorf("key count: %w", err)
+	}
+	if n > 0 {
+		if err := r.port.Select(0); err != nil {
+			return fmt.Errorf("select 0: %w", err)
+		}
 	}
 	for i := range n {
 		e := Entry{Index: i}
@@ -155,6 +163,9 @@ func (r *Reader) Dump(fn func(Entry)) error {
 		}
 		if e.Err == nil {
 			e.Data, e.Err = r.port.Data()
+		}
+		if e.Err == nil {
+			e.Err = r.checkName(e.Name)
 		}
 		fn(e)
 	}
