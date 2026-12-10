@@ -53,8 +53,10 @@ hooks:
 build:
 	$(GOBUILD) -o $(BINARY) $(PKG)
 
+# The race detector needs cgo on Linux (not on macOS), and cgo is off above
+# for the static release builds, so turn it back on for the tests only.
 test:
-	go test -race ./...
+	CGO_ENABLED=1 go test -race ./...
 
 lint:
 	@command -v golangci-lint >/dev/null || { echo "golangci-lint not found: brew install golangci-lint"; exit 1; }
