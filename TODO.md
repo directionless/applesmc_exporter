@@ -153,10 +153,55 @@ Confirmed here:
   power_supply already.
 - `DT0A/B/C` = 80/85/115 constant: thresholds, not readings.
 
+Names: iStat's MacBookPro13,2 section (VirtualSMC Docs/iStat.txt) agrees
+with every power finding above: PC0R "CPU Highside (PBUS)", PCPT "CPU
+Package Total", PCPC "CPU Package Core", PCPG "CPU Package GPU", PPBR
+"Battery (BMON)", VP0R "PBus", VCAC "CPU IA Core", VCGC "Intel GPU",
+PD0R "USBC/MPM Input". For 14,3 it names PDTR "DC In", PPBR "Battery
+Current", IPBR "PBus", PC0R "CPU Computing Highside", TG0P "GPU Proximity"
+and TG0D "Radeon GPU Die" (14,3 has a Radeon; 13,2 has no TG* keys).
+
+GPU and thermal run (2026-12-10, 13,2): phases idle / 4×`yes` / idle /
+Metal compute loop (GPU 99% busy) / idle / both / idle, 90 s each, 1 Hz,
+powermetrics alongside. Steady values (last 20 s of each phase):
+
+| key | idle | CPU | GPU | both | reading |
+|---|---|---|---|---|---|
+| PCPT | 1.99 | 16.15 | 6.79 | 21.48 | = powermetrics package 2.18 / 16.02 / 6.80 / 21.43 W |
+| PCPC | 1.13 | 13.03 | 1.25 | 12.98 | cores: blind to GPU load |
+| PCPG | 0.10 | 0.10 | 4.54 | 5.12 | GPU: blind to CPU load |
+| PC0R | 2.73 | 18.67 | 8.33 | 25.15 | CPU+GPU input, about 1.15-1.25 × PCPT |
+| VCGC | 0.04 | 0.03 | 0.78 | 0.76 | GPU volts |
+| VCAC | 0.62 | 1.03 | 0.77 | 1.03 | CPU core volts |
+| TC0F | 49.9 | 75.2 | 52.4 | 83.5 | = powermetrics "CPU die temperature" 49.7 / 75.4 / 52.4 / 83.6 (corr 0.999) |
+| TC0E | 48.1 | 72.5 | 50.1 | 81.3 | the same, about 2 °C lower (corr 0.998) |
+| TC1C/TC2C | 42 | 73 | 48 | 82 | per-core; TCMX/TCXC about their max |
+| TCGC | 43.3 | 63.6 | 50.6 | 73.2 | GPU (on die: heats with the CPU too) |
+| TCSA | 39.4 | 65.4 | 45.6 | 74.0 | system agent |
+| TPCD | 39.1 | 58.4 | 45.0 | 66.1 | chipset die; follows the CPU (Skylake-U has it on package) |
+| TC0P | 40.5 | 57.1 | 45.8 | 64.3 | CPU proximity: about 2/3 of a step in about 45 s, against a few s on the die |
+| TM0P | 39.7 | 49.0 | 42.6 | 53.3 | memory proximity, slow (about 55 s) |
+| Th1H / Th2H | 39.0 | 49.4 / 45.5 | 40.9 / 42.0 | 52.5 / 49.7 | fin stacks right / left |
+| TaRC / TaLC | 29.1 / 31.3 | 30.6 / 31.6 | | 30.7 / 31.9 | airflow right / left: barely move |
+| F0Ac / F1Ac | 0 | 0 | 0 | 758 / 815 | fans (fpe2 rpm); only came on with both loads; powermetrics "Fan" 803 |
+
+Also: TH0A/B/C (SSD, NAND) +1-2 °C; TH0a/b/c copy them; TH0R/TH0F = them
+- 80. TB0T = TB2T ≈ TBXT (battery, drifts with charge state, not load);
+TB1T flat. Ts0P/Ts1P (palm rest) flat; Ts0S/Ts1S +1-1.5 slowly. TA0V flat
+15.9 (a constant, not ambient). TW0P, TSDV, TH0x = -127: no sensor.
+TCMc 0 at rest, 58-69 under CPU load only: unknown. TCFC (ui16) 32 → 27.5
+→ 23.5 as load rises: unknown, maybe a cooling budget.
+
+For the homelab dashboard: TC0P is a proximity sensor (slow, reads about 9-19
+°C under the die), not the die; TC0F/TC0E are the die temperature as macOS
+reports it, if 14,3 has them. TG0P is the Radeon's proximity sensor on 14,3
+(no counterpart here). Which keys are the dashboard's "Left side" /
+"Right side"? TaLC/TaRC (airflow) and Th2H/Th1H (fin stacks) are both
+left/right pairs and behave very differently.
+
 Still open:
 
 - PPBR's 1.7 W on the charger with a full battery.
-- GPU load for PCPG (or do it on a host against RAPL).
 - Everything above on 14,3: PCPT/PCPC/PCPG against RAPL needs no hands;
   battery and port checks follow the same recipe (record at 1 Hz, act,
   read the transitions).
