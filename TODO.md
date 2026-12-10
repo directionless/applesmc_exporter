@@ -123,8 +123,13 @@ Confirmed here:
   for about a second after each attach 2320 / 11020 or 1424 / 6764 (ACPW/ACIC =
   4.75 V both times: the USB 5 V stage before PD), then 2904 / 55176 =
   2904 × `D?VM` 19000. The same steady numbers as macbook1-b with another
-  charger and model, so the steady value is a platform limit, not the
-  adapter's.
+  charger and model, and with Apple's 140W adapter (contract `D3VR` 20000 /
+  `D3IR` 4700 = ioreg AdapterDetails 20 V / 4.7 A, 94 W), so the steady
+  value is the laptop's limit, not the adapter's. Open: whether an adapter
+  offering less than 2904 mA (a 30W or 45W) lowers it.
+- With the 140W adapter, battery full: ioreg Amperage -164 mA (about 2 W
+  out of the battery) while `B0AC` read 0 and PPBR 1.75 W. A lead on
+  PPBR's on-charger value, not yet a match (earlier ioreg said 0).
 - Battery: `B0AV` = ioreg Voltage, `B0FC` = MaxCapacity, `B0RM` =
   CurrentCapacity, `B0DC` = DesignCapacity, `B0CT` = CycleCount. All in
   power_supply already.
