@@ -27,7 +27,11 @@ applesmc_exporter -version
 ```
 
 - `-listen`: address for `/metrics` and `/healthz` (default `:9111`).
-- `-smc-path`: the applesmc device's sysfs directory.
+- `-smc-path`: the applesmc device's sysfs directory. Empty means the
+  platform's own service: on macOS (built with cgo, as `make build` does
+  there) that's AppleSMC through IOKit, needs no root, and is the default.
+  That's how keys get checked against macOS's own labelled numbers
+  (`powermetrics`, `ioreg`); see TODO.md.
 - `-dump`: print every SMC key, tab-separated: index, name, type, length,
   data in hex, and the decoded value when the type has a decoder. For
   finding out what a machine has. A running exporter moves the driver's

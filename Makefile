@@ -50,8 +50,12 @@ help:
 hooks:
 	git config core.hooksPath .githooks
 
+# On macOS the SMC is read through IOKit, which needs cgo, for building
+# and for linting that code.
+HOST_CGO := $(if $(filter Darwin,$(shell uname -s)),1,0)
+
 build:
-	$(GOBUILD) -o $(BINARY) $(PKG)
+	CGO_ENABLED=$(HOST_CGO) $(GOBUILD) -o $(BINARY) $(PKG)
 
 # The race detector needs cgo on Linux (not on macOS), and cgo is off above
 # for the static release builds, so turn it back on for the tests only.
@@ -62,7 +66,7 @@ lint:
 	@command -v golangci-lint >/dev/null || { echo "golangci-lint not found: brew install golangci-lint"; exit 1; }
 	@v=$$(golangci-lint version --short); [ "$$v" = "$(GOLANGCI_LINT_VERSION)" ] || \
 		echo "warning: golangci-lint $$v here, CI uses $(GOLANGCI_LINT_VERSION)"
-	golangci-lint run ./...
+	CGO_ENABLED=$(HOST_CGO) golangci-lint run ./...
 	go mod tidy -diff
 
 guard:

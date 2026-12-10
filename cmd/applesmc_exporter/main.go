@@ -1,6 +1,6 @@
 // Command applesmc_exporter serves Apple SMC power readings from Intel Macs
-// running Linux as Prometheus metrics, read through the applesmc driver's
-// raw key interface in sysfs.
+// as Prometheus metrics: on Linux through the applesmc driver's raw key
+// interface in sysfs, on macOS through the AppleSMC IOKit service.
 package main
 
 import (
@@ -40,7 +40,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet(name, flag.ContinueOnError)
 	fs.SetOutput(stderr)
 	listen := fs.String("listen", ":9111", "address to listen on")
-	smcPath := fs.String("smc-path", smc.DefaultDir, "the applesmc device's sysfs directory")
+	smcPath := fs.String("smc-path", defaultSMCPath, "the applesmc device's sysfs directory; empty for macOS's AppleSMC service (the default there)")
 	dump := fs.Bool("dump", false, "print every SMC key (index, name, type, length, hex data, decoded value) and exit")
 	showVersion := fs.Bool("version", false, "print the version and exit")
 	debug := fs.Bool("debug", false, "log every HTTP request and response, headers included (not for production)")
@@ -59,14 +59,16 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 0
 	}
 
-	if _, err := os.Stat(*smcPath); err != nil {
-		fmt.Fprintf(stderr, "no applesmc at %s: %v (an Intel Mac with the applesmc module loaded?)\n", *smcPath, err)
+	port, closer, hint, err := openPort(*smcPath)
+	if err != nil {
+		fmt.Fprintln(stderr, err)
 		return 1
 	}
-	reader := smc.NewReader(smc.Sysfs{Dir: *smcPath})
+	defer func() { _ = closer.Close() }() // read-only; nothing to lose
+	reader := smc.NewReader(port)
 	if *dump {
 		if err := dumpKeys(reader, stdout); err != nil {
-			fmt.Fprintf(stderr, "reading the SMC at %s: %v (writing key_at_index needs root)\n", *smcPath, err)
+			fmt.Fprintf(stderr, "reading the SMC: %v (%s)\n", err, hint)
 			return 1
 		}
 		return 0
@@ -78,10 +80,10 @@ func run(args []string, stdout, stderr io.Writer) int {
 	// full scan, and fail now rather than serve nothing.
 	start := time.Now()
 	if err := reader.Scan(); err != nil {
-		fmt.Fprintf(stderr, "scanning the SMC at %s: %v (writing key_at_index needs root)\n", *smcPath, err)
+		fmt.Fprintf(stderr, "scanning the SMC: %v (%s)\n", err, hint)
 		return 1
 	}
-	slog.Info("scanned the SMC", "path", *smcPath, "took", time.Since(start).Round(time.Millisecond))
+	slog.Info("scanned the SMC", "took", time.Since(start).Round(time.Millisecond))
 	prometheus.MustRegister(collector.New(reader, keys.All, logger))
 	srv := &http.Server{
 		Addr:              *listen,
@@ -108,6 +110,19 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	return 0
+}
+
+// openPort opens the SMC: the applesmc sysfs directory at path, or with an
+// empty path the platform's own service (macOS's AppleSMC). hint follows
+// read errors: their usual cause.
+func openPort(path string) (smc.Port, io.Closer, string, error) {
+	if path == "" {
+		return openNative()
+	}
+	if _, err := os.Stat(path); err != nil {
+		return nil, nil, "", fmt.Errorf("no applesmc at %s: %w (an Intel Mac with the applesmc module loaded?)", path, err)
+	}
+	return smc.Sysfs{Dir: path}, io.NopCloser(nil), "writing key_at_index needs root", nil
 }
 
 // dumpKeys writes every SMC key, one per line, tab-separated: index, name,
