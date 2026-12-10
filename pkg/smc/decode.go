@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"strconv"
 )
 
 var (
@@ -37,10 +38,39 @@ var decoders = map[string]decoder{
 	"si16": {2, func(b []byte) float64 { return float64(int16(binary.BigEndian.Uint16(b))) }},
 }
 
+// fixedPoint decodes the rest of the 16-bit fixed-point family by its
+// name: "fp" unsigned, "sp" signed (sign bit included in the 16), then X
+// integer and Y fraction bits as hex digits: fpe2 (fan rpm) is 14.2, fp1f
+// is 1.15, sp4b is 4.11. For -dump.
+func fixedPoint(typ string) (decoder, bool) {
+	if len(typ) != 4 || (typ[:2] != "fp" && typ[:2] != "sp") {
+		return decoder{}, false
+	}
+	x, xerr := strconv.ParseUint(typ[2:3], 16, 8)
+	y, yerr := strconv.ParseUint(typ[3:4], 16, 8)
+	signed := typ[0] == 's'
+	bits := x + y
+	if signed {
+		bits++
+	}
+	if xerr != nil || yerr != nil || bits != 16 {
+		return decoder{}, false
+	}
+	scale := float64(uint32(1) << y)
+	raw := decoders["ui16"].decode
+	if signed {
+		raw = decoders["si16"].decode
+	}
+	return decoder{2, func(b []byte) float64 { return raw(b) / scale }}, true
+}
+
 // Decode turns a key's raw bytes into a number, by the key's type. It
 // doesn't reject NaN or infinities; Reader.Read does.
 func Decode(typ string, b []byte) (float64, error) {
 	d, ok := decoders[typ]
+	if !ok {
+		d, ok = fixedPoint(typ)
+	}
 	if !ok {
 		return 0, fmt.Errorf("%w: %q", ErrUnknownType, typ)
 	}
