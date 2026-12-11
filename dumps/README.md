@@ -14,3 +14,8 @@ blanked with `scripts/redact-dump`; nothing else is changed.
   voltage and temperature keys, raw bytes, next to the RAPL energy
   counters, at 1 Hz while stepping CPU load). The hosts were Kubernetes
   nodes in service, so idle includes their pods.
+- `mbp13_2-battery-2026-12-11.tsv` and `.events`: the 13,2 on macOS at
+  1 Hz, decoded values, a unix-ms column first; the 76 of 231 recorded keys
+  that changed. On battery from 89%, a brightness and disk sweep, plugged
+  in at 86%, not charging (Optimized Battery Charging) until "Charge to
+  Full Now", then charging. `.events` has the unix time of each step.

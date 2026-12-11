@@ -126,6 +126,7 @@ Checked:
 - 2026-12-10, MacBookPro13,2 on macOS (sp78 there): on the charger with the battery idle it equals DC in (PD0R, that model's PDTR) one second later (correlation 0.973 at a 1 s lag, 0.92 at none), as "Delayed 1 Second" says
 - 2026-12-10, MacBookPro13,2: on battery it stays up while DC in drops to about 0, and matches the battery's discharge power (PPBR, and B0AV × B0AC within 1-2%)
 - 2026-12-11, macbook1-4: on the charger with the battery full, within 0.2 W of PDTR at every load step from 22 to 64 W
+- 2026-12-11, MacBookPro13,2 charging from 86%: PSTR 10.2 W + the battery's charge power (B0AP, = B0AV × B0AC) 15.2 W = 97.7% of DC in (26.0 W): what the system draws, charging excluded
 
 Not yet checked:
 
@@ -240,9 +241,17 @@ they aren't understood well enough:
   (`/sys/class/powercap/intel-rapl:0`, `:0:0`), within 0.16 W on all four
   hosts; node-exporter's rapl collector reads those. `PCPG` is the
   integrated GPU's share (checked on the 13,2 under GPU load).
-- `PPBR` = `VP0R` × `IPBR` is the battery's discharge power on battery
-  (13,2). On the charger with the battery full it reads a steady 1.4-4.7 W
-  that nothing else explains, so it isn't exported yet.
+- `PPBR` = `VP0R` × `IPBR` follows the battery's discharge on battery
+  (13,2), about 0.4-1.2 W above it, but on the charger it stays at a steady
+  1.4-4.7 W (by host) whether the battery is full or charging at 15 W.
+  Not battery power; unexplained, so not exported.
+- Battery (13,2, charging from 86%): `B0AP` (flt) is battery power in
+  watts, positive charging and negative discharging, = `B0AV` × `B0AC`
+  (mV, signed mA). `CHBI` is the charge current asked for (mA), `CHNC` /
+  `BNCR` the reason it isn't charging (24 when Optimized Battery Charging
+  held it; ioreg's NotChargingReason), `BQCC` counts charge passed (mAh).
+  On the charger, `PSTR` excludes charging: `PSTR` + `B0AP` = 97.7% of DC
+  in. Linux's power_supply has battery power and current already.
 - `TC0F` is the CPU die temperature macOS reports (`powermetrics`,
   correlation 0.999); `TC0P` is a slow proximity sensor, 9-19 °C below the
   die. Temperatures and fans come through hwmon already; the fan labels

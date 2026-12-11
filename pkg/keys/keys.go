@@ -76,6 +76,7 @@ var All = []Key{
 			"2026-12-10, MacBookPro13,2 on macOS (sp78 there): on the charger with the battery idle it equals DC in (PD0R, that model's PDTR) one second later (correlation 0.973 at a 1 s lag, 0.92 at none), as \"Delayed 1 Second\" says",
 			"2026-12-10, MacBookPro13,2: on battery it stays up while DC in drops to about 0, and matches the battery's discharge power (PPBR, and B0AV × B0AC within 1-2%)",
 			"2026-12-11, macbook1-4: on the charger with the battery full, within 0.2 W of PDTR at every load step from 22 to 64 W",
+			"2026-12-11, MacBookPro13,2 charging from 86%: PSTR 10.2 W + the battery's charge power (B0AP, = B0AV × B0AC) 15.2 W = 97.7% of DC in (26.0 W): what the system draws, charging excluded",
 		},
 		Unchecked: []string{
 			"Accuracy against a power meter.",

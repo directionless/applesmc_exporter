@@ -1,0 +1,15 @@
+1796996035 unplugged
+1796996088 sweep start, brightness 0.575195
+1796996118 brightness 0
+1796996158 brightness 1
+1796996198 brightness 0.575195
+1796996228 disk write
+1796996269 disk idle
+1796996299 disk read
+1796996339 disk idle
+1796996369 sweep end
+1796996542 plugged in (user message), D4 bottom right
+1796996862 charging seen in ioreg
+1796997278 user clicked Charge to Full Now
+1796997278 waitchg done
+1796997317 stop
