@@ -131,3 +131,42 @@ func TestDumpSmallValue(t *testing.T) {
 		t.Errorf("dump = %q, want the value 3e-05, not rounded to 0", out.String())
 	}
 }
+
+func TestSample(t *testing.T) {
+	dir := fakeSMC(t)
+	for _, args := range [][]string{
+		{"-smc-path", dir, "-sample", "1ms", "-count", "2"},
+		{"-smc-path", dir, "-sample", "1ms", "-count", "2", "PDTR"},
+	} {
+		var out, errOut bytes.Buffer
+		if code := run(args, &out, &errOut); code != 0 {
+			t.Fatalf("%v: exit %d: %s", args, code, errOut.String())
+		}
+		lines := strings.Split(strings.TrimSuffix(out.String(), "\n"), "\n")
+		if len(lines) != 3 || lines[0] != "ms\tPDTR" {
+			t.Fatalf("%v: %q", args, out.String())
+		}
+		for _, l := range lines[1:] {
+			if !strings.HasSuffix(l, "\t31.1073") {
+				t.Errorf("%v: row %q, want the value 31.1073", args, l)
+			}
+		}
+	}
+}
+
+func TestSampleUnknownKey(t *testing.T) {
+	var out, errOut bytes.Buffer
+	if code := run([]string{"-smc-path", fakeSMC(t), "-sample", "1ms", "-count", "1", "NOPE"}, &out, &errOut); code != 1 {
+		t.Errorf("exit %d, want 1", code)
+	}
+	if !strings.Contains(errOut.String(), "NOPE") {
+		t.Errorf("stderr doesn't name the key:\n%s", errOut.String())
+	}
+}
+
+func TestKeysWithoutSample(t *testing.T) {
+	var out, errOut bytes.Buffer
+	if code := run([]string{"-smc-path", fakeSMC(t), "PDTR"}, &out, &errOut); code != 2 {
+		t.Errorf("exit %d, want 2", code)
+	}
+}

@@ -42,10 +42,12 @@ func run(args []string, stdout, stderr io.Writer) int {
 	listen := fs.String("listen", ":9111", "address to listen on")
 	smcPath := fs.String("smc-path", defaultSMCPath, "the applesmc device's sysfs directory; empty for macOS's AppleSMC service (the default there)")
 	dump := fs.Bool("dump", false, "print every SMC key (index, name, type, length, hex data, decoded value) and exit")
+	sample := fs.Duration("sample", 0, "read the keys named after the flags (default: every key that decodes) at this interval, printing a TSV row each time, instead of serving")
+	count := fs.Int("count", 0, "with -sample: stop after this many rows (0: until interrupted)")
 	showVersion := fs.Bool("version", false, "print the version and exit")
 	debug := fs.Bool("debug", false, "log every HTTP request and response, headers included (not for production)")
 	fs.Usage = func() {
-		fmt.Fprintf(stderr, "%s\n\nUsage: %s [flags]\n\n", buildinfo.String(name), name)
+		fmt.Fprintf(stderr, "%s\n\nUsage: %s [flags]\n       %s -sample INTERVAL [-count N] [flags] [KEY ...]\n\n", buildinfo.String(name), name, name)
 		fs.PrintDefaults()
 	}
 	if err := fs.Parse(args); err != nil {
@@ -72,6 +74,19 @@ func run(args []string, stdout, stderr io.Writer) int {
 			return 1
 		}
 		return 0
+	}
+	if *sample > 0 {
+		ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+		defer stop()
+		if err := sampleKeys(ctx, reader, fs.Args(), *sample, *count, stdout); err != nil {
+			fmt.Fprintf(stderr, "sampling the SMC: %v (%s)\n", err, hint)
+			return 1
+		}
+		return 0
+	}
+	if fs.NArg() > 0 {
+		fmt.Fprintf(stderr, "unexpected arguments %q: key names go with -sample\n", fs.Args())
+		return 2
 	}
 
 	logger := newLogger(stderr, *debug)
