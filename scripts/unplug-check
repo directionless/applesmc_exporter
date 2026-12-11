@@ -54,7 +54,7 @@ done
 
 ev() { echo "$(date +%s) $*" >> "$OUT.events"; say "$*"; }
 : > "$OUT.events"
-ev "start: $(cat /sys/class/dmi/id/product_name 2>/dev/null), charger ${ac##*/}, battery ${bat##*/} $(pct)%, keys:$keys"
+ev "start: $(cat /sys/class/dmi/id/product_name 2>/dev/null), power ${ac##*/}, battery ${bat##*/} $(pct)%, keys:$keys"
 "$EXPORTER" -sample 1s $keys > "$OUT.tsv" &
 sampler=$!
 fields="online status capacity energy_now power_now voltage_now current_now charge_now"

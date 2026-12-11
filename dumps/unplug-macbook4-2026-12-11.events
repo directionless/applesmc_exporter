@@ -1,0 +1,6 @@
+1797006542 start: MacBookPro11,5, power ADP1, battery BAT0 84%, keys: PDTR VD0R ID0R PSTR PPBR IPBR VP0R PC0R PCPT B0AP B0AC B0AV IBAC BPII B0RM B0FC CHBI BNCR ACIC ACPW ACEN
+1797006602 prompt: UNPLUG THE CHARGER NOW
+1797006638 unplugged (power_supply online 0), battery 84%
+1797006939 prompt: PLUG THE CHARGER BACK IN NOW (battery 83%)
+1797006951 plugged in (power_supply online 1), battery 83%
+1797007071 done, battery 83%

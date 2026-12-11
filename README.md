@@ -111,10 +111,10 @@ Checked:
 
 - 2026-12-09, macbook1-3: type flt (little-endian float32)
 - 2026-12-09, macbook1-3: VD0R × ID0R matches PDTR (macbook1: 19.124 V × 1.418 A = 27.1 W against PDTR 27.03 W; 19.172 V × 1.472 A = 28.2 W against 28.29 W)
+- 2026-12-11, macbook1-4 (13,3, 14,3, 11,5), 5 minutes unplugged: 0 on battery on all four, back to 22-30 W on the charger
 
 Not yet checked:
 
-- On battery on 14,3: on 13,2 it drops to about 0 within a second.
 - Accuracy against a USB-C power meter.
 
 ### `PSTR`: total power the system draws
@@ -133,12 +133,13 @@ Checked:
 - 2026-12-10, MacBookPro13,2 on macOS (sp78 there): on the charger with the battery idle it equals DC in (PD0R, that model's PDTR) one second later (correlation 0.973 at a 1 s lag, 0.92 at none), as "Delayed 1 Second" says
 - 2026-12-10, MacBookPro13,2: on battery it stays up while DC in drops to about 0, and matches the battery's discharge power (PPBR, and B0AV × B0AC within 1-2%)
 - 2026-12-11, macbook1-4: on the charger with the battery full, within 0.2 W of PDTR at every load step from 22 to 64 W
+- 2026-12-11, macbook1-4, 5 minutes unplugged: stays up on battery (22.5-27.6 W) and equals the battery's discharge, B0AV × B0AC (= power_supply's voltage × current), within 0.1 W on all four
 - 2026-12-11, MacBookPro13,2 charging from 86%: PSTR 10.2 W + the battery's charge power (B0AP, = B0AV × B0AC) 15.2 W = 97.7% of DC in (26.0 W): what the system draws, charging excluded
 
 Not yet checked:
 
 - Accuracy against a power meter.
-- On battery on 14,3 (checked on 13,2 only).
+- While charging on the hosts (checked on 13,2 only).
 
 ### `VD0R`: voltage in from the charger
 
@@ -152,10 +153,10 @@ Checked:
 - 2026-12-09, macbook1-3: type flt (little-endian float32)
 - 2026-12-09, macbook1-3: VD0R × ID0R matches PDTR (macbook1: 19.124 V × 1.418 A = 27.1 W against PDTR 27.03 W; 19.172 V × 1.472 A = 28.2 W against 28.29 W)
 - 2026-12-09, macbook1: 19.1 V, inside the charger port's USB-PD voltage range (D2VM-D2VX 18.7-21 V, D3VM-D3VX 19-21 V)
+- 2026-12-11, macbook1-4, 5 minutes unplugged: 0 on battery on all four (0.00007 V on the 11,5)
 
 Not yet checked:
 
-- On battery on 14,3: on 13,2 it drops to about 0 within a second.
 - Accuracy against a USB-C power meter.
 
 ### `ID0R`: current in from the charger
@@ -170,10 +171,10 @@ Checked:
 
 - 2026-12-09, macbook1-3: type flt (little-endian float32)
 - 2026-12-09, macbook1-3: VD0R × ID0R matches PDTR (macbook1: 19.124 V × 1.418 A = 27.1 W against PDTR 27.03 W; 19.172 V × 1.472 A = 28.2 W against 28.29 W)
+- 2026-12-11, macbook1-4, 5 minutes unplugged: 0.0001-0.003 A on battery
 
 Not yet checked:
 
-- On battery on 14,3: on 13,2 it drops to about 0 within a second.
 - Accuracy against a USB-C power meter.
 
 ### `PC0R`: power into the CPU package's regulators
@@ -230,9 +231,9 @@ Where the evidence comes from. The raw readings are in [`dumps/`](dumps/).
 
 | Host | Model | OS | What ran |
 |---|---|---|---|
-| macbook1 | MacBookPro13,3 (15", 2016) | Proxmox, Linux | the exporter, `-dump`, charger moved between ports, `rapl-check` |
-| macbook2, macbook3 | MacBookPro14,3 (15", 2017) | Proxmox, Linux | the exporter, `-dump`, `rapl-check` |
-| macbook4 | MacBookPro11,5 (15", mid 2015) | Proxmox, Linux | `rapl-check` |
+| macbook1 | MacBookPro13,3 (15", 2016) | Proxmox, Linux | the exporter, `-dump`, charger moved between ports, `rapl-check`, `unplug-check` |
+| macbook2, macbook3 | MacBookPro14,3 (15", 2017) | Proxmox, Linux | the exporter, `-dump`, `rapl-check`, `unplug-check` |
+| macbook4 | MacBookPro11,5 (15", mid 2015) | Proxmox, Linux | `rapl-check`, `unplug-check` |
 | (a spare) | MacBookPro13,2 (13", 2016) | macOS 12.7.6 | `-dump`, keys against `powermetrics` and `ioreg` under CPU, GPU and charger changes, four adapters (45-140 W) in each port, discharge and charging, USB devices, a heat pack, sleep; every key classified in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md) |
 
 The same key can have a different type on another model (`PSTR` is `sp87`
@@ -249,17 +250,20 @@ known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
   (`/sys/class/powercap/intel-rapl:0`, `:0:0`), within 0.16 W on all four
   hosts; node-exporter's rapl collector reads those. `PCPG` is the
   integrated GPU's share (checked on the 13,2 under GPU load).
-- `PPBR` = `VP0R` × `IPBR` follows the battery's discharge on battery
-  (13,2), about 0.4-1.2 W above it, but on the charger it stays at a steady
-  1.4-4.7 W (by host) whether the battery is full or charging at 15 W.
-  Not battery power; unexplained, so not exported.
+- `PPBR` = `VP0R` × `IPBR` is the battery's discharge plus 0.4-1.4 W on
+  battery (the 13,2 and all four hosts), and a steady 1.4-4.7 W (by host)
+  on the charger, whether the battery is full or charging at 15 W. Not
+  battery power; unexplained, so not exported.
 - Battery (13,2, charging from 86%): `B0AP` (flt) is battery power in
   watts, positive charging and negative discharging, = `B0AV` × `B0AC`
   (mV, signed mA). `CHBI` is the charge current asked for (mA), `CHNC` /
   `BNCR` the reason it isn't charging (24 when Optimized Battery Charging
   held it; ioreg's NotChargingReason), `BQCC` counts charge passed (mAh).
   On the charger, `PSTR` excludes charging: `PSTR` + `B0AP` = 97.7% of DC
-  in. Linux's power_supply has battery power and current already.
+  in. On the hosts `B0AC`, `B0AV` and `B0RM` equal power_supply's
+  current, voltage and charge exactly (unplugged, 2026-12-11), so
+  node-exporter has them already; `B0AP` matches their product on the
+  14,3 and 13,3 but runs 1.2 W low on the 11,5.
 - `TC0F` is the CPU die temperature macOS reports (`powermetrics`,
   correlation 0.999); `TC0P` is a slow proximity sensor, 9-19 °C below the
   die. Temperatures and fans come through hwmon already; the fan labels

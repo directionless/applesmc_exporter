@@ -54,9 +54,9 @@ var All = []Key{
 		Checks: []string{
 			"2026-12-09, macbook1-3: type flt (little-endian float32)",
 			dcInCheck,
+			"2026-12-11, macbook1-4 (13,3, 14,3, 11,5), 5 minutes unplugged: 0 on battery on all four, back to 22-30 W on the charger",
 		},
 		Unchecked: []string{
-			"On battery on 14,3: on 13,2 it drops to about 0 within a second.",
 			"Accuracy against a USB-C power meter.",
 		},
 	},
@@ -76,11 +76,12 @@ var All = []Key{
 			"2026-12-10, MacBookPro13,2 on macOS (sp78 there): on the charger with the battery idle it equals DC in (PD0R, that model's PDTR) one second later (correlation 0.973 at a 1 s lag, 0.92 at none), as \"Delayed 1 Second\" says",
 			"2026-12-10, MacBookPro13,2: on battery it stays up while DC in drops to about 0, and matches the battery's discharge power (PPBR, and B0AV × B0AC within 1-2%)",
 			"2026-12-11, macbook1-4: on the charger with the battery full, within 0.2 W of PDTR at every load step from 22 to 64 W",
+			"2026-12-11, macbook1-4, 5 minutes unplugged: stays up on battery (22.5-27.6 W) and equals the battery's discharge, B0AV × B0AC (= power_supply's voltage × current), within 0.1 W on all four",
 			"2026-12-11, MacBookPro13,2 charging from 86%: PSTR 10.2 W + the battery's charge power (B0AP, = B0AV × B0AC) 15.2 W = 97.7% of DC in (26.0 W): what the system draws, charging excluded",
 		},
 		Unchecked: []string{
 			"Accuracy against a power meter.",
-			"On battery on 14,3 (checked on 13,2 only).",
+			"While charging on the hosts (checked on 13,2 only).",
 		},
 	},
 	{
@@ -95,9 +96,9 @@ var All = []Key{
 			"2026-12-09, macbook1-3: type flt (little-endian float32)",
 			dcInCheck,
 			"2026-12-09, macbook1: 19.1 V, inside the charger port's USB-PD voltage range (D2VM-D2VX 18.7-21 V, D3VM-D3VX 19-21 V)",
+			"2026-12-11, macbook1-4, 5 minutes unplugged: 0 on battery on all four (0.00007 V on the 11,5)",
 		},
 		Unchecked: []string{
-			"On battery on 14,3: on 13,2 it drops to about 0 within a second.",
 			"Accuracy against a USB-C power meter.",
 		},
 	},
@@ -113,9 +114,9 @@ var All = []Key{
 		Checks: []string{
 			"2026-12-09, macbook1-3: type flt (little-endian float32)",
 			dcInCheck,
+			"2026-12-11, macbook1-4, 5 minutes unplugged: 0.0001-0.003 A on battery",
 		},
 		Unchecked: []string{
-			"On battery on 14,3: on 13,2 it drops to about 0 within a second.",
 			"Accuracy against a USB-C power meter.",
 		},
 	},
