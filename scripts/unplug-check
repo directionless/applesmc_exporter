@@ -29,11 +29,21 @@ say() { echo "unplug-check: $*" >&2; }
 if pgrep -f '(^|/)applesmc_exporter( |$)' >/dev/null; then
 	die "applesmc_exporter is running; stop it first (systemctl stop applesmc_exporter)"
 fi
-ac=$(grep -l '^Mains$' /sys/class/power_supply/*/type 2>/dev/null | head -1 | xargs -r dirname)
-bat=$(grep -l '^Battery$' /sys/class/power_supply/*/type 2>/dev/null | head -1 | xargs -r dirname)
-[ -n "$ac" ] && [ -n "$bat" ] || die "no Mains and Battery under /sys/class/power_supply"
+# The machine's own supplies: a "Battery" may also be an attached device's
+# (apple_mfi_fastcharge, scope Device, no capacity), so skip those.
+ac="" bat=""
+for p in /sys/class/power_supply/*; do
+	[ "$(cat "$p/scope" 2>/dev/null)" = Device ] && continue
+	case "$(cat "$p/type" 2>/dev/null)" in
+	Mains) [ -n "$ac" ] || ac=$p ;;
+	Battery) [ -n "$bat" ] || { [ -r "$p/capacity" ] && bat=$p; } ;;
+	esac
+done
+[ -n "$ac" ] || die "no Mains supply under /sys/class/power_supply"
+[ -n "$bat" ] || die "no system battery with a capacity under /sys/class/power_supply"
 online() { cat "$ac/online"; }
 pct() { cat "$bat/capacity"; }
+case "$(pct)" in '' | *[!0-9]*) die "can't read the charge from $bat/capacity" ;; esac
 [ "$(online)" = 1 ] || die "start on the charger"
 
 have=$("$EXPORTER" -dump | cut -f2)
@@ -44,7 +54,7 @@ done
 
 ev() { echo "$(date +%s) $*" >> "$OUT.events"; say "$*"; }
 : > "$OUT.events"
-ev "start: $(cat /sys/class/dmi/id/product_name 2>/dev/null), battery $(pct)%, keys:$keys"
+ev "start: $(cat /sys/class/dmi/id/product_name 2>/dev/null), charger ${ac##*/}, battery ${bat##*/} $(pct)%, keys:$keys"
 "$EXPORTER" -sample 1s $keys > "$OUT.tsv" &
 sampler=$!
 fields="online status capacity energy_now power_now voltage_now current_now charge_now"
