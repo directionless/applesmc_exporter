@@ -1,0 +1,911 @@
+0	#KEY	ui32	4	0000038f	911
+1	$Adr	hex_	4	00000300	
+2	$Num	ui8	1	01	1
+3	+LKS	flag	1	01	
+4	AC-A	flag	1	00	
+5	AC-D	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+6	AC-E	flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+7	AC-I	ui16	2	00f7	247
+8	AC-N	ui8	1	04	4
+9	AC-R	ui8	1	00	0
+10	AC-U	flag	1	00	
+11	AC-V	hex_	4	00059200	
+12	AC-W	si8	1	02	2
+13	AC-h	ui8	1	14	20
+14	AC-l	ui8	1	01	1
+15	AC-p	ui8	1	02	2
+16	AC-s	ui16	2	0000	0
+17	AC-t	ui16	2	0001	1
+18	ACDI	ui16	2	0b58	2904
+19	ACEN	ui8	1	01	1
+20	ACFP	flag	1	00	
+21	ACIC	ui16	2	0b58	2904
+22	ACIN	flag	1	00	
+23	ACLM	ui16	2	1058	4184
+24	ACPW	ui32	4	0000d788	55176
+25	ACVM	flag	1	01	
+26	ADC0	ui16	2	008e	142
+27	ADC1	ui16	2	0ba4	2980
+28	ADC2	ui16	2	0016	22
+29	ADC3	ui16	2	0153	339
+30	ADC4	ui16	2	0e25	3621
+31	ADC5	ui16	2	06eb	1771
+32	ADC6	ui16	2	000b	11
+33	ADC7	ui16	2	000a	10
+34	ADC8	ui16	2	03d8	984
+35	ADC9	ui16	2	0214	532
+36	ADCa	ui16	2	0009	9
+37	ADCb	ui16	2	0448	1096
+38	ADCc	ui16	2	0067	103
+39	ADCd	ui16	2	000e	14
+40	ADCe	ui16	2	0000	0
+41	ADCf	ui16	2	0008	8
+42	ADCg	ui16	2	0094	148
+43	ADCh	ui16	2	004b	75
+44	ADCi	ui16	2	0007	7
+45	ADCj	ui16	2	04d5	1237
+46	ADCk	ui16	2	0604	1540
+47	ADCl	ui16	2	0002	2
+48	ADCm	ui16	2	0006	6
+49	ADCn	ui16	2	0009	9
+50	ADSC	hex_	1	33	
+51	ATCT	ui32	4	00000000	0
+52	ATPS	ui8	1	03	3
+53	ATVB	ui8	1	03	3
+54	AUPO	ui8	1	00	0
+55	AUWT	ui16	2	0226	550
+56	B0AC	si16	2	0000	0
+57	B0AP	flt	4	00000000	0
+58	B0AV	ui16	2	3225	12837
+59	B0Al	ui16	2	ffff	65535
+60	B0Am	ui8	1	10	16
+61	B0Ar	ui8	1	00	0
+62	B0As	ui8	1	00	0
+63	B0At	ui16	2	0960	2400
+64	B0Au	ui16	2	0960	2400
+65	B0BI	hex_	1	11	
+66	B0CI	hex_	2	3925	
+67	B0CT	ui16	2	010b	267
+68	B0DC	ui16	2	1a0d	6669
+69	B0FC	ui16	2	181a	6170
+70	B0FG	hex_	2	40e0	
+71	B0LI	ui16	2	1580	5504
+72	B0OS	hex_	2	e443	
+73	B0PS	hex_	2	0000	
+74	B0R1	hex_	32	0055004c004c0053005f006f005f006a00790083009100a200d6014c01f00340	
+75	B0R2	hex_	32	0000004c004c005d006500710064006c007b00760076007d0098012701630220	
+76	B0R3	hex_	32	005500510051005b0065006f006e00720084009c00aa00a400d0012701cf02bd	
+77	B0RI	ui16	2	0000	0
+78	B0RM	ui16	2	1796	6038
+79	B0RS	ui16	2	00c8	200
+80	B0RV	ui16	2	32fa	13050
+81	B0St	hex_	2	40e0	
+82	B0TF	ui16	2	ffff	65535
+83	BALG	ui8	1	00	0
+84	BATP	flag	1	00	
+85	BBAD	flag	1	00	
+86	BBIF	ui8	1	0a	10
+87	BBIN	flag	1	01	
+88	BC1V	ui16	2	10b7	4279
+89	BC2V	ui16	2	10b8	4280
+90	BC3V	ui16	2	10b6	4278
+91	BCLM	ui8	1	64	100
+92	BCMV	ui16	2	10b8	4280
+93	BDD1	ui8	1	03	3
+94	BDD2	ui8	1	03	3
+95	BDD3	ui8	1	03	3
+96	BDVT	hex_	1	00	
+97	BEMB	flag	1	01	
+98	BFCT	ui16	2	0041	65
+99	BFLO	ui8	1	0d	13
+100	BFWC	ui16	2	dd13	56595
+101	BIMX	ui16	2	4dcf	19919
+102	BIPD	ui16	2	0000	0
+103	BITV	ui16	2	0000	0
+104	BL0A	hex_	32	007c31e9034ab97c0048650a000000000aa2021e0280e467b240000000000000	
+105	BL0B	hex_	32	01b30049110f0a2432fa1f11156fe2bf1a9ce01bea14e87a00f9000c19080017	
+106	BLPT	hex_	20	0101041a13893138000000000000000000000000	
+107	BLTA	si16	2	f900	-1792
+108	BLTO	ui32	4	90c10000	2.42857e+09
+109	BLTP	hex_	16	d4080000ed3b00002505000000000000	
+110	BNCM	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+111	BNCR	ui8	1	04	4
+112	BNum	ui8	1	01	1
+113	BPII	sp78	2	0000	0
+114	BPIT	sp78	2	0c20	12.125
+115	BQCC	si16	2	ffe4	-28
+116	BQD1	ui16	2	0280	640
+117	BQD2	ui16	2	0270	624
+118	BQD3	ui16	2	0288	648
+119	BQX1	ui16	2	1abb	6843
+120	BQX2	ui16	2	1acb	6859
+121	BQX3	ui16	2	1aba	6842
+122	BROS	ui16	2	0050	80
+123	BRSC	ui16	2	0062	98
+124	BRTC	ui8	1	16	22
+125	BRTE	ui8	1	00	0
+126	BRTG	ui8	1	00	0
+127	BRTH	si8	1	01	1
+128	BRTI	ui8	1	00	0
+129	BRTM	si8	1	05	5
+130	BRTP	ui16	2	0000	0
+131	BSAC	hex_	1	33	
+132	BSIn	hex_	1	42	
+133	BTFU	flag	1	00	
+134	BTIL	ui16	2	0168	360
+135	BTTI	ui8	1	03	3
+136	BTVI	ui8	1	04	4
+137	BTVR	ui8	1	01	1
+138	BTVS	fp1f	2	799b	0.950043
+139	BTVT	ui8	1	01	1
+140	BVVC	ui32	4	00000000	0
+141	BVVL	ui16	2	fe10	65040
+142	BVVM	ui16	2	fe10	65040
+143	BWLM	ui8	1	00	0
+144	Bvt0	Flag	1	01	
+145	Bvt1	ui32	4	85c10000	2.24402e+09
+146	Bvt2	flt	4	ee78993e	0.299751
+147	Bvt3	flt	4	cdcccc3d	0.1
+148	Bvt4	flt	4	00000000	0
+149	Bvt5	flt	4	00000000	0
+150	Bvt6	flt	4	00000000	0
+151	Bvt7	flt	4	33338b40	4.35
+152	Bvt8	flt	4	33338b40	4.35
+153	Bvt9	Flag	1	00	
+154	Bvta	hex_	16	d4080000ed3b00001a05000000000000	
+155	Bvtb	ui32	4	00000000	0
+156	Bvtc	Flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+157	Bvtd	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+158	Bvte	ui8*	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+159	Bvtf	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+160	Bvtg	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+161	Bvth	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+162	Bvti	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+163	Bvtj	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+164	Bvtk	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+165	Bvtl	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+166	Bvtm	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+167	Bvtn	flt	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+168	Bvto	ui8*	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+169	Bvtp	ui8*	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+170	C2HD	hex_	4	00000000	
+171	C2HP	hex_	2	0000	
+172	C2TD	ch8*	32	0000000000000000000000000000000000000000000000000000000000000000	
+173	C2TM	ch8*	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+174	C2TP	hex_	1	00	
+175	CH0B	hex_	1	00	
+176	CHBI	ui16	2	0000	0
+177	CHBV	ui16	2	32fa	13050
+178	CHGC	ui16	2	b88a	47242
+179	CHGD	flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+180	CHGI	ui16	2	0000	0
+181	CHGV	ui16	2	32f8	13048
+182	CHII	ui16	2	05ac	1452
+183	CHIM	flag	1	01	
+184	CHIT	ui16	2	0000	0
+185	CHNC	ui8	1	04	4
+186	CLKT	ui32	4	00006342	25410
+187	CLSD	ui16	2	0000	0
+188	CLWK	ui16	2	ffff	65535
+189	CPL1	sp87	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+190	CPL2	sp87	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+191	CPL3	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+192	CPL4	sp87	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+193	CPPL	sp87	2	1680	45
+194	CPTX	sp78	2	6400	100
+195	CRCA	hex_	4	6c1641aa	
+196	CRCB	hex_	4	a0178b87	
+197	CRCC	hex_	4	bd69d08d	
+198	CRCF	hex_	4	d3f039e3	
+199	CRCK	hex_	4	00000000	
+200	CRCR	hex_	4	39cfaa08	
+201	CRCS	hex_	4	66881f9e	
+202	CRCU	hex_	4	6ad09f3c	
+203	CRCa	hex_	4	6c1641aa	
+204	CRCb	hex_	4	a0178b87	
+205	CRCc	hex_	4	bd69d08d	
+206	CRCr	hex_	4	39cfaa08	
+207	CRCs	hex_	4	66881f9e	
+208	CRCu	hex_	4	6ad09f3c	
+209	D1CA	ui16	2	0009	9
+210	D1CD	ui16	2	0008	8
+211	D1CR	ui16	2	0007	7
+212	D1Cd	hex_	14	0000000000000000000000000000	
+213	D1IC	ui16	2	ffff	65535
+214	D1IR	ui16	2	0000	0
+215	D1JA	ui32	4	00003a98	15000
+216	D1JB	ui32	4	00003a98	15000
+217	D1JD	{jst	17	00001d4c00001d4c3a983a983a98000001	
+218	D1JR	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+219	D1JS	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+220	D1LR	ui8	1	01	1
+221	D1VC	ui16	2	0000	0
+222	D1VM	ui16	2	0000	0
+223	D1VR	ui16	2	0000	0
+224	D1VX	ui16	2	0000	0
+225	D1if	ch8*	12	303130343030383400000000	
+226	D1ih	ch8*	12	312e30000000000000000000	
+227	D1ii	ch8*	32	3078373031390000000000000000000000000000000000000000000000000000	
+228	D1im	ch8*	32	4170706c6520496e632e00000000000000000000000000000000000000000000	
+229	D1in	ch8*	32	31343057205553422d4320506f77657220416461707465720000000000000000	
+230	D1is	ch8*	32	0000000000000000000000000000000000000000000000000000000000000000	redacted
+231	D2CA	ui16	2	000e	14
+232	D2CD	ui16	2	000d	13
+233	D2CR	ui16	2	000f	15
+234	D2Cd	hex_	14	0000000000000000000000000000	
+235	D2IC	ui16	2	ffff	65535
+236	D2IR	ui16	2	0bb8	3000
+237	D2JA	ui32	4	00001d4c	7500
+238	D2JB	ui32	4	00001d4c	7500
+239	D2JD	{jst	17	00001d4c00001d4c1d4c1d4c1d4c000000	
+240	D2JR	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+241	D2JS	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+242	D2LR	ui8	1	00	0
+243	D2VC	ui16	2	0000	0
+244	D2VM	ui16	2	4a38	19000
+245	D2VR	ui16	2	4e20	20000
+246	D2VX	ui16	2	5208	21000
+247	D2if	ch8*	12	303130343030383400000000	
+248	D2ih	ch8*	12	312e30000000000000000000	
+249	D2ii	ch8*	32	3078373031390000000000000000000000000000000000000000000000000000	
+250	D2im	ch8*	32	4170706c6520496e632e00000000000000000000000000000000000000000000	
+251	D2in	ch8*	32	31343057205553422d4320506f77657220416461707465720000000000000000	
+252	D2is	ch8*	32	0000000000000000000000000000000000000000000000000000000000000000	redacted
+253	D3CA	ui16	2	0005	5
+254	D3CD	ui16	2	0006	6
+255	D3CR	ui16	2	0001	1
+256	D3Cd	hex_	14	0001000000000000000000000000	
+257	D3IC	ui16	2	ffff	65535
+258	D3IR	ui16	2	0000	0
+259	D3JA	ui32	4	00001d4c	7500
+260	D3JB	ui32	4	00001d4c	7500
+261	D3JD	{jst	17	00001d4c00001d4c1d4c1d4c1d4c000000	
+262	D3JR	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+263	D3JS	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+264	D3LR	ui8	1	01	1
+265	D3VC	ui16	2	0000	0
+266	D3VM	ui16	2	0000	0
+267	D3VR	ui16	2	0000	0
+268	D3VX	ui16	2	0000	0
+269	D3if	ch8*	12	303130343030383400000000	
+270	D3ih	ch8*	12	312e30000000000000000000	
+271	D3ii	ch8*	32	3078373031390000000000000000000000000000000000000000000000000000	
+272	D3im	ch8*	32	4170706c6520496e632e00000000000000000000000000000000000000000000	
+273	D3in	ch8*	32	31343057205553422d4320506f77657220416461707465720000000000000000	
+274	D3is	ch8*	32	0000000000000000000000000000000000000000000000000000000000000000	redacted
+275	D4CA	ui16	2	0003	3
+276	D4CD	ui16	2	0003	3
+277	D4CR	ui16	2	0000	0
+278	D4Cd	hex_	14	0000000000000000000000000000	
+279	D4IC	ui16	2	ffff	65535
+280	D4IR	ui16	2	0000	0
+281	D4JA	ui32	4	00001d4c	7500
+282	D4JB	ui32	4	00001d4c	7500
+283	D4JD	{jst	17	00001d4c00001d4c1d4c1d4c1d4c000000	
+284	D4JR	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+285	D4JS	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+286	D4LR	ui8	1	01	1
+287	D4VC	ui16	2	0000	0
+288	D4VM	ui16	2	0000	0
+289	D4VR	ui16	2	0000	0
+290	D4VX	ui16	2	0000	0
+291	D4if	ch8*	12	303130343030383400000000	
+292	D4ih	ch8*	12	312e30000000000000000000	
+293	D4ii	ch8*	32	3078373031390000000000000000000000000000000000000000000000000000	
+294	D4im	ch8*	32	4170706c6520496e632e00000000000000000000000000000000000000000000	
+295	D4in	ch8*	32	31343057205553422d4320506f77657220416461707465720000000000000000	
+296	D4is	ch8*	32	0000000000000000000000000000000000000000000000000000000000000000	redacted
+297	DBGE	ui8	1	00	0
+298	DBGP	ui8	1	04	4
+299	DBGT	ui8	1	00	0
+300	DICT	flag	1	00	
+301	DID0	hex_	4	18050101	
+302	DID1	hex_	4	10dcc834	
+303	DM0C	hex_	2	0303	
+304	DM0E	flag	1	01	
+305	DM0F	ui8	1	00	0
+306	DM0I	{hdi	14	020601030303000b0200000b0000	
+307	DM0M	ui8	1	00	0
+308	DM0P	ui8	1	02	2
+309	DM0R	ui8	1	00	0
+310	DM0S	ui8	1	02	2
+311	DM0W	ui8	1	00	0
+312	DM0h	ui8	1	84	132
+313	DM0r	ui8	1	00	0
+314	DM0w	ui8	1	00	0
+315	DME!	hex_	1	00	
+316	DMFR	hex_	2	0002	
+317	DMFV	flag	1	00	
+318	DMP!	hex_	1	00	
+319	DMS!	hex_	1	00	
+320	DPB0	ui8	1	03	3
+321	DPB1	ui8	1	04	4
+322	DPBR	ui16	2	ffff	65535
+323	DPLM	{lim	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+324	DSAS	flag	1	00	
+325	DT0A	sp78	2	5f00	95
+326	DT0B	sp78	2	4d00	77
+327	DT0C	sp78	2	4d00	77
+328	DT0a	sp78	2	1900	25
+329	DT0b	sp78	2	0300	3
+330	DT0c	sp78	2	0300	3
+331	DULI	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+332	DULT	ui8	1	46	70
+333	DURR	ui8	1	04	4
+334	DUST	ui8	1	00	0
+335	DUTC	flag	1	01	
+336	DUTI	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+337	DUTT	ui8	1	2d	45
+338	ECIP	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+339	ECIT	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+340	EECC	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+341	EECT	ui32	4	ffffffff	4.29497e+09
+342	ENV0	ui8	1	03	3
+343	EPCA	hex_	4	0000b000	
+344	EPCF	flag	1	01	
+345	EPCI	hex_	4	09a0f000	
+346	EPCV	ui16	2	0001	1
+347	EPMA	ch8*	4	0000a810	
+348	EPMI	ui8	1	00	0
+349	EPUA	hex_	4	0000a800	
+350	EPUF	flag	1	01	
+351	EPUI	hex_	4	09a00001	
+352	EPUV	ui16	2	0001	1
+353	ERCE	flag	1	00	
+354	ERCR	ui16	2	000a	10
+355	ERCS	flag	1	00	
+356	EVCT	hex_	2	1b0b	
+357	EVHF	ch8*	28	00000000000000000000000000000000000000000000000000000000	
+358	EVMD	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+359	EVRD	ch8*	32	64187e2001400444f60604000041455c6410400018413d0793038204ffc0633e	
+360	EVSL	ui8	1	00	0
+361	EVVR	ui8	1	01	1
+362	F0Ac	fpe2	2	51a4	5225
+363	F0ID	{fds	16	00000c004c6566742073696465202000	
+364	F0Mn	fpe2	2	21c0	2160
+365	F0Mt	ui16	2	0000	0
+366	F0Mx	fpe2	2	5c9c	5927
+367	F0Tg	fpe2	2	5198	5222
+368	F1Ac	fpe2	2	4b30	4812
+369	F1ID	{fds	16	00000e00526967687420736964652000	
+370	F1Mn	fpe2	2	1f40	2000
+371	F1Mt	ui16	2	0000	0
+372	F1Mx	fpe2	2	55c4	5489
+373	F1Tg	fpe2	2	4b90	4836
+374	FNum	ui8	1	02	2
+375	FOff	ui8	1	00	0
+376	FPDc	fp79	2	67e8	51.9531
+377	FRmn	ui16	2	0000	0
+378	FRmp	ui16	2	0000	0
+379	FS!	ui16	2	0000	0
+380	FSDc	ui16	2	0000	0
+381	G3AO	ui32	4	00000000	0
+382	G3NO	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+383	G3WD	flag	1	00	
+384	GT0C	ui16	2	0000	0
+385	GT0R	hex_	1	00	
+386	GTH!	hex_	1	00	
+387	GTHR	hex_	1	00	
+388	HBKP	ch8*	32	0000000000000000000000000000000000000000000000000000000000000000	
+389	HBKT	ui32	4	00054600	345600
+390	HC0N	ui8	1	16	22
+391	HC0T	ui8	1	0a	10
+392	HDBS	ui8	1	00	0
+393	HDST	hex_	4	00000000	
+394	HDSW	hex_	4	00030003	
+395	HE0N	ui8	1	10	16
+396	HE0T	ui8	1	00	0
+397	HE1N	ui8	1	00	0
+398	HE1T	ui8	1	00	0
+399	HI0N	ui8	1	10	16
+400	HI0T	ui8	1	00	0
+401	HI1N	ui8	1	00	0
+402	HI1T	ui8	1	00	0
+403	HNVD	ui16	2	0000	0
+404	I18C	flt	4	00000000	0
+405	IAPC	flt	4	00000000	0
+406	IBAC	sp78	2	0000	0
+407	IBLR	flt	4	00000000	0
+408	IBSC	flt	4	f557ca3c	0.0247001
+409	IBTC	flt	4	00000000	0
+410	IC0R	flt	4	81be403f	0.752907
+411	ICAC	flt	4	00000000	0
+412	ICAM	flt	4	00000000	0
+413	ICMC	flt	4	00000000	0
+414	ICSC	flt	4	00000000	0
+415	ICTC	flt	4	00000000	0
+416	ICTM	flt	4	00000000	0
+417	ID0R	flt	4	fb61833f	1.02643
+418	ID0r	ui16	2	0194	404
+419	IF3C	flt	4	00000000	0
+420	IF5C	flt	4	00000000	0
+421	IG0C	flt	4	00000000	0
+422	IG0R	flt	4	bd6f883e	0.266477
+423	IG0c	ui16	2	000a	10
+424	IG0r	ui16	2	0091	145
+425	IG1C	flt	4	00000000	0
+426	IG1c	ui16	2	000f	15
+427	IG2C	flt	4	00000000	0
+428	IG2c	ui16	2	0009	9
+429	IG3C	flt	4	00000000	0
+430	IG3c	ui16	2	006c	108
+431	IG4C	flt	4	00000000	0
+432	IG4c	ui16	2	0007	7
+433	IHDC	flt	4	00000000	0
+434	IHDc	ui16	2	0000	0
+435	IIDC	flt	4	00000000	0
+436	IKBC	flt	4	00000000	0
+437	ILDC	flt	4	00000000	0
+438	IM0C	flt	4	00000000	0
+439	IM0c	ui16	2	0212	530
+440	IMCC	flt	4	00000000	0
+441	IO3R	flt	4	00000000	0
+442	IO5R	flt	4	00000000	0
+443	IPBR	flt	4	21e4203e	0.15712
+444	IPBr	ui16	2	0016	22
+445	IT3C	flt	4	00000000	0
+446	ITAR	flt	4	00000000	0
+447	IULC	flt	4	00000000	0
+448	IURC	flt	4	00000000	0
+449	KDD0	hex_	32	c7077b6dabe707f15d9de5f4ae93fc42fee4ebd735044b77475e241400006785	
+450	KDD1	hex_	32	0000000000008fac00000000a13b100d7473000000000d7800000000e4810000	
+451	KDFT	ui8	1	04	4
+452	KDTP	ui8	1	01	1
+453	KINC	ui16	2	0000	0
+454	KINV	ch8*	4	5f5f5f5f	
+455	KINX	hex_	4	5f5f5f5f	
+456	LAcN	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+457	LAtN	ui16	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+458	LC2D	ui16	2	467f	18047
+459	LC2E	ui16	2	467f	18047
+460	LCCC	ui8	1	00	0
+461	LCCN	ui8	1	dc	220
+462	LCCQ	ui8	1	02	2
+463	LCKA	ui8	1	78	120
+464	LCKN	ui8	1	0a	10
+465	LCLD	ui16	2	0000	0
+466	LCLG	ui8	1	00	0
+467	LCSA	ui8	1	6b	107
+468	LCTN	ui8	1	71	113
+469	LCTQ	ui8	1	1e	30
+470	LDEN	ui16	2	0000	0
+471	LDI2	ui8	1	01	1
+472	LDKN	ui8	1	02	2
+473	LDLG	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+474	LDLT	ui8	1	01	1
+475	LDS4	ui8	1	00	0
+476	LDSB	ui8	1	00	0
+477	LDSD	ui8	1	03	3
+478	LDSE	ui8	1	00	0
+479	LDSP	flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+480	LDSS	sp78	2	0000	0
+481	LDT1	ui8	1	00	0
+482	LDT2	ui16	2	0000	0
+483	LDT4	ui32	4	00000000	0
+484	LDTF	ui16	2	0000	0
+485	LDWE	hex_	4	00000000	
+486	LIDB	flag	1	01	
+487	LPMC	ui32	4	00000009	9
+488	LVME	flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+489	LVMS	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+490	MACA	hex_	4	00000000	
+491	MACM	flag	1	01	
+492	MACR	ch8*	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+493	MD0R	ui8	1	00	0
+494	MD0W	ui8	1	00	0
+495	MDr!	ui8	1	00	0
+496	MDw!	ui8	1	00	0
+497	MFIX	ui8	1	00	0
+498	MSAL	hex_	1	4b	
+499	MSAc	fp88	2	0000	0
+500	MSAf	fp6a	2	0000	0
+501	MSAg	fp88	2	0000	0
+502	MSAi	fp88	2	0000	0
+503	MSBC	ui16	2	0000	0
+504	MSBP	ui16	2	017e	382
+505	MSBc	ui16	2	0142	322
+506	MSBp	ui16	2	017e	382
+507	MSC0	ui32	4	00000000	0
+508	MSDW	flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+509	MSEP	flag	1	01	
+510	MSF0	ui16	2	0000	0
+511	MSF1	ui8	1	00	0
+512	MSF2	ui8	1	00	0
+513	MSF8	ui8	1	00	0
+514	MSF9	ui8	1	00	0
+515	MSFA	ch8*	4	00000000	
+516	MSFB	ch8*	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+517	MSFC	ui8	1	00	0
+518	MSFD	ch8*	32	0000000000000000000000000000000000000000000000000000000000000000	
+519	MSFE	ui8	1	00	0
+520	MSFL	ch8*	4	00000000	
+521	MSFM	ui8	1	00	0
+522	MSFN	ui8	1	00	0
+523	MSFV	flt	4	00000000	0
+524	MSFW	flag	1	01	
+525	MSG3	flag	1	00	
+526	MSGA	fp6a	2	0000	0
+527	MSLB	flt	4	00000000	0
+528	MSLC	ui8	1	00	0
+529	MSLD	ui8	1	00	0
+530	MSLE	ui8	1	01	1
+531	MSLF	ui8	1	00	0
+532	MSLG	ui8	1	00	0
+533	MSLP	ui8	1	00	0
+534	MSLS	ui8	1	00	0
+535	MSN0	ui16	2	0010	16
+536	MSPA	fp6a	2	0000	0
+537	MSPB	flag	1	00	
+538	MSPC	ui8	1	16	22
+539	MSPE	ui8	1	10	16
+540	MSPI	ui8	1	10	16
+541	MSPP	ui8	1	00	0
+542	MSPR	ui16	2	0001	1
+543	MSPS	hex_	2	0004	
+544	MSPT	hex_	5	2010000910	
+545	MSQC	hex_	2	0130	
+546	MSQL	ui8	1	00	0
+547	MSQM	ui8	1	04	4
+548	MSQN	flag	1	00	
+549	MSQO	ui8	1	78	120
+550	MSQS	flag	1	00	
+551	MSQW	ui16	2	0000	0
+552	MSRC	hex_	4	00000002	
+553	MSSD	si8	1	05	5
+554	MSSF	hex_	4	00000000	
+555	MSSG	hex_	4	00000000	
+556	MSSP	si8	1	c4	-60
+557	MSSR	flag	1	01	
+558	MSSS	{mss	1	00	
+559	MSSW	flag	1	00	
+560	MSTC	ui16	2	0000	0
+561	MSTD	ui16	2	0000	0
+562	MSTS	ui8	1	0a	10
+563	MSTc	ui8	1	00	0
+564	MSTe	ui8	1	00	0
+565	MSTf	ui8	1	00	0
+566	MSTi	ui8	1	00	0
+567	MSTj	ui8	1	00	0
+568	MSWA	fp6a	2	0000	0
+569	MSWE	ui8	1	00	0
+570	MSWF	ui16	2	03e8	1000
+571	MSWO	ui16	2	03e8	1000
+572	MSWP	ui8	1	00	0
+573	MSWd	flag	1	01	
+574	MSWo	flag	1	01	
+575	MSWr	ui8	1	00	0
+576	MSX0	ui16	2	3030	12336
+577	MSX2	ui8	1	0c	12
+578	MSX9	ui8	1	30	48
+579	MSXA	ch8*	4	50535452	
+580	MSXC	ch8*	4	00000000	
+581	MSXD	ch8*	16	00000000000000000000000000000000	
+582	MSXH	ch8*	16	00000000000000000000000000000000	
+583	MSXK	ch8*	32	212223242728292a2b2d2e2f303132e8ef000000000000000000000000000000	
+584	MSXL	ch8*	16	0000fde80000fde80000fde80000fde8	
+585	MSXN	ui8	1	31	49
+586	MSXP	ui32	4	00000000	0
+587	MSXS	ch8*	4	01020304	
+588	MSXT	ui32	4	ffffffff	4.29497e+09
+589	MSXb	ui8	1	00	0
+590	MSXc	ch8*	4	00000000	
+591	MSXd	ch8*	16	00000000000000000000000000000000	
+592	MSXh	ch8*	16	00000000000000000000000000000000	
+593	MSXk	ch8*	32	0102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20	
+594	MSXl	ch8*	16	286b6e4e286b6e4e286b6e4e286b6e4e	
+595	MSXm	ui16	2	0008	8
+596	MSXn	ui8	1	5c	92
+597	MSXs	hex_	4	01020304	
+598	MSXt	ch8*	16	00000000000000000000000000000000	
+599	MSa!	hex_	1	00	
+600	MSac	ui8	1	00	0
+601	MSaf	ui8	1	00	0
+602	MSag	ui8	1	00	0
+603	MSah	ui8	1	00	0
+604	MSai	ui8	1	00	0
+605	MSap	ui8	1	00	0
+606	MSaw	ui8	1	00	0
+607	MSbo	flag	1	01	
+608	MSt0	flt	4	00000000	0
+609	MSt1	flt	4	00000000	0
+610	MSt2	flt	4	00000000	0
+611	MSt3	flt	4	00000000	0
+612	MT0c	flt	4	00000000	0
+613	MT0g	flt	4	00000000	0
+614	MT0t	flt	4	00000000	0
+615	MT1c	flt	4	00000000	0
+616	MT1g	flt	4	00000000	0
+617	MT1t	flt	4	00000000	0
+618	MT2c	flt	4	00000000	0
+619	MT2g	flt	4	00000000	0
+620	MT2t	flt	4	00000000	0
+621	MT3c	flt	4	00000000	0
+622	MT3g	flt	4	00000000	0
+623	MT3t	flt	4	00000000	0
+624	MTBc	flt	4	00000000	0
+625	MTBg	flt	4	00000000	0
+626	MTBt	flt	4	00000000	0
+627	NACK	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+628	NATJ	ui8	1	00	0
+629	NATi	ui16	2	0000	0
+630	NOPB	ui8	1	00	0
+631	NTOK	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+632	ONMI	ui8	1	00	0
+633	OOBC	ui16	2	0000	0
+634	OOBR	hex_	32	0000000000000000000000000000000000000000000000000000000000000000	
+635	OOBS	hex_	32	0000000000000000000000000000000000000000000000000000000000000000	
+636	OOBT	hex_	2	0000	
+637	OOBW	hex_	21	000000000000000000000000000000000000000000	
+638	OSSS	hex_	32	0053333a526573756d65456e6400000000000000000000000000000000000000	
+639	OSWD	ui16	2	0000	0
+640	P18C	flt	4	00000000	0
+641	PAPC	flt	4	00000000	0
+642	PB0L	flt	4	00000000	0
+643	PBLC	flt	4	00000000	0
+644	PBTC	flt	4	00000000	0
+645	PC0R	flt	4	ebdc3741	11.4914
+646	PCAC	flt	4	00000000	0
+647	PCAM	flt	4	00000000	0
+648	PCMC	flt	4	00000000	0
+649	PCPC	sp87	2	0378	6.9375
+650	PCPG	sp87	2	0000	0
+651	PCPT	sp87	2	0562	10.7656
+652	PCSC	flt	4	00000000	0
+653	PCTC	flt	4	00000000	0
+654	PCTM	flt	4	00000000	0
+655	PDTR	flt	4	0be2b641	22.8604
+656	PF3C	flt	4	00000000	0
+657	PF5C	flt	4	00000000	0
+658	PG0C	flt	4	00000000	0
+659	PG0R	flt	4	fff35e40	3.48364
+660	PG1C	flt	4	00000000	0
+661	PG2C	flt	4	00000000	0
+662	PG3C	flt	4	00000000	0
+663	PG4C	flt	4	00000000	0
+664	PGAC	flt	4	00000000	0
+665	PHDC	flt	4	00000000	0
+666	PHPC	flt	4	ea996f41	14.9751
+667	PIDC	flt	4	00000000	0
+668	PKBC	flt	4	00000000	0
+669	PLDC	flt	4	00000000	0
+670	PM0C	flt	4	00000000	0
+671	PM1C	flt	4	00000000	0
+672	PMCC	flt	4	00000000	0
+673	PO3R	flt	4	00000000	0
+674	PO5R	flt	4	00000000	0
+675	PPBR	flt	4	94d30340	2.05979
+676	PSTR	sp87	2	0aa6	21.2969
+677	PT3C	flt	4	00000000	0
+678	PTAR	flt	4	00000000	0
+679	PULC	flt	4	00000000	0
+680	PURC	flt	4	00000000	0
+681	PZ0E	flt	4	68f76d42	59.4916
+682	PZ0F	flt	4	61186641	14.381
+683	PZ0G	flt	4	ea996f41	14.9751
+684	PZ0T	flt	4	00000000	0
+685	PZ1E	flt	4	00003442	45
+686	PZ1F	flt	4	06166040	3.50134
+687	PZ1G	flt	4	fff35e40	3.48364
+688	PZ1T	flt	4	00000000	0
+689	PZ2E	flt	4	00005041	13
+690	PZ2F	flt	4	0100253e	0.161133
+691	PZ2G	flt	4	a145213e	0.157492
+692	PZ2T	flt	4	00000000	0
+693	PZ3E	flt	4	00041343	147.016
+694	PZ3F	flt	4	c2fccb3c	0.0249008
+695	PZ3G	flt	4	a34dcb3c	0.0248173
+696	PZ3T	flt	4	00000000	0
+697	QCEC	si8	1	00	0
+698	QCFE	flt	4	00000000	0
+699	QCHA	flt	4	00000000	0
+700	QCHE	flt	4	00000000	0
+701	QCHa	si8	1	ff	-1
+702	QCLA	flt	4	00000000	0
+703	QCLE	flt	4	00000000	0
+704	QCLV	ui8	1	00	0
+705	QCLa	si8	1	ff	-1
+706	QCLv	flt	4	00000000	0
+707	QCPE	flt	4	00000000	0
+708	QECI	ui8	1	00	0
+709	QECS	ui8	1	00	0
+710	QENA	flag	1	00	
+711	QENN	flag	1	01	
+712	QERI	hex_	4	00000000	
+713	QERR	hex_	4	00000000	
+714	QERS	hex_	4	00000000	
+715	QFL!	hex_	1	00	
+716	QGEC	si8	1	00	0
+717	QGFE	flt	4	00000000	0
+718	QGHA	flt	4	00000000	0
+719	QGHE	flt	4	00000000	0
+720	QGHa	si8	1	ff	-1
+721	QGLA	flt	4	00000000	0
+722	QGLE	flt	4	00000000	0
+723	QGLV	ui8	1	00	0
+724	QGLa	si8	1	ff	-1
+725	QGLv	flt	4	00000000	0
+726	QGPE	flt	4	00000000	0
+727	QIEC	si8	1	00	0
+728	QIFE	flt	4	00000000	0
+729	QIHA	flt	4	00000000	0
+730	QIHE	flt	4	00000000	0
+731	QIHa	si8	1	ff	-1
+732	QILA	flt	4	00000000	0
+733	QILE	flt	4	00000000	0
+734	QILV	ui8	1	00	0
+735	QILa	si8	1	ff	-1
+736	QILv	flt	4	00000000	0
+737	QIPE	flt	4	00000000	0
+738	QVER	ui8	1	01	1
+739	RBr	ch8*	8	323031376d627000	
+740	REV	{rev	6	02450f000005	
+741	RMde	char	1	41	
+742	RPlt	ch8*	8	6a38306761000000	
+743	RSvn	ui32	4	00000000	0
+744	RVBF	{rev	6	02450f000005	
+745	RVCR	{rev	6	ffffffffffff	
+746	RVUF	{rev	6	02450f000005	
+747	SAS!	hex_	4	00ffffff	
+748	SBF	hex_	4	00000000	
+749	SBFC	flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+750	SBFD	hex_	4	00000000	
+751	SBFE	flag	1	01	
+752	SBFF	hex_	4	00000000	
+753	SBFL	hex_	4	00000000	
+754	SBFN	hex_	4	00000000	
+755	SBFU	hex_	4	00000700	
+756	SBFV	hex_	4	00003fff	
+757	SBS!	ui16	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+758	SBSF	ui32	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+759	SCIA	ui16	2	03f8	1016
+760	SCII	ui8	1	03	3
+761	SCIL	ui8	1	00	0
+762	SCXC	sp78	2	6400	100
+763	SDAF	ui16	2	0000	0
+764	SDAS	ui16	2	0000	0
+765	SECD	flag	1	00	
+766	SECN	ch8*	32	8bf5e3a9a638238d608850cd63a18faaf4466fa3c5d644bd5a8045dfffd3378d	
+767	SECS	ch8*	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+768	SECl	flag	1	00	
+769	SECs	flag	1	00	
+770	SFBR	ui8	1	04	4
+771	SIP	ui8	1	01	1
+772	SIPB	flag	1	00	
+773	SIS!	hex_	4	00000000	
+774	SIT!	hex_	4	00000000	
+775	SLP0	ui8	1	00	0
+776	SLPE	ui8	1	00	0
+777	SLPS	flag	1	00	
+778	SMBC	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+779	SMBG	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+780	SMBR	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+781	SMBS	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+782	SMBW	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+783	SPDO	ui8	1	01	1
+784	SPF!	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+785	SPH0	ui16	2	0000	0
+786	SPHE	ui8	1	00	0
+787	SPHR	hex_	4	00000000	
+788	SPHS	ui8	1	00	0
+789	SPHT	ui16	2	0000	0
+790	SPHZ	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+791	SPP!	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+792	SPT!	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+793	SPU!	hex_	4	00000000	
+794	SPV!	hex_	4	00000000	
+795	SPW!	hex_	4	00000000	
+796	SRS!	hex_	4	00000000	
+797	SRT!	hex_	4	00000000	
+798	STDK	ui16	2	0000	0
+799	STFD	flag	1	00	
+800	SWER	hex_	1	00	
+801	TA0V	sp78	2	2083	32.5117
+802	TB0T	sp78	2	2400	36
+803	TB1T	sp78	2	22cc	34.7969
+804	TB2T	sp78	2	2400	36
+805	TBXT	sp78	2	2400	36
+806	TC0E	sp78	2	3b2d	59.1758
+807	TC0F	sp78	2	3ce8	60.9062
+808	TC0P	sp78	2	3270	50.4375
+809	TC1C	sp78	2	3900	57
+810	TC2C	sp78	2	3800	56
+811	TC3C	sp78	2	3900	57
+812	TC4C	sp78	2	3900	57
+813	TCFC	ui16	2	0020	32
+814	TCGC	sp78	2	3800	56
+815	TCMc	sp78	2	8000	-128
+816	TCSA	sp78	2	3800	56
+817	TCTD	sp78	2	0005	0.0195312
+818	TCXC	sp78	2	39bc	57.7344
+819	TG0D	sp78	2	34c0	52.75
+820	TG0F	sp78	2	354f	53.3086
+821	TG0P	sp78	2	30c0	48.75
+822	TGDD	sp78	2	2f00	47
+823	TGVP	sp78	2	2f20	47.125
+824	TH0A	sp78	2	2c00	44
+825	TH0B	sp78	2	2a00	42
+826	TH0C	sp78	2	2ae0	42.875
+827	TH0F	sp78	2	dde0	-34.125
+828	TH0R	sp78	2	dde0	-34.125
+829	TH0a	sp78	2	2c00	44
+830	TH0b	sp78	2	2a00	42
+831	TH0c	sp78	2	2ae0	42.875
+832	TH0x	sp78	2	8100	-127
+833	TM0P	sp78	2	2f90	47.5625
+834	TPCD	sp78	2	2a00	42
+835	TTLD	sp78	2	3540	53.25
+836	TTRD	sp78	2	31a0	49.625
+837	TW0P	sp78	2	3090	48.5625
+838	TaLC	sp78	2	2a70	42.4375
+839	TaRC	sp78	2	2c80	44.5
+840	Th1H	sp78	2	2f10	47.0625
+841	Th2H	sp78	2	3130	49.1875
+842	Ts0P	sp78	2	2030	32.1875
+843	Ts0S	sp78	2	2bb6	43.7109
+844	Ts1P	sp78	2	1e00	30
+845	Ts1S	sp78	2	2d30	45.1875
+846	Ts2S	sp78	2	29df	41.8711
+847	UFIS	hex_	4	00000000	
+848	UREV	ui8	1	b1	177
+849	URPP	hex_	4	00000033	
+850	URWD	hex_	4	00000000	
+851	USR0	hex_	4	ffffffff	
+852	USR1	hex_	4	ffffffff	
+853	USR2	hex_	4	ffffffff	
+854	USR3	hex_	4	05ced438	
+855	VCAC	flt	4	292d603f	0.875689
+856	VCAc	ui16	2	05fb	1531
+857	VCSC	flt	4	e5f6673f	0.906111
+858	VCSc	ui16	2	04d5	1237
+859	VCTC	flt	4	0110003a	0.00048852
+860	VCTc	ui16	2	0002	2
+861	VD0R	flt	4	2cd7a241	20.3551
+862	VD0r	ui16	2	0e26	3622
+863	VG0C	flt	4	d98f383f	0.720945
+864	VG0c	ui16	2	03d8	984
+865	VG2C	flt	4	7f754d3f	0.802574
+866	VG2c	ui16	2	0448	1096
+867	VP0R	flt	4	ff465141	13.0798
+868	VP0r	ui16	2	0ba4	2980
+869	WCPD	ui8	1	00	0
+870	WCPW	ui8	1	00	0
+871	WKEN	ui8	1	00	0
+872	WKTP	ui8	1	00	0
+873	WOr0	si8	1	02	2
+874	WOw0	si8	1	04	4
+875	WPo0	si8	1	ff	-1
+876	ZPEN	hex_	1	0f	
+877	hSci	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+878	hSdn	flt	4	00000000	0
+879	hSei	ui16	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+880	hSia	ui16	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+881	hSii	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+882	hSij	ui8	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+883	hSta	hex_	3	010102	
+884	hSup	flt	4	00000000	0
+885	mSTC	flt	4	00000000	0
+886	mSTD	flt	4	00000000	0
+887	mSTK	flt	4	00000000	0
+888	pHDC	sp78	2	0000	0
+889	tt11	flt	4	00000000	0
+890	tt12	flt	4	00000000	0
+891	tt13	flt	4	00000000	0
+892	tt14	flt	4	00000000	0
+893	tt15	flt	4	00000000	0
+894	tt16	flt	4	00000000	0
+895	tt17	flt	4	00000000	0
+896	tt18	flt	4	00000000	0
+897	tt1j	flt	4	00000000	0
+898	ttcm	ui16	2	0000	0
+899	ttcn	ui8	1	00	0
+900	zBDC	flag	1	00	
+901	zDBG	ui8	1	03	3
+902	zDBI	flag	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+903	zDSF	flag	1	00	
+904	zKLG	hex_	5	ffffffffff	
+905	zKLI	hex_	2	ffff	
+906	zLDG	hex_	5	ffffffffff	
+907	zLDI	hex_	0		error: read /sys/devices/platform/applesmc.768/key_at_index_data: input/output error
+908	zMOJ	flag	1	01	
+909	zRS0	ui8	1	00	0
+910	zSEN	flag	1	01	

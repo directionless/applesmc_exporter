@@ -17,6 +17,12 @@ complete, then only the rows that changed).
   VD* keys of macbook1 (MacBookPro13,3, Linux), charger in one USB-C port,
   then moved to another. Space-separated index, name, type, data; no length
   or decoded column.
+- `macbook{1..4}-2026-12-11.txt`: every key of each host (Linux,
+  applesmc), from `applesmc_exporter -dump` with the exporter stopped, on
+  the charger, lid closed. Rows reading `input/output error` are keys the
+  driver can't read (most are zero-length).
+- `macbook{3,4}-lidopen-2026-12-11.txt`: the same, later, with the lid
+  open. macbook4 was on battery in its dump (`ACEN` 0, `PDTR` 0).
 - `rapl-macbook{1..4}-2026-12-11.tsv`: `scripts/rapl-check` runs (power,
   voltage and temperature keys, raw bytes, next to the RAPL energy
   counters, at 1 Hz while stepping CPU load). The hosts were Kubernetes
