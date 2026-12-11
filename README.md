@@ -1,8 +1,8 @@
 # applesmc_exporter
 
 A Prometheus exporter for the power readings of Intel Macs running Linux:
-power in from the charger, its voltage and current, and total system
-power, read from the Apple SMC at scrape time.
+power in from the charger, its voltage and current, total system power,
+and the power into the CPU, read from the Apple SMC at scrape time.
 
 **A stopgap.** Linux's `applesmc` driver exposes the SMC's temperatures,
 fans and fan speeds through hwmon, which node-exporter already collects,
@@ -11,14 +11,14 @@ through the driver's raw key interface. The right fix is a kernel patch
 that adds them as hwmon channels; until then, this reads them directly.
 It supplements hwmon and doesn't repeat what hwmon has.
 
-Written for and checked on MacBookPro14,3 (15", 2017) running Proxmox 7
-(kernel 5.13). Other Intel Macs have different keys; `-dump` shows what
-yours has.
+Written for MacBookPro14,3 (15", 2017) running Proxmox; see
+[Machines](#machines) for what was checked where. Other Intel Macs have
+different keys; `-dump` shows what yours has.
 
 ## Running it
 
-It must run as root: reading a key means writing its index to
-`key_at_index`, which only root can do.
+On Linux it must run as root: reading a key means writing its index to
+`key_at_index`, which only root can do. On macOS it needs no root.
 
 ```
 applesmc_exporter [-listen :9111] [-smc-path /sys/devices/platform/applesmc.768] [-debug]
@@ -31,7 +31,7 @@ applesmc_exporter -version
   platform's own service: on macOS (built with cgo, as `make build` does
   there) that's AppleSMC through IOKit, needs no root, and is the default.
   That's how keys get checked against macOS's own labelled numbers
-  (`powermetrics`, `ioreg`); see TODO.md.
+  (`powermetrics`, `ioreg`).
 - `-dump`: print every SMC key, tab-separated: index, name, type, length,
   data in hex, and the decoded value when the type has a decoder. For
   finding out what a machine has. A running exporter moves the driver's
@@ -83,6 +83,7 @@ only with both. This section is generated from that table.
 | `PSTR` | `sp87` | total power the system draws | `applesmc_power_watts{key="PSTR",measure="system"}` |
 | `VD0R` | `flt` | voltage in from the charger | `applesmc_dc_in_volts{key="VD0R"}` |
 | `ID0R` | `flt` | current in from the charger | `applesmc_dc_in_amps{key="ID0R"}` |
+| `PC0R` | `flt` | power into the CPU package's regulators | `applesmc_power_watts{key="PC0R",measure="cpu_input"}` |
 
 ### `PDTR`: power in from the charger (DC in)
 
@@ -100,7 +101,7 @@ Checked:
 
 Not yet checked:
 
-- On battery it should read about 0.
+- On battery on 14,3: on 13,2 it drops to about 0 within a second.
 - Accuracy against a USB-C power meter.
 
 ### `PSTR`: total power the system draws
@@ -116,12 +117,14 @@ Checked:
 
 - 2026-12-09, macbook1-3: type sp87 (big-endian signed, 7 integer and 8 fraction bits: int16 / 128)
 - 2026-12-09: on the charger it read below PDTR in the same sample (26.79 W against 31.11 W), as system draw would: DC in less battery charging and conversion losses
+- 2026-12-10, MacBookPro13,2 on macOS (sp78 there): on the charger with the battery idle it equals DC in (PD0R, that model's PDTR) one second later (correlation 0.973 at a 1 s lag, 0.92 at none), as "Delayed 1 Second" says
+- 2026-12-10, MacBookPro13,2: on battery it stays up while DC in drops to about 0, and matches the battery's discharge power (PPBR, and B0AV × B0AC within 1-2%)
+- 2026-12-11, macbook1-4: on the charger with the battery full, within 0.2 W of PDTR at every load step from 22 to 64 W
 
 Not yet checked:
 
-- On battery it should stay up while PDTR drops to about 0.
-- Accuracy against a power meter or the battery's discharge power.
-- Of the four keys, this one rests most on the published sources.
+- Accuracy against a power meter.
+- On battery on 14,3 (checked on 13,2 only).
 
 ### `VD0R`: voltage in from the charger
 
@@ -138,7 +141,7 @@ Checked:
 
 Not yet checked:
 
-- On battery it should read about 0.
+- On battery on 14,3: on 13,2 it drops to about 0 within a second.
 - Accuracy against a USB-C power meter.
 
 ### `ID0R`: current in from the charger
@@ -156,8 +159,26 @@ Checked:
 
 Not yet checked:
 
-- On battery it should read about 0.
+- On battery on 14,3: on 13,2 it drops to about 0 within a second.
 - Accuracy against a USB-C power meter.
+
+### `PC0R`: power into the CPU package's regulators
+
+Published:
+
+- iStat's sensor list for MacBookPro14,3 (acidanthera/VirtualSMC, Docs/iStat.txt): "CPU Computing Highside"
+- iStat's sensor list for MacBookPro13,2 (acidanthera/VirtualSMC, Docs/iStat.txt): "CPU Highside (PBUS)"
+
+Checked:
+
+- 2026-12-10, MacBookPro13,2 on macOS: = VP0R × IC0R (the 12.8 V internal bus × CPU current; median ratio 1.0000)
+- 2026-12-10, MacBookPro13,2: 1.15-1.25 × PCPT (package power, = powermetrics') at every CPU and GPU load step; the excess is regulator loss, which RAPL can't see
+- 2026-12-11, macbook1-4: type flt; 1.07-1.29 × the RAPL package power (intel-rapl:0) at every load step from 10 to 43 W; the ratio is highest at idle
+
+Not yet checked:
+
+- VP0R × IC0R on 14,3 (IC0R wasn't recorded there).
+- Whether it covers the CPU package alone or other loads on the same regulators; GPU load wasn't tried on the hosts.
 <!-- keys:end -->
 
 ## Reading the SMC
@@ -181,13 +202,56 @@ Types, as `key_at_index_type` names them:
 | Type | Bytes | Decoding |
 |---|---|---|
 | `flt` | 4 | little-endian float32 |
-| `sp87` | 2 | big-endian signed, int16 / 128 |
-| `sp78` | 2 | big-endian signed, int16 / 256 |
+| `spXY` | 2 | big-endian signed, X integer and Y fraction bits (hex digits): `sp87` is int16 / 128, `sp78` int16 / 256 |
+| `fpXY` | 2 | the same, unsigned: `fpe2` (fan rpm) is uint16 / 4 |
 | `ui8`, `ui16`, `ui32` | 1, 2, 4 | big-endian unsigned |
 | `si8`, `si16` | 1, 2 | big-endian signed |
 
 `flt` is little-endian while the integer types are big-endian; both were
 checked against values on the MacBooks.
+
+## Machines
+
+Where the evidence comes from. The raw readings are in [`dumps/`](dumps/).
+
+| Host | Model | OS | What ran |
+|---|---|---|---|
+| macbook1 | MacBookPro13,3 (15", 2016) | Proxmox, Linux | the exporter, `-dump`, charger moved between ports, `rapl-check` |
+| macbook2, macbook3 | MacBookPro14,3 (15", 2017) | Proxmox, Linux | the exporter, `-dump`, `rapl-check` |
+| macbook4 | MacBookPro11,5 (15", mid 2015) | Proxmox, Linux | `rapl-check` |
+| (a spare) | MacBookPro13,2 (13", 2016) | macOS 12.7.6 | `-dump`, keys against `powermetrics` and `ioreg` under CPU, GPU and charger changes, four adapters (45-140 W) in each port |
+
+The same key can have a different type on another model (`PSTR` is `sp87`
+on the hosts and `sp78` on the 13,2), and names differ (the 13,2's DC in
+is `PD0R`, not `PDTR`). The exporter checks each key's type when it reads.
+
+## Other findings
+
+Known, but not exported, because something else already has them or
+they aren't understood well enough:
+
+- `PCPT` and `PCPC` are the RAPL package and core power
+  (`/sys/class/powercap/intel-rapl:0`, `:0:0`), within 0.16 W on all four
+  hosts; node-exporter's rapl collector reads those. `PCPG` is the
+  integrated GPU's share (checked on the 13,2 under GPU load).
+- `PPBR` = `VP0R` × `IPBR` is the battery's discharge power on battery
+  (13,2). On the charger with the battery full it reads a steady 1.4-4.7 W
+  that nothing else explains, so it isn't exported yet.
+- `TC0F` is the CPU die temperature macOS reports (`powermetrics`,
+  correlation 0.999); `TC0P` is a slow proximity sensor, 9-19 °C below the
+  die. Temperatures and fans come through hwmon already; the fan labels
+  "Left side" / "Right side" are from `F0ID` / `F1ID`.
+- USB-C (13,2): `D1`-`D4` are the ports (top left, bottom left, top right,
+  bottom right). `D?VR` / `D?IR` are each attached adapter's offered
+  voltage and current, not measurements; `AC-W` is the port in use (-1 on
+  battery), the bigger adapter when two are attached. `ACIC` / `ACPW` are
+  the input current and power limits, about 97% of the offer, capped at
+  3 A on that model. `D?in` / `D?is` are the adapter's name and serial.
+
+`scripts/rapl-check` (Linux, root) records the power, voltage and
+temperature keys next to RAPL at 1 Hz while stepping CPU load, for
+checking keys on a new model. `scripts/redact-dump` blanks the adapter
+serials in a `-dump` before it's shared.
 
 ## Adding a key
 

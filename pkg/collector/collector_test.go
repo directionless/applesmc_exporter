@@ -36,12 +36,13 @@ const header = `
 `
 
 func TestCollectAll(t *testing.T) {
-	r := fakeReader{"PDTR": 31.11, "PSTR": 26.79, "VD0R": 19.124, "ID0R": 1.418}
+	r := fakeReader{"PDTR": 31.11, "PSTR": 26.79, "VD0R": 19.124, "ID0R": 1.418, "PC0R": 15.18}
 	reg := prometheus.NewPedanticRegistry()
 	reg.MustRegister(New(r, keys.All, quiet))
 	want := header + `
 applesmc_dc_in_amps{key="ID0R"} 1.418
 applesmc_dc_in_volts{key="VD0R"} 19.124
+applesmc_power_watts{key="PC0R",measure="cpu_input"} 15.18
 applesmc_power_watts{key="PDTR",measure="dc_in"} 31.11
 applesmc_power_watts{key="PSTR",measure="system"} 26.79
 applesmc_scrape_success 1

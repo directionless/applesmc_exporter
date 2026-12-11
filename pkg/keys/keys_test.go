@@ -57,6 +57,7 @@ func TestMetricNames(t *testing.T) {
 		`applesmc_power_watts{key="PSTR",measure="system"}`,
 		`applesmc_dc_in_volts{key="VD0R"}`,
 		`applesmc_dc_in_amps{key="ID0R"}`,
+		`applesmc_power_watts{key="PC0R",measure="cpu_input"}`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("series:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

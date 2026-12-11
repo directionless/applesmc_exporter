@@ -56,7 +56,7 @@ var All = []Key{
 			dcInCheck,
 		},
 		Unchecked: []string{
-			"On battery it should read about 0.",
+			"On battery on 14,3: on 13,2 it drops to about 0 within a second.",
 			"Accuracy against a USB-C power meter.",
 		},
 	},
@@ -73,11 +73,13 @@ var All = []Key{
 		Checks: []string{
 			"2026-12-09, macbook1-3: type sp87 (big-endian signed, 7 integer and 8 fraction bits: int16 / 128)",
 			"2026-12-09: on the charger it read below PDTR in the same sample (26.79 W against 31.11 W), as system draw would: DC in less battery charging and conversion losses",
+			"2026-12-10, MacBookPro13,2 on macOS (sp78 there): on the charger with the battery idle it equals DC in (PD0R, that model's PDTR) one second later (correlation 0.973 at a 1 s lag, 0.92 at none), as \"Delayed 1 Second\" says",
+			"2026-12-10, MacBookPro13,2: on battery it stays up while DC in drops to about 0, and matches the battery's discharge power (PPBR, and B0AV × B0AC within 1-2%)",
+			"2026-12-11, macbook1-4: on the charger with the battery full, within 0.2 W of PDTR at every load step from 22 to 64 W",
 		},
 		Unchecked: []string{
-			"On battery it should stay up while PDTR drops to about 0.",
-			"Accuracy against a power meter or the battery's discharge power.",
-			"Of the four keys, this one rests most on the published sources.",
+			"Accuracy against a power meter.",
+			"On battery on 14,3 (checked on 13,2 only).",
 		},
 	},
 	{
@@ -94,7 +96,7 @@ var All = []Key{
 			"2026-12-09, macbook1: 19.1 V, inside the charger port's USB-PD voltage range (D2VM-D2VX 18.7-21 V, D3VM-D3VX 19-21 V)",
 		},
 		Unchecked: []string{
-			"On battery it should read about 0.",
+			"On battery on 14,3: on 13,2 it drops to about 0 within a second.",
 			"Accuracy against a USB-C power meter.",
 		},
 	},
@@ -112,8 +114,26 @@ var All = []Key{
 			dcInCheck,
 		},
 		Unchecked: []string{
-			"On battery it should read about 0.",
+			"On battery on 14,3: on 13,2 it drops to about 0 within a second.",
 			"Accuracy against a USB-C power meter.",
+		},
+	},
+	{
+		Name: "PC0R", Type: "flt", Means: "power into the CPU package's regulators",
+		Metric: "applesmc_power_watts", Help: powerHelp,
+		Labels: []Label{{"key", "PC0R"}, {"measure", "cpu_input"}},
+		Sources: []Source{
+			{istat, "CPU Computing Highside"},
+			{"iStat's sensor list for MacBookPro13,2 (acidanthera/VirtualSMC, Docs/iStat.txt)", "CPU Highside (PBUS)"},
+		},
+		Checks: []string{
+			"2026-12-10, MacBookPro13,2 on macOS: = VP0R × IC0R (the 12.8 V internal bus × CPU current; median ratio 1.0000)",
+			"2026-12-10, MacBookPro13,2: 1.15-1.25 × PCPT (package power, = powermetrics') at every CPU and GPU load step; the excess is regulator loss, which RAPL can't see",
+			"2026-12-11, macbook1-4: type flt; 1.07-1.29 × the RAPL package power (intel-rapl:0) at every load step from 10 to 43 W; the ratio is highest at idle",
+		},
+		Unchecked: []string{
+			"VP0R × IC0R on 14,3 (IC0R wasn't recorded there).",
+			"Whether it covers the CPU package alone or other loads on the same regulators; GPU load wasn't tried on the hosts.",
 		},
 	},
 }
