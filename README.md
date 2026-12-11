@@ -10,7 +10,8 @@ A Prometheus exporter for the power readings of Intel Macs running Linux:
 power in from the charger, its voltage and current, total system power,
 and the power into the CPU, read from the Apple SMC at scrape time. Also
 the charger's input limits and port, and whether the lid is closed and
-the display on, for Macs run as headless servers.
+the display on, and whether the SMC is holding the CPU back for heat,
+for Macs run as headless servers.
 
 **A stopgap.** Linux's `applesmc` driver exposes the SMC's temperatures,
 fans and fan speeds through hwmon, which node-exporter already collects,
@@ -108,6 +109,7 @@ from that table.
 | `AC-W` | `si8` | the USB-C port the charger is in (-1 on battery) | `applesmc_ac_port{key="AC-W"}` |
 | `MSLD` | `ui8` | the lid is closed (1) or open (0) | `applesmc_lid_closed{key="MSLD"}` |
 | `LDSD` | `ui8` | the built-in display's state (3 on, 0 off) | `applesmc_display_state{key="LDSD"}` |
+| `MSTc` | `ui8` | how hard the SMC is limiting the CPU for heat (0 not at all) | `applesmc_cpu_limit_level{key="MSTc"}` |
 
 ### `PDTR`: power in from the charger (DC in)
 
@@ -214,11 +216,12 @@ Checked:
 
 - 2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: about 96.8% of the adapter's offered current (D?IR at the port in use), capped at 2904 mA (45 W, 2.25 A offered: 2176 mA; 87 W, 4.3 A: 2904); 0 on battery
 - 2026-12-11, macbook1-3 (13,3, 14,3), each on an adapter offering 20 V 3 A: 2904 mA on the charger, 0 for the 5 minutes unplugged, 2904 again on it
+- 2026-12-11, macbook3 (14,3), its 140 W adapter: offered 3000 mA through one cable (2904 mA, as above) and 4700 mA through a 5 A cable, giving 4184 mA: below 96.8% of the offer, so the 14,3 caps it, as the 13,2 caps it at 2904
 - 2026-12-11, macbook4 (11,5, MagSafe 2, 85 W adapter): 4096 mA on the charger, 0 unplugged, 4096 again on it
 
 Not yet checked:
 
-- Whether the SMC holds DC in to it: DC in never came near it (at most 2.18 A, on macbook2).
+- Whether the SMC holds DC in to it (see ACPW).
 
 ### `ACPW`: the charger input power limit (the SMC gives mW)
 
@@ -228,11 +231,12 @@ Checked:
 
 - 2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: ACIC × the port's lowest voltage (D?VM: 2904 mA × 19 V = 55176, 2176 × 19 = 41344), lower for a few seconds after plugging in (13794 = 2904 × 4.75 V, before the adapter went up from 5 V); 0 on battery
 - 2026-12-11, macbook1-3: 55176 mW (= 2904 mA × 19 V) on the charger, 0 for the 5 minutes unplugged, 55176 again on it (macbook1 read 13794 mW for a moment first, as on the 13,2)
+- 2026-12-11, macbook3: 79496 mW (= 4184 mA × 19 V) once its 140 W adapter was on a 5 A cable, up from 55176 on a 3 A one
 - 2026-12-11, macbook4 (11,5): 85000 mW on its 85 W adapter, 0 unplugged, 85000 again on it
 
 Not yet checked:
 
-- Whether the SMC holds DC in to it: DC in never came near it (at most 39 W).
+- Whether the SMC holds DC in to it. Under full CPU load the hosts were held by heat first: macbook3 levelled off at 57-58 W with its limit at 55.2 W and at 79.5 W alike, at 100 °C with the fans at full speed (2026-12-11). CPU and GPU load together, or charging a flat battery under load, may reach it.
 
 ### `AC-W`: the USB-C port the charger is in (-1 on battery)
 
@@ -278,6 +282,24 @@ Checked:
 Not yet checked:
 
 - Whether Linux blanking the console with the lid open (bl_power, DPMS) moves it.
+
+### `MSTc`: how hard the SMC is limiting the CPU for heat (0 not at all)
+
+Published:
+
+- acidanthera/VirtualSMC, Docs/SMCSensorKeys.txt: "CPU Plimit"
+
+Checked:
+
+- 2026-12-11, MacBookPro13,2 on macOS, CPU and GPU at full load: 0 for the first 56 s, then between 1 and 6 with the die at 93-95 °C, rising and falling, until the load stopped
+- 2026-12-11, macbook1-4: 0 in every dump (idle), and on macbook4 (11,5) once with the die at 97 °C
+- 2026-12-11, macbook3 (14,3), all 8 CPUs busy for 5 minutes: 0 through 40 s at 100.9 °C with the fans at full speed and Linux counting 100-300 thermal-throttle events a second; then 0 to 31 in 25 s, held at 31 until the load stopped, 0 by the first sample after. At 31 the CPU dropped to about 40 W for a second every few seconds, the die eased to 98 °C, and Linux's throttle counts all but stopped: the SMC had taken over
+
+Not yet checked:
+
+- What each level does; the scale differs by model.
+- Sustained load on the 13,3 and the 11,5.
+- How the SMC limits the CPU: the RAPL power limits (PL1 100 W, PL2 125 W) didn't change.
 <!-- keys:end -->
 
 ## Reading the SMC
@@ -362,17 +384,22 @@ known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
   brightness macOS sets (0-255); on Linux it stays 0 with the screen on,
   so it isn't exported. `CLWK` (time since wake) is stuck on the hosts, at
   0 or 65535.
-- `MSTc` / `MSTi` (CPU and GPU thermal limit levels) went 0 → 5 and 0 → 1
-  on the 13,2 at its thermal limit. On the hosts they've only been seen at
-  0, once with the 11,5's die at 97 °C: not yet checked under sustained
-  load.
+- `MSTi` ("2nd GPU Plimit") went 0 → 1 on the 13,2 at its thermal limit,
+  and 0 → 15 on macbook3 alongside `MSTc` under CPU load alone, with the
+  discrete GPU idle: not understood, so not exported.
+- Under full CPU load the 15" hosts are held by heat, not the charger:
+  macbook3 levelled off at 57-58 W on a 55 W and a 79.5 W input limit
+  alike, the die at 100 °C and the fans at full speed
+  (`dumps/rapl-macbook3-140w-2026-12-11.tsv`).
 
 `scripts/unplug-check` (Linux, root) records the charger, battery and
 power keys next to power_supply while the charger is unplugged and
 plugged back in, prompting for each and watching the charge.
 `scripts/rapl-check` (Linux, root) records the power, voltage and
 temperature keys next to RAPL at 1 Hz while stepping CPU load, for
-checking keys on a new model. `scripts/redact-dump` blanks the adapter
+checking keys on a new model, then holds full load for 5 minutes with the
+charger limit, `MSTc` / `MSTi` and the kernel's throttle counts,
+frequency and power limits, to see what limits the machine. `scripts/redact-dump` blanks the adapter
 serials in a `-dump` before it's shared. `scripts/smc-session` and
 `scripts/atlas/` record every key through a session of tests and classify
 them; [scripts/atlas](scripts/atlas/README.md) has the workflow.

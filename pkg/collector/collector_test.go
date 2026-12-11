@@ -38,7 +38,7 @@ const header = `
 func TestCollectAll(t *testing.T) {
 	r := fakeReader{
 		"PDTR": 31.11, "PSTR": 26.79, "VD0R": 19.124, "ID0R": 1.418, "PC0R": 15.18,
-		"ACIC": 2904, "ACPW": 55176, "AC-W": 3, "MSLD": 1, "LDSD": 0,
+		"ACIC": 2904, "ACPW": 55176, "AC-W": 3, "MSLD": 1, "LDSD": 0, "MSTc": 0,
 	}
 	reg := prometheus.NewPedanticRegistry()
 	reg.MustRegister(New(r, keys.All, quiet))
@@ -52,6 +52,9 @@ applesmc_ac_input_limit_watts{key="ACPW"} 55.176
 # HELP applesmc_ac_port The port the Apple SMC draws charger power through, numbered as the SMC does; -1 on battery.
 # TYPE applesmc_ac_port gauge
 applesmc_ac_port{key="AC-W"} 3
+# HELP applesmc_cpu_limit_level How hard the Apple SMC is limiting the CPU, for heat: 0 not at all, higher harder. The scale differs by model (0-31 seen on a 14,3, 0-6 on a 13,2).
+# TYPE applesmc_cpu_limit_level gauge
+applesmc_cpu_limit_level{key="MSTc"} 0
 # HELP applesmc_display_state The built-in display's state as the Apple SMC reports it: 3 on, 0 off; no other value has been seen.
 # TYPE applesmc_display_state gauge
 applesmc_display_state{key="LDSD"} 0
@@ -68,7 +71,7 @@ applesmc_scrape_success 1
 	names := []string{
 		"applesmc_dc_in_amps", "applesmc_dc_in_volts", "applesmc_power_watts", "applesmc_scrape_success",
 		"applesmc_ac_input_limit_amps", "applesmc_ac_input_limit_watts", "applesmc_ac_port",
-		"applesmc_display_state", "applesmc_lid_closed",
+		"applesmc_display_state", "applesmc_lid_closed", "applesmc_cpu_limit_level",
 	}
 	if err := testutil.GatherAndCompare(reg, strings.NewReader(want), names...); err != nil {
 		t.Error(err)

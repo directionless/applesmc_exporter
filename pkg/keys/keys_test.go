@@ -76,6 +76,7 @@ func TestMetricNames(t *testing.T) {
 		`applesmc_ac_port{key="AC-W"}`,
 		`applesmc_lid_closed{key="MSLD"}`,
 		`applesmc_display_state{key="LDSD"}`,
+		`applesmc_cpu_limit_level{key="MSTc"}`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("series:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))

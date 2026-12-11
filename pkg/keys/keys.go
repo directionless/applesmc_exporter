@@ -149,10 +149,11 @@ var All = []Key{
 		Checks: []string{
 			"2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: about 96.8% of the adapter's offered current (D?IR at the port in use), capped at 2904 mA (45 W, 2.25 A offered: 2176 mA; 87 W, 4.3 A: 2904); 0 on battery",
 			"2026-12-11, macbook1-3 (13,3, 14,3), each on an adapter offering 20 V 3 A: 2904 mA on the charger, 0 for the 5 minutes unplugged, 2904 again on it",
+			"2026-12-11, macbook3 (14,3), its 140 W adapter: offered 3000 mA through one cable (2904 mA, as above) and 4700 mA through a 5 A cable, giving 4184 mA: below 96.8% of the offer, so the 14,3 caps it, as the 13,2 caps it at 2904",
 			"2026-12-11, macbook4 (11,5, MagSafe 2, 85 W adapter): 4096 mA on the charger, 0 unplugged, 4096 again on it",
 		},
 		Unchecked: []string{
-			"Whether the SMC holds DC in to it: DC in never came near it (at most 2.18 A, on macbook2).",
+			"Whether the SMC holds DC in to it (see ACPW).",
 		},
 	},
 	{
@@ -164,10 +165,11 @@ var All = []Key{
 		Checks: []string{
 			"2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: ACIC × the port's lowest voltage (D?VM: 2904 mA × 19 V = 55176, 2176 × 19 = 41344), lower for a few seconds after plugging in (13794 = 2904 × 4.75 V, before the adapter went up from 5 V); 0 on battery",
 			"2026-12-11, macbook1-3: 55176 mW (= 2904 mA × 19 V) on the charger, 0 for the 5 minutes unplugged, 55176 again on it (macbook1 read 13794 mW for a moment first, as on the 13,2)",
+			"2026-12-11, macbook3: 79496 mW (= 4184 mA × 19 V) once its 140 W adapter was on a 5 A cable, up from 55176 on a 3 A one",
 			"2026-12-11, macbook4 (11,5): 85000 mW on its 85 W adapter, 0 unplugged, 85000 again on it",
 		},
 		Unchecked: []string{
-			"Whether the SMC holds DC in to it: DC in never came near it (at most 39 W).",
+			"Whether the SMC holds DC in to it. Under full CPU load the hosts were held by heat first: macbook3 levelled off at 57-58 W with its limit at 55.2 W and at 79.5 W alike, at 100 °C with the fans at full speed (2026-12-11). CPU and GPU load together, or charging a flat battery under load, may reach it.",
 		},
 	},
 	{
@@ -217,6 +219,26 @@ var All = []Key{
 		},
 		Unchecked: []string{
 			"Whether Linux blanking the console with the lid open (bl_power, DPMS) moves it.",
+		},
+	},
+	{
+		Name: "MSTc", Type: "ui8",
+		Means:  "how hard the SMC is limiting the CPU for heat (0 not at all)",
+		Metric: "applesmc_cpu_limit_level",
+		Help:   "How hard the Apple SMC is limiting the CPU, for heat: 0 not at all, higher harder. The scale differs by model (0-31 seen on a 14,3, 0-6 on a 13,2).",
+		Labels: []Label{{"key", "MSTc"}},
+		Sources: []Source{
+			{sensorKey, "CPU Plimit"},
+		},
+		Checks: []string{
+			"2026-12-11, MacBookPro13,2 on macOS, CPU and GPU at full load: 0 for the first 56 s, then between 1 and 6 with the die at 93-95 °C, rising and falling, until the load stopped",
+			"2026-12-11, macbook1-4: 0 in every dump (idle), and on macbook4 (11,5) once with the die at 97 °C",
+			"2026-12-11, macbook3 (14,3), all 8 CPUs busy for 5 minutes: 0 through 40 s at 100.9 °C with the fans at full speed and Linux counting 100-300 thermal-throttle events a second; then 0 to 31 in 25 s, held at 31 until the load stopped, 0 by the first sample after. At 31 the CPU dropped to about 40 W for a second every few seconds, the die eased to 98 °C, and Linux's throttle counts all but stopped: the SMC had taken over",
+		},
+		Unchecked: []string{
+			"What each level does; the scale differs by model.",
+			"Sustained load on the 13,3 and the 11,5.",
+			"How the SMC limits the CPU: the RAPL power limits (PL1 100 W, PL2 125 W) didn't change.",
 		},
 	},
 }
