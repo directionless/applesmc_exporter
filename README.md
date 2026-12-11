@@ -29,6 +29,7 @@ On Linux it must run as root: reading a key means writing its index to
 ```
 applesmc_exporter [-listen :9111] [-smc-path /sys/devices/platform/applesmc.768] [-debug]
 applesmc_exporter -dump
+applesmc_exporter -sample 2s [-count N] [KEY ...]
 applesmc_exporter -version
 ```
 
@@ -43,6 +44,12 @@ applesmc_exporter -version
   finding out what a machine has. A running exporter moves the driver's
   selected index too: rows it disturbs show `error: key_at_index moved`,
   so stop the service first for a clean dump.
+- `-sample`: read the named keys (default: every key that decodes) at
+  this interval and print a TSV row each time, a unix-ms column first;
+  `-count` stops after that many rows. For watching keys while you do
+  things to the machine; `scripts/smc-session` wraps it (see
+  [scripts/atlas](scripts/atlas/README.md)). Like `-dump`, it collides
+  with a running exporter on Linux.
 - `-debug`: log every HTTP request in full.
 
 At startup it scans every key once, to learn where each one is, and exits
@@ -267,7 +274,9 @@ known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
 `scripts/rapl-check` (Linux, root) records the power, voltage and
 temperature keys next to RAPL at 1 Hz while stepping CPU load, for
 checking keys on a new model. `scripts/redact-dump` blanks the adapter
-serials in a `-dump` before it's shared.
+serials in a `-dump` before it's shared. `scripts/smc-session` and
+`scripts/atlas/` record every key through a session of tests and classify
+them; [scripts/atlas](scripts/atlas/README.md) has the workflow.
 
 ## Adding a key
 

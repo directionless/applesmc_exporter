@@ -1,0 +1,60 @@
+#!/bin/bash
+# smc-session: record every SMC key while you do things to the machine,
+# with the times of what you did, for finding what each key follows.
+#
+#   scripts/smc-session DIR [SECONDS] [INTERVAL]   # record (default 3600 s, 2 s)
+#   scripts/smc-session mark DIR LABEL...          # note an event, from another shell
+#   touch DIR/stop                                 # end early (or Ctrl-C)
+#
+# Writes DIR/smc.tsv (applesmc_exporter -sample of every key that decodes),
+# DIR/events ("unix-seconds label") and full -dumps as DIR/dump-<unix>.txt:
+# every 30 s on macOS, at the start and end on Linux, where a second reader
+# would move the driver's key_at_index under the sampler. Linux needs root;
+# stop the exporter service first.
+#
+# Then: scripts/atlas/windows.py DIR/smc.tsv DIR/events shows what each step
+# moved; scripts/atlas/trim.py and dumpseries.py pack DIR for dumps/
+# (dumpseries blanks the adapter serial; the raw dumps here still hold it).
+#
+# EXPORTER is the binary (default ./applesmc_exporter, from make build).
+set -eu
+
+EXPORTER=${EXPORTER:-./applesmc_exporter}
+
+if [ "${1:-}" = mark ]; then
+	[ $# -ge 3 ] || { echo "usage: $0 mark DIR LABEL..." >&2; exit 2; }
+	d=$2
+	shift 2
+	echo "$(date +%s) $*" >> "$d/events"
+	exit 0
+fi
+
+[ $# -ge 1 ] || { echo "usage: $0 DIR [SECONDS] [INTERVAL]" >&2; exit 2; }
+d=$1 secs=${2:-3600} every=${3:-2}
+[ -x "$EXPORTER" ] || { echo "smc-session: no $EXPORTER; make build, or set EXPORTER" >&2; exit 1; }
+mkdir -p "$d"
+rm -f "$d/stop"
+
+dump() { "$EXPORTER" -dump > "$d/dump-$(date +%s).txt"; }
+
+echo "$(date +%s) start" >> "$d/events"
+dump
+"$EXPORTER" -sample "${every}s" -count $((secs / every)) > "$d/smc.tsv" &
+sampler=$!
+trap 'kill $sampler 2>/dev/null || true' INT TERM
+last=$(date +%s)
+while kill -0 $sampler 2>/dev/null; do
+	if [ -e "$d/stop" ]; then
+		kill $sampler 2>/dev/null || true
+		break
+	fi
+	if [ "$(uname -s)" = Darwin ] && [ $(($(date +%s) - last)) -ge 30 ]; then
+		dump
+		last=$(date +%s)
+	fi
+	sleep 1
+done
+wait $sampler 2>/dev/null || true
+echo "$(date +%s) stop" >> "$d/events"
+dump
+echo "smc-session: $(($(wc -l < "$d/smc.tsv") - 1)) rows in $d/smc.tsv" >&2

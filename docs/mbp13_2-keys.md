@@ -1,12 +1,32 @@
 # Keys of a MacBookPro13,2
 
-A 13" 2016 MacBook Pro (i5-6267U, Iris 550 with eDRAM, Touch Bar and T1; SMC 2.37f25) on macOS 12.7.6, read with `applesmc_exporter -dump` and a 1-2 Hz sampler through IOKit, 2026-12-10 to 2026-12-11. Not one of the hosts' models: what holds here is a lead for 14,3, not evidence. The raw readings are in [`dumps/`](../dumps/).
+A 13" 2016 MacBook Pro (i5-6267U, Iris 550 with eDRAM, Touch Bar and T1;
+SMC 2.37f25) on macOS 12.7.6, read through IOKit with `applesmc_exporter
+-dump` and `-sample`, 2026-12-10 and -11. Not one of the hosts' models:
+what holds here is a lead for 14,3, not evidence for it. The recordings
+are in [`dumps/`](../dumps/); [`mbp13_2-atlas.tsv`](mbp13_2-atlas.tsv)
+has every key with its class and every published name found.
 
-What was done to it: CPU load (0-8 threads), GPU load (a Metal compute loop), both at once until the fans and thermal limits engaged; four adapters (45-140 W) one at a time and two at once, in each USB-C port; on battery, then charging from 86%; screen brightness; disk writes; a USB 3 stick in three ports; the keyboard backlight; the camera; the speakers; a heat pack on the palm rests, the trackpad and three spots underneath; the lid closed until it slept, then opened.
+What was done to it: CPU load (0-8 threads), GPU load (a Metal compute
+loop), both at once until the fans and thermal limits engaged; four
+adapters (45-140 W) one at a time and two at once, in each USB-C port; on
+battery, then charging from 86%; screen brightness; disk writes; a USB 3
+stick in three ports; the keyboard backlight; the camera; the speakers; a
+heat pack on the palm rests, the trackpad and three spots underneath; the
+lid closed until it slept, then opened.
 
-Of its 873 keys: 127 have a finding below; 174 more changed during the tests without one (136 of them with no published name either); the other 572 never changed (limits, settings, constants, and rails that read 0). [`mbp13_2-atlas.tsv`](mbp13_2-atlas.tsv) classifies all of them, with every published name found.
+Published names are from iStat's sensor list for this model
+(acidanthera/VirtualSMC, Docs/iStat.txt), Apple's libSMC sensor
+descriptions (Docs/SMCSensorKeys.txt), VirtualSMC's Docs/SMCKeys.txt, and
+the Stats app (exelban/stats, Modules/Sensors/values.swift); the first
+that names a key is shown. `?` in a key stands for the port number, 1-4.
 
-Published names are from iStat's sensor list for this model (acidanthera/VirtualSMC, Docs/iStat.txt), Apple's libSMC sensor descriptions (Docs/SMCSensorKeys.txt), VirtualSMC's Docs/SMCKeys.txt, and the Stats app (exelban/stats, Modules/Sensors/values.swift); the first that names a key is shown. `?` in a family stands for the port number 1-4.
+The section between the markers is generated: change
+[`mbp13_2-findings.tsv`](mbp13_2-findings.tsv) and run
+`scripts/atlas/mbp13_2` (see [scripts/atlas](../scripts/atlas/README.md)).
+
+<!-- atlas:begin -->
+Of its 873 keys: 127 have a finding below; 170 more changed during the tests without one (135 with no published name either); the other 576 never changed (limits, settings, constants, and rails that read 0).
 
 ## Findings
 
@@ -65,14 +85,14 @@ Published names are from iStat's sensor list for this model (acidanthera/Virtual
 | `ACEN` | `ui8` | 1 on AC, 0 on battery |  |
 | `ACIC` | `ui16` | input current limit, ~96.8% of offer, cap 3 A |  |
 | `ACPW` | `ui32` | input power limit = ACIC x D?VM |  |
-| `D?CA` | `ui16` | attach count |  |
-| `D?CD` | `ui16` | detach count |  |
-| `D?CR` | `ui16` | USB-PD contract count |  |
-| `D?IR` | `ui16` | the attached adapter's offered current, mA (its contract, not a measurement) |  |
-| `D?JB` | `ui32` | power allotted to an attached device, mW (15000 attached, 7500 not) |  |
-| `D?LR` | `ui8` | power-source state: 0 powering us, 2 adapter attached not chosen, 1 none (a USB device is still 1) |  |
+| `D?CA` | `ui16` | attach count: +1 at each plug |  |
+| `D?CD` | `ui16` | detach count: +1 at each unplug |  |
+| `D?CR` | `ui16` | USB-PD contract count: the charger port went up by 2 across a sleep and wake; a USB device never moved it |  |
+| `D?IR` | `ui16` | the attached adapter's offered current, mA: its contract, not a measurement |  |
+| `D?JB` | `ui32` | power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise |  |
+| `D?LR` | `ui8` | power-source state: 0 the adapter powering us, 2 an adapter attached but not chosen, 1 none (a USB device still reads 1) |  |
 | `D?VM` | `ui16` | the attached adapter's lowest voltage, mV |  |
-| `D?VR` | `ui16` | the attached adapter's offered voltage, mV, in use or not; 0 with none. D1 top left, D2 bottom left, D3 top right, D4 bottom right |  |
+| `D?VR` | `ui16` | the attached adapter's offered voltage, mV, in use or not; 0 with none. Ports: D1 top left, D2 bottom left, D3 top right, D4 bottom right |  |
 | `D?VX` | `ui16` | the attached adapter's highest voltage, mV |  |
 
 ### Temperatures
@@ -145,177 +165,185 @@ Published names are from iStat's sensor list for this model (acidanthera/Virtual
 | `DT0B` | `sp78` | threshold 85 |  |
 | `DT0C` | `sp78` | threshold 115 |  |
 
-## Named, but always 0
-
-iStat lists 43 rail sensors for this model that read exactly 0 throughout, including while the rail they name was in use (display and keyboard backlight, camera, SSD, Wi-Fi):
-
-`I18C` 1.8V, `IAPC` Wireless, `IB0L` Battery, `IBLR` Display Backlight, `IBTC` Bluetooth, `ICAC` CPU IA Core, `ICAM` CPU IA Core (IMON), `ICEC` CPU VccEDRAM, `ICGC` Intel GPU, `ICGM` Intel GPU (IMON), `ICMC` Camera, `ICSC` CPU VCCSA, `IHCC` SSD 3.3V, `IHNC` SSD NAND, `IKBC` Keyboard Backlight, `ILDC` Display, `IM0C` 1.2V (CPU & Memory), `IM1C` 1.8V Memory, `IMCC` 1.2V CPU, `IO3R` 3.3V Other, `IO5R` 5V Other, `IS1C` 1.0V Southbridge IO, `ISCC` Platform Controller Hub PC, `IT3C` Keyboard/Trackpad, `ITAR` Trackpad Actuator, `IULC` Left Thunderbolt, `IURC` Right Thunderbolt, `PCAC` CPU Core, `PCAM` CPU Core (IMON), `PCEC` CPU VccEDRAM, `PCGC` Intel GPU, `PCGM` Intel GPU (IMON), `PCSC` CPU VCCSA, `PHCC` SSD 3.3V S5, `PHNC` NAND 2.7V S4, `PM0C` Memory 1.2V S3, `PM1C` Memory 1.8V, `PMCC` CPU/Memory 1.2V, `PO3R` 3.3V S4, `PO5R` 5V S4, `PS1C` Southbridge IO 1.0V, `PTAR` Trackpad Actuator, `VSCC` Southbridge VCC.
-
-The rails that do read are the calibrated `IC0R`, `ID0R`, `IPBR` and their raw lowercase twins (`ID0r`, `IPBr`, and `IO3r`, `IO5r`, `IM0c`, `IM1c`, `ICEc`: small counts near the noise floor, uncalibrated).
-
-No key followed the keyboard backlight (off, middle, full), the camera (Photo Booth on for a minute), or the speakers; on this model the keyboard backlight and camera are probably the T1's.
-
 ## Changed, meaning unknown
 
-Several raw ADC channels follow load closely (`ADC0`, `ADC3`, `ADCc`, `ADCl`, `ADCm`: r 0.97-0.98 with DC in; `ADC4` inversely), and `ADC5` falls as the CPU heats (r -0.94), as a thermistor's count would. Which sensor each one feeds is open.
+Where they changed (recordings, or "dumps": between full dumps), and the load they follow (r of 0.8 or more, in recordings where that load stepped). Changing strings are left out.
 
-What moved them, as far as the tests show. "dumps" means it differed between full dumps, not within a recording.
-
-| Key | Type | Range | Moved in | Follows | Published as |
+| Key | Type | Range | Changed in | Follows | Published as |
 |---|---|---|---|---|---|
-| `AC-h` | `ui8` | 239..255 | run2, run3, run4, batt, hands+dumps |  |  |
-| `AC-l` | `ui8` | 225..226 | hands+dumps |  |  |
-| `AC-p` | `ui8` | 0..5 | run3, run4+dumps |  |  |
-| `AC-s` | `ui16` | 0..5 | run2, run4+dumps |  |  |
-| `AC-t` | `ui16` | 8..19 | run2, run3, run4+dumps |  |  |
-| `ADC0` | `ui16` | 38..1422 | idle, hands, hot+dumps | gpu+0.97 sys+0.97 cpu+0.92 |  |
-| `ADC1` | `ui16` | 2910..2918 | idle, hands, hot+dumps |  |  |
-| `ADC2` | `ui16` | 16..21 | idle, hands, hot+dumps |  |  |
-| `ADC3` | `ui16` | 34..754 | idle, hands, hot+dumps | gpu+0.97 sys+0.96 cpu+0.92 |  |
-| `ADC4` | `ui16` | 3541..3598 | idle, hands, hot+dumps | gpu-0.95 sys-0.95 cpu-0.89 |  |
-| `ADC5` | `ui16` | 1608..1718 | idle, hands, hot+dumps | cpu_temp-0.94 |  |
-| `ADC6` | `ui16` | 10..14 | idle, hands, hot+dumps |  |  |
-| `ADC7` | `ui16` | 5..9 | idle, hands, hot+dumps |  |  |
-| `ADC8` | `ui16` | 9..14 | idle, hands, hot+dumps |  |  |
-| `ADC9` | `ui16` | 1..9 | idle, hands, hot+dumps | gpu+0.85 sys+0.82 |  |
-| `ADCa` | `ui16` | 4..9 | idle, hands, hot+dumps |  |  |
-| `ADCb` | `ui16` | 4..8 | idle, hands, hot+dumps |  |  |
-| `ADCc` | `ui16` | 24..716 | idle, hands, hot+dumps | gpu+0.97 sys+0.97 cpu+0.91 |  |
-| `ADCd` | `ui16` | 11..16 | idle, hands, hot+dumps |  |  |
+| `AC-h` | `ui8` | 239..255 | ports, adapters1, adapters2, battery, hands; dumps |  |  |
+| `AC-l` | `ui8` | 225..226 | hands; dumps |  |  |
+| `AC-p` | `ui8` | 2..5 | adapters1, adapters2; dumps |  |  |
+| `AC-s` | `ui16` | 0..5 | ports, adapters2; dumps |  |  |
+| `AC-t` | `ui16` | 8..19 | ports, adapters1, adapters2; dumps |  |  |
+| `ADC0` | `ui16` | 38..1422 | idle, hands, hot; dumps | gpu+0.97 sys+0.97 cpu+0.92 |  |
+| `ADC1` | `ui16` | 2910..2918 | idle, hands, hot; dumps |  |  |
+| `ADC2` | `ui16` | 16..21 | idle, hands, hot; dumps |  |  |
+| `ADC3` | `ui16` | 34..754 | idle, hands, hot; dumps | gpu+0.97 sys+0.96 cpu+0.92 |  |
+| `ADC4` | `ui16` | 3541..3598 | idle, hands, hot; dumps | gpu-0.95 sys-0.95 cpu-0.89 |  |
+| `ADC5` | `ui16` | 1608..1718 | idle, hands, hot; dumps | cpu_temp-0.94 |  |
+| `ADC6` | `ui16` | 10..14 | idle, hands, hot; dumps |  |  |
+| `ADC7` | `ui16` | 5..9 | idle, hands, hot; dumps |  |  |
+| `ADC8` | `ui16` | 9..14 | idle, hands, hot; dumps |  |  |
+| `ADC9` | `ui16` | 1..9 | idle, hands, hot; dumps | gpu+0.85 sys+0.82 |  |
+| `ADCa` | `ui16` | 4..9 | idle, hands, hot; dumps |  |  |
+| `ADCb` | `ui16` | 4..8 | idle, hands, hot; dumps |  |  |
+| `ADCc` | `ui16` | 24..716 | idle, hands, hot; dumps | gpu+0.97 sys+0.97 cpu+0.91 |  |
+| `ADCd` | `ui16` | 11..16 | idle, hands, hot; dumps |  |  |
 | `ADCe` | `ui16` | 0..1 | hot |  |  |
-| `ADCf` | `ui16` | 5..10 | idle, hands, hot+dumps |  |  |
-| `ADCg` | `ui16` | 12..19 | idle, hands, hot+dumps |  |  |
-| `ADCh` | `ui16` | 0..4 | idle, hands, hot+dumps |  |  |
-| `ADCi` | `ui16` | 5..16 | idle, hands, hot+dumps |  |  |
-| `ADCj` | `ui16` | 1..12 | idle, hands, hot+dumps |  |  |
-| `ADCk` | `ui16` | 802..1454 | idle, hands, hot+dumps | cpu+0.87 |  |
-| `ADCl` | `ui16` | 0..1408 | idle, hands, hot+dumps | gpu+0.98 sys+0.96 cpu+0.83 |  |
-| `ADCm` | `ui16` | 4..764 | idle, hands, hot+dumps | gpu+0.98 sys+0.95 cpu+0.83 |  |
-| `ADCn` | `ui16` | 5..9 | idle, hands, hot+dumps |  |  |
-| `B0FG` | `hex_` |  | +dumps |  |  |
-| `B0OS` | `hex_` |  | +dumps |  | Battery Extended Operation Status (kBExtendedOperationStatusCmd) (VirtualSMC) |
-| `B0RI` | `ui16` | 0..3667 | hands+dumps |  |  |
-| `B0St` | `hex_` |  | +dumps |  | Battery Status (VirtualSMC) |
-| `B0TF` | `ui16` | 0..65535 | batt, idle, hands+dumps | dc_in-0.83 | Battery Average Time to Full (VirtualSMC) |
-| `BBIF` | `ui8` | 0..74 | run2, run4, batt |  |  |
-| `BDD1` | `ui8` | 13..26 | run2, batt, idle, hands+dumps |  |  |
-| `BDD2` | `ui8` | 12..26 | run2, batt, idle, hands+dumps |  |  |
-| `BDD3` | `ui8` | 12..26 | run2, batt, idle, hands+dumps |  |  |
-| `BFWC` | `ui16` | 8723..8979 | +dumps |  |  |
-| `BIMX` | `ui16` | 4394..6659 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps |  |  |
-| `BL0A` | `hex_` |  | +dumps |  |  |
-| `BL0B` | `hex_` |  | +dumps |  |  |
-| `BLTO` | `ui32` | 3.76179e+07..3.92987e+09 | +dumps |  |  |
-| `BQD1` | `ui16` | 3616..4000 | +dumps |  | Battery Cell 1 Depth of Discharge (kDOD0) (VirtualSMC) |
-| `BQD2` | `ui16` | 3648..4072 | ts1+dumps |  | Battery Cell 2 Depth of Discharge (kDOD1) (VirtualSMC) |
-| `BQD3` | `ui16` | 3640..4032 | ts1+dumps |  | Battery Cell 3 Depth of Discharge (kDOD2) (VirtualSMC) |
-| `BROS` | `ui16` | 0..150 | run2, run4, batt |  |  |
-| `BRSC` | `ui16` | 82..100 | run2, batt, idle, hands+dumps |  | Battery State of Charge (VirtualSMC) |
-| `BRTH` | `si8` | 1..5 | run2, run4, batt |  |  |
-| `BRTM` | `si8` | -1..5 | run2, run4, batt |  |  |
-| `BRTP` | `ui16` | 0..1 | run2, run4 |  |  |
-| `BSIn` | `hex_` |  | +dumps |  |  |
-| `BTIL` | `ui16` | 472..3456 | run2, run4, batt+dumps | dc_in-0.83 |  |
-| `BTTI` | `ui8` | 1..2 | run2+dumps |  |  |
-| `BTVI` | `ui8` | 0..3 | run2, batt+dumps | dc_in+0.82 |  |
-| `BTVS` | `fp1f` | 0.743408..0.769196 | batt+dumps | dc_in+0.82 |  |
-| `Bvt1` | `ui32` | 3.76179e+07..3.92987e+09 | +dumps |  |  |
-| `CH0B` | `hex_` |  | +dumps |  |  |
-| `CHBV` | `ui16` | 12712..12720 | hands+dumps |  | Battery Charging Voltage (kChargingVoltage, mV) (VirtualSMC) |
-| `CHGC` | `ui16` | 7170..55434 | batt, hands+dumps |  |  |
-| `CHGI` | `ui16` | 0..768 | batt, idle, hands+dumps | dc_in+0.84 |  |
-| `CHGV` | `ui16` | 12712..12720 | hands+dumps |  |  |
-| `CHII` | `ui16` | 0..1452 | batt |  |  |
-| `CLKT` | `ui32` | 34741..38570 | idle, hands, hot+dumps |  |  |
-| `D1JD` | `{jst` |  | +dumps |  |  |
+| `ADCf` | `ui16` | 5..10 | idle, hands, hot; dumps |  |  |
+| `ADCg` | `ui16` | 12..19 | idle, hands, hot; dumps |  |  |
+| `ADCh` | `ui16` | 0..4 | idle, hands, hot; dumps |  |  |
+| `ADCi` | `ui16` | 5..16 | idle, hands, hot; dumps |  |  |
+| `ADCj` | `ui16` | 1..12 | idle, hands, hot; dumps |  |  |
+| `ADCk` | `ui16` | 802..1454 | idle, hands, hot; dumps | cpu+0.87 |  |
+| `ADCl` | `ui16` | 0..1408 | idle, hands, hot; dumps | gpu+0.98 sys+0.96 cpu+0.83 |  |
+| `ADCm` | `ui16` | 4..764 | idle, hands, hot; dumps | gpu+0.98 sys+0.95 cpu+0.83 |  |
+| `ADCn` | `ui16` | 5..9 | idle, hands, hot; dumps |  |  |
+| `B0FG` | `hex_` |  | dumps |  |  |
+| `B0OS` | `hex_` |  | dumps |  | Battery Extended Operation Status (kBExtendedOperationStatusCmd) (VirtualSMC) |
+| `B0RI` | `ui16` | 0..3667 | hands; dumps |  |  |
+| `B0St` | `hex_` |  | dumps |  | Battery Status (VirtualSMC) |
+| `B0TF` | `ui16` | 0..65535 | battery, idle, hands; dumps | dc_in-0.83 | Battery Average Time to Full (VirtualSMC) |
+| `BBIF` | `ui8` | 0..74 | ports, adapters2, battery |  |  |
+| `BDD1` | `ui8` | 13..26 | ports, battery, idle, hands; dumps |  |  |
+| `BDD2` | `ui8` | 12..26 | ports, battery, idle, hands; dumps |  |  |
+| `BDD3` | `ui8` | 12..26 | ports, battery, idle, hands; dumps |  |  |
+| `BFWC` | `ui16` |  | dumps |  |  |
+| `BIMX` | `ui16` | 4394..6659 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
+| `BL0A` | `hex_` |  | dumps |  |  |
+| `BL0B` | `hex_` |  | dumps |  |  |
+| `BLTO` | `ui32` |  | dumps |  |  |
+| `BQD1` | `ui16` |  | dumps |  | Battery Cell 1 Depth of Discharge (kDOD0) (VirtualSMC) |
+| `BQD2` | `ui16` | 3648..3672 | cpusteps; dumps |  | Battery Cell 2 Depth of Discharge (kDOD1) (VirtualSMC) |
+| `BQD3` | `ui16` | 3640..3648 | cpusteps; dumps |  | Battery Cell 3 Depth of Discharge (kDOD2) (VirtualSMC) |
+| `BROS` | `ui16` | 0..150 | ports, adapters2, battery |  |  |
+| `BRSC` | `ui16` | 82..100 | ports, battery, idle, hands; dumps |  | Battery State of Charge (VirtualSMC) |
+| `BRTH` | `si8` | 1..5 | ports, adapters2, battery |  |  |
+| `BRTM` | `si8` | -1..5 | ports, adapters2, battery |  |  |
+| `BRTP` | `ui16` | 0..1 | ports, adapters2 |  |  |
+| `BSIn` | `hex_` |  | dumps |  |  |
+| `BTIL` | `ui16` | 472..3456 | ports, adapters2, battery; dumps | dc_in-0.83 |  |
+| `BTTI` | `ui8` | 1..2 | ports; dumps |  |  |
+| `BTVI` | `ui8` | 0..3 | ports, battery; dumps | dc_in+0.82 |  |
+| `BTVS` | `fp1f` | 0.743408..0.769196 | battery; dumps | dc_in+0.82 |  |
+| `Bvt1` | `ui32` |  | dumps |  |  |
+| `CH0B` | `hex_` |  | dumps |  |  |
+| `CHBV` | `ui16` | 12712..12720 | hands; dumps |  | Battery Charging Voltage (kChargingVoltage, mV) (VirtualSMC) |
+| `CHGC` | `ui16` | 7170..55434 | battery, hands; dumps |  |  |
+| `CHGI` | `ui16` | 0..768 | battery, idle, hands; dumps | dc_in+0.84 |  |
+| `CHGV` | `ui16` | 12712..12720 | hands; dumps |  |  |
+| `CHII` | `ui16` | 0..1452 | battery |  |  |
+| `CLKT` | `ui32` | 34741..38570 | idle, hands, hot; dumps |  |  |
+| `D1JD` | `{jst` |  | dumps |  |  |
 | `D2JA` | `ui32` | 7500..15000 | hands |  |  |
-| `D2JD` | `{jst` |  | +dumps |  |  |
-| `D3Cd` | `hex_` |  | +dumps |  |  |
+| `D2JD` | `{jst` |  | dumps |  |  |
+| `D3Cd` | `hex_` |  | dumps |  |  |
 | `D3JA` | `ui32` | 7500..15000 | hands |  |  |
-| `D3JD` | `{jst` |  | +dumps |  |  |
-| `DM0S` | `ui8` | 1..2 | hands+dumps |  |  |
-| `DM0h` | `ui8` | 1..235 | idle, hands, hot+dumps |  |  |
-| `DUTC` | `flag` |  | +dumps |  |  |
-| `ENV0` | `ui8` | 2..3 | hands+dumps |  |  |
-| `F0VT` | `sp78` | 0..39.5469 | hot+dumps | cpu_temp+0.87 |  |
-| `FOFC` | `ui32` | 31..31 | +dumps |  |  |
-| `FPDc` | `fp79` | 0..34.1797 | hands, hot+dumps | cpu_temp+0.82 |  |
-| `FRmp` | `ui16` | 0..1 | hot+dumps |  |  |
-| `FSDc` | `ui16` | 0..65280 | idle, hands, hot+dumps |  |  |
-| `HDBS` | `ui8` | 0..1 | hands+dumps |  |  |
-| `HDSW` | `hex_` |  | +dumps |  |  |
-| `IBSC` | `flt` | 0.0172811..6.44719 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps | cpu+0.98 bright+0.94 sys+0.92 batt_i-0.80 |  |
-| `ICEc` | `ui16` | 4..9 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps |  |  |
-| `IM0c` | `ui16` | 1..9 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps | gpu+0.84 |  |
-| `IM1c` | `ui16` | 4..18 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps |  |  |
-| `IO3r` | `ui16` | 9..14 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps |  |  |
-| `IO5r` | `ui16` | 5..9 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps |  |  |
-| `KINC` | `ui16` | 65..65 | +dumps |  |  |
-| `LC2D` | `ui16` | 31313..37991 | idle, hands, hot+dumps |  |  |
-| `LC2E` | `ui16` | 31313..37991 | idle, hands, hot+dumps |  |  |
-| `LCCN` | `ui8` | 10..251 | idle, hands, hot+dumps |  |  |
-| `LCCQ` | `ui8` | 1..253 | idle, hands, hot+dumps |  |  |
-| `LCKN` | `ui8` | 0..255 | idle, hands, hot+dumps |  |  |
-| `LCSA` | `ui8` | 3..253 | idle, hands, hot+dumps |  |  |
-| `LCTN` | `ui8` | 0..255 | idle, hands, hot+dumps |  |  |
-| `LCTQ` | `ui8` | 0..255 | idle, hands, hot+dumps |  |  |
-| `LPMC` | `ui32` | 1.05029e+07..1.05029e+07 | +dumps |  |  |
-| `MSAc` | `fp88` | 0..6 | hot+dumps |  |  |
+| `D3JD` | `{jst` |  | dumps |  |  |
+| `DM0S` | `ui8` | 1..2 | hands; dumps |  |  |
+| `DM0h` | `ui8` | 1..235 | idle, hands, hot; dumps |  |  |
+| `DUTC` | `flag` |  | dumps |  |  |
+| `ENV0` | `ui8` | 2..3 | hands; dumps |  |  |
+| `F0VT` | `sp78` | 0..39.5469 | hot; dumps | cpu_temp+0.87 |  |
+| `FOFC` | `ui32` |  | dumps |  |  |
+| `FPDc` | `fp79` | 0..34.1797 | hands, hot; dumps | cpu_temp+0.82 |  |
+| `FRmp` | `ui16` | 0..1 | hot; dumps |  |  |
+| `FSDc` | `ui16` | 0..65280 | idle, hands, hot; dumps |  |  |
+| `HDBS` | `ui8` | 0..1 | hands; dumps |  |  |
+| `HDSW` | `hex_` |  | dumps |  |  |
+| `IBSC` | `flt` | 0.0172811..6.44719 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | cpu+0.98 sys+0.92 batt_i-0.80 |  |
+| `ICEc` | `ui16` | 4..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
+| `IM0c` | `ui16` | 1..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | gpu+0.84 |  |
+| `IM1c` | `ui16` | 4..18 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
+| `IO3r` | `ui16` | 9..14 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
+| `IO5r` | `ui16` | 5..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
+| `KINC` | `ui16` |  | dumps |  |  |
+| `LC2D` | `ui16` | 31313..37991 | idle, hands, hot; dumps |  |  |
+| `LC2E` | `ui16` | 31313..37991 | idle, hands, hot; dumps |  |  |
+| `LCCN` | `ui8` | 10..251 | idle, hands, hot; dumps |  |  |
+| `LCCQ` | `ui8` | 1..253 | idle, hands, hot; dumps |  |  |
+| `LCKN` | `ui8` | 0..255 | idle, hands, hot; dumps |  |  |
+| `LCSA` | `ui8` | 3..253 | idle, hands, hot; dumps |  |  |
+| `LCTN` | `ui8` | 0..255 | idle, hands, hot; dumps |  |  |
+| `LCTQ` | `ui8` | 0..255 | idle, hands, hot; dumps |  |  |
+| `LPMC` | `ui32` |  | dumps |  |  |
+| `MSAc` | `fp88` | 0..6 | hot; dumps |  |  |
 | `MSAg` | `fp88` | 0..1 | hot |  |  |
 | `MSAj` | `fp88` | 0..4 | hot |  |  |
-| `MSBP` | `ui16` | 163..163 | +dumps |  |  |
-| `MSBc` | `ui16` | 0..484 | hands+dumps |  |  |
-| `MSBp` | `ui16` | 163..163 | +dumps |  |  |
-| `MSC0` | `ui32` | 9.81186e+06..9.81191e+06 | hands+dumps |  |  |
-| `MSLC` | `ui8` | 0..6 | hot+dumps |  |  |
+| `MSBP` | `ui16` |  | dumps |  |  |
+| `MSBc` | `ui16` | 0..484 | hands; dumps |  |  |
+| `MSBp` | `ui16` |  | dumps |  |  |
+| `MSC0` | `ui32` | 9.81186e+06..9.81191e+06 | hands; dumps |  |  |
+| `MSLC` | `ui8` | 0..6 | hot; dumps |  |  |
 | `MSLF` | `ui8` | 0..1 | hot |  |  |
 | `MSLG` | `ui8` | 0..1 | hot |  |  |
-| `MSMN` | `ui8` | 18..19 | hands+dumps |  |  |
+| `MSMN` | `ui8` | 18..19 | hands; dumps |  |  |
 | `MSQM` | `ui8` | 1..4 | hands |  |  |
-| `MSQW` | `ui16` | 124..155 | hands+dumps |  |  |
-| `MSSS` | `{mss` |  | +dumps |  |  |
+| `MSQW` | `ui16` | 124..155 | hands; dumps |  |  |
+| `MSSS` | `{mss` |  | dumps |  |  |
 | `MSTj` | `ui8` | 0..1 | hot |  |  |
 | `MSX0` | `ui16` | 22..16446 | hands |  |  |
 | `MSX9` | `ui8` | 0..64 | hands |  |  |
-| `MSac` | `ui8` | 0..6 | hot+dumps |  |  |
+| `MSac` | `ui8` | 0..6 | hot; dumps |  |  |
 | `MSag` | `ui8` | 0..1 | hot |  |  |
 | `MSaj` | `ui8` | 0..1 | hot |  |  |
-| `MSt0` | `flt` | 0..19.8065 | hot+dumps |  |  |
-| `MT0c` | `flt` | 0..6 | hot+dumps |  |  |
+| `MSt0` | `flt` | 0..19.8065 | hot; dumps |  |  |
+| `MT0c` | `flt` | 0..6 | hot; dumps |  |  |
 | `MT0g` | `flt` | 0..1 | hot |  |  |
-| `MT0t` | `flt` | 0..1 | hot+dumps |  |  |
-| `OSWD` | `ui16` | 0..30 | idle, hands, hot+dumps |  | Operating System Watchdog Reboot timer (VirtualSMC) |
-| `PZ0F` | `flt` | 2.191..41.1156 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps | sys+0.98 gpu+0.98 cpu+0.92 cpu_temp+0.81 | Zone 0 Filtered Power (Apple libSMC) |
-| `PZ0T` | `flt` | 0..19.8612 | hot+dumps |  | Zone 0 Abstract Throttle (Apple libSMC) |
-| `PZ1E` | `flt` | 9.29..9.29003 | hands+dumps |  | Zone 1 Target Power (Apple libSMC) |
-| `PZ1F` | `flt` | 0.124542..2.81318 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps | batt_i-0.80 | Zone 1 Filtered Power (Apple libSMC) |
-| `PZ2E` | `flt` | 59.2893..59.29 | hands+dumps |  | Zone 2 Target Power (Apple libSMC) |
-| `PZ2F` | `flt` | 0.0177116..55.6512 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps | gpu-0.89 sys-0.85 bright+0.81 | Zone 2 Filtered Power (Apple libSMC) |
-| `PZ2G` | `flt` | 0.0172811..6.44719 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps | cpu+0.98 bright+0.94 sys+0.91 | Zone 2 average power (Watts) (Apple libSMC) |
-| `QCHA` | `flt` | 0..0.416992 | hot+dumps |  |  |
-| `QCHE` | `flt` | 0..0.255435 | hot+dumps |  |  |
-| `QCHa` | `si8` | -1..7 | hot+dumps |  |  |
-| `QCLA` | `flt` | 0..1 | hot+dumps | cpu_temp+0.91 |  |
-| `QCLE` | `flt` | 0..0.532245 | hot+dumps | cpu_temp+0.85 |  |
-| `QCLV` | `ui8` | 0..101 | hot+dumps | cpu_temp+0.91 |  |
-| `QCLa` | `si8` | -1..2 | hot+dumps | cpu_temp+0.90 |  |
-| `QCLv` | `flt` | 0..0.404802 | hot+dumps | cpu_temp+0.91 |  |
-| `QILE` | `flt` | 0..0.532245 | hot+dumps | cpu_temp+0.85 |  |
-| `QILV` | `ui8` | 0..27 | hot+dumps | cpu_temp+0.85 |  |
-| `QILv` | `flt` | 0..0.106449 | hot+dumps | cpu_temp+0.85 |  |
-| `SAPN` | `ui8` | 0..1 | hands, hot+dumps |  |  |
-| `SBFV` | `hex_` |  | +dumps |  |  |
-| `TA0V` | `sp78` | 15.3867..16.8828 | therm, idle, hands, hot+dumps |  | Ambient virtual temp (DegC) (Apple libSMC) |
-| `TCTD` | `sp78` | -127..1.375 | therm, idle, hands, hot+dumps |  | CPU PECI die temp Trend (DegC) (Apple libSMC) |
-| `TH0B` | `sp78` | -127..31.75 | therm, idle, hands, hot+dumps |  | NAND Proximity 1 (iStat) |
-| `TH0C` | `sp78` | -127..32.375 | therm, idle, hands, hot+dumps | cpu_temp+0.88 | NAND Proximity 2 (iStat) |
-| `TH0F` | `sp78` | -55.9805..-10 | therm, idle, hands, hot+dumps |  | Drive OOBv3 relative filtered temp Max (DegC) (Apple libSMC) |
-| `TH0R` | `sp78` | -127..-47.75 | therm, idle, hands, hot+dumps |  | Drive 0 OOBv3 relative cooked temp Max (DegC) (Apple libSMC) |
-| `TH0a` | `sp78` | -127..32.25 | therm, idle, hands, hot+dumps |  | Drive 0 OOBv3 absolute raw temp A (DegC) (Apple libSMC) |
-| `TH0b` | `sp78` | -127..31.75 | therm, idle, hands, hot+dumps |  | Drive 0 OOBv3 absolute raw temp B (DegC) (Apple libSMC) |
-| `TH0c` | `sp78` | -127..32.375 | therm, idle, hands, hot+dumps | cpu_temp+0.88 | Drive 0 OOBv3 absolute raw temp C (DegC) (Apple libSMC) |
-| `VCSC` | `flt` | 0.00479779..0.00497088 | ts1, run2, run3, run4, batt, idle, hands, hot+dumps |  | CPU VCCSA (iStat) |
-| `WOr0` | `si8` | -1..2 | hot+dumps | cpu_temp+0.86 |  |
-| `WPo0` | `si8` | -1..0 | hot+dumps | gpu+0.84 sys+0.81 |  |
+| `MT0t` | `flt` | 0..1 | hot; dumps |  |  |
+| `OSWD` | `ui16` | 0..30 | idle, hands, hot; dumps |  | Operating System Watchdog Reboot timer (VirtualSMC) |
+| `PZ0F` | `flt` | 2.191..41.1156 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | sys+0.98 gpu+0.98 cpu+0.92 cpu_temp+0.81 | Zone 0 Filtered Power (Apple libSMC) |
+| `PZ0T` | `flt` | 0..19.8612 | hot; dumps |  | Zone 0 Abstract Throttle (Apple libSMC) |
+| `PZ1E` | `flt` | 9.29..9.29003 | hands; dumps |  | Zone 1 Target Power (Apple libSMC) |
+| `PZ1F` | `flt` | 0.124542..2.81318 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | batt_i-0.80 | Zone 1 Filtered Power (Apple libSMC) |
+| `PZ2E` | `flt` | 59.2893..59.29 | hands; dumps |  | Zone 2 Target Power (Apple libSMC) |
+| `PZ2F` | `flt` | 0.0177116..55.6512 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | gpu-0.89 sys-0.85 | Zone 2 Filtered Power (Apple libSMC) |
+| `PZ2G` | `flt` | 0.0172811..6.44719 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | cpu+0.98 sys+0.91 | Zone 2 average power (Watts) (Apple libSMC) |
+| `QCHA` | `flt` | 0..0.416992 | hot; dumps |  |  |
+| `QCHE` | `flt` | 0..0.255435 | hot; dumps |  |  |
+| `QCHa` | `si8` | -1..7 | hot; dumps |  |  |
+| `QCLA` | `flt` | 0..1 | hot; dumps | cpu_temp+0.91 |  |
+| `QCLE` | `flt` | 0..0.532245 | hot; dumps | cpu_temp+0.85 |  |
+| `QCLV` | `ui8` | 0..101 | hot; dumps | cpu_temp+0.91 |  |
+| `QCLa` | `si8` | -1..2 | hot; dumps | cpu_temp+0.90 |  |
+| `QCLv` | `flt` | 0..0.404802 | hot; dumps | cpu_temp+0.91 |  |
+| `QILE` | `flt` | 0..0.532245 | hot; dumps | cpu_temp+0.85 |  |
+| `QILV` | `ui8` | 0..27 | hot; dumps | cpu_temp+0.85 |  |
+| `QILv` | `flt` | 0..0.106449 | hot; dumps | cpu_temp+0.85 |  |
+| `SAPN` | `ui8` | 0..1 | hands, hot; dumps |  |  |
+| `SBFV` | `hex_` |  | dumps |  |  |
+| `TA0V` | `sp78` | 15.3867..16.8828 | thermal, idle, hands, hot; dumps |  | Ambient virtual temp (DegC) (Apple libSMC) |
+| `TCTD` | `sp78` | -127..1.375 | thermal, idle, hands, hot; dumps |  | CPU PECI die temp Trend (DegC) (Apple libSMC) |
+| `TH0B` | `sp78` | -127..31.75 | thermal, idle, hands, hot; dumps |  | NAND Proximity 1 (iStat) |
+| `TH0C` | `sp78` | -127..32.375 | thermal, idle, hands, hot; dumps | cpu_temp+0.88 | NAND Proximity 2 (iStat) |
+| `TH0F` | `sp78` | -55.9805..-10 | thermal, idle, hands, hot; dumps |  | Drive OOBv3 relative filtered temp Max (DegC) (Apple libSMC) |
+| `TH0R` | `sp78` | -127..-47.75 | thermal, idle, hands, hot; dumps |  | Drive 0 OOBv3 relative cooked temp Max (DegC) (Apple libSMC) |
+| `TH0a` | `sp78` | -127..32.25 | thermal, idle, hands, hot; dumps |  | Drive 0 OOBv3 absolute raw temp A (DegC) (Apple libSMC) |
+| `TH0b` | `sp78` | -127..31.75 | thermal, idle, hands, hot; dumps |  | Drive 0 OOBv3 absolute raw temp B (DegC) (Apple libSMC) |
+| `TH0c` | `sp78` | -127..32.375 | thermal, idle, hands, hot; dumps | cpu_temp+0.88 | Drive 0 OOBv3 absolute raw temp C (DegC) (Apple libSMC) |
+| `VCSC` | `flt` | 0.00479779..0.00497088 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  | CPU VCCSA (iStat) |
+| `WOr0` | `si8` | -1..2 | hot; dumps | cpu_temp+0.86 |  |
+| `WPo0` | `si8` | -1..0 | hot; dumps | gpu+0.84 sys+0.81 |  |
+<!-- atlas:end -->
 
-Recordings: `ts1`, `run2`-`run4` CPU steps and adapter changes; `therm` CPU/GPU thermal run; `batt` discharge, brightness/disk sweep, charging; `idle` four minutes idle; `hands` USB, audio, backlights, camera, heat pack, lid and sleep; `hot` CPU+GPU until the fans and limits engaged. Strings (`ch8*`) that changed are left out: adapter strings and rotating test patterns (`MSXK`, `MSXk`, `SECN`).
+## Notes
+
+- The rails that read are the calibrated `IC0R`, `ID0R`, `IPBR` and raw,
+  unfiltered lowercase twins: `ID0r` follows `ID0R` at about 3 mA per
+  count (r 0.89, the gap being filtering); `IO3r`, `IO5r`, `IM0c`,
+  `IM1c`, `ICEc` move by a few counts, near the noise floor.
+- No key followed the keyboard backlight (off, middle, full), the camera
+  (Photo Booth for a minute), or the speakers. On this model the keyboard
+  backlight and camera are probably the T1's.
+- Several raw ADC channels follow load closely (`ADC0`, `ADC3`, `ADCc`,
+  `ADCl`, `ADCm`; `ADC4` inversely), and `ADC5` falls as the CPU heats, as
+  a thermistor's count would. Which sensor each feeds is open.
+- The heat pack placed the sensors: left rear `TTLD`, `TaLC`; centre
+  `TB0T`/`TB2T`, `TM0P`, `TC0P`, both fin stacks; right rear `TTRD`,
+  `TaRC`, weakly `TH0*`; left palm rest `TB1T`; trackpad `Ts1P`, `Ts0P`.
+- `PPBR` is not battery power: 1.7 W on the charger whether the battery
+  is full or charging at 15 W; on battery about 0.4-1.2 W above the
+  battery's discharge.
+- On the charger `PSTR` excludes charging: `PSTR` + `B0AP` = 97.7% of DC
+  in while charging at 15 W.

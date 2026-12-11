@@ -1,0 +1,26 @@
+#!/bin/sh
+# Rebuild docs/mbp13_2-atlas.tsv and the generated part of docs/mbp13_2-keys.md
+# from dumps/ and docs/mbp13_2-findings.tsv.
+#
+#   SRC=dir scripts/atlas/mbp13_2
+#
+# SRC holds the published key lists (see scripts/atlas/README.md); without
+# it the "Published as" column is empty.
+set -eu
+cd "$(dirname "$0")/../.."
+D=dumps/mbp13_2
+python3 -I scripts/atlas/atlas.py --model MacBookPro13,2 ${SRC:+--sources "$SRC"} \
+	--findings docs/mbp13_2-findings.tsv \
+	--dumps $D-macos-2026-12-10.txt $D-2026-12-10.dumps.tsv $D-idle-2026-12-11.dumps.tsv \
+		$D-hands-2026-12-11.dumps.tsv $D-hot-2026-12-11.dumps.tsv \
+	--rec cpusteps=$D-cpusteps-2026-12-10.tsv@cpu,sys,cpu_temp \
+		ports=$D-ports-2026-12-10.tsv@cpu,dc_in,sys \
+		adapters1=$D-adapters1-2026-12-10.tsv@cpu,dc_in,sys \
+		adapters2=$D-adapters2-2026-12-10.tsv@cpu,dc_in,sys \
+		thermal=$D-thermal-2026-12-10.tsv@cpu,gpu,cpu_temp,sys \
+		battery=$D-battery-2026-12-11.tsv@dc_in,batt_i,sys \
+		idle=$D-idle-2026-12-11.tsv \
+		hands=$D-hands-2026-12-11.tsv \
+		hot=$D-hot-2026-12-11.tsv@cpu,gpu,cpu_temp,sys \
+	--out docs/mbp13_2-atlas.tsv
+python3 -I scripts/atlas/gen.py docs/mbp13_2-atlas.tsv docs/mbp13_2-keys.md

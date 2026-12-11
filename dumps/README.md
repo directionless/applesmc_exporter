@@ -1,8 +1,15 @@
 # Dumps
 
-Raw readings behind the evidence in `pkg/keys` and the README. Hostnames
-and models are as the README's "Machines" table gives them. Serials are
-blanked with `scripts/redact-dump`; nothing else is changed.
+Raw readings behind the evidence in `pkg/keys`, the README and
+`docs/mbp13_2-keys.md`. Hostnames and models are as the README's
+"Machines" table gives them. Serials are blanked (`scripts/redact-dump`,
+`scripts/atlas/dumpseries.py`); nothing else is changed.
+
+Formats: `.txt` is a `-dump`; `.tsv` a `-sample`-style recording (a
+unix-ms column, then each key's decoded value; trimmed to the keys that
+changed); `.events` the unix-seconds times of what was done during it;
+`.dumps.tsv` a series of `-dump`s (unix seconds in front; the first dump
+complete, then only the rows that changed).
 
 - `mbp13_2-macos-2026-12-10.txt`: every key of a MacBookPro13,2 on macOS
   12.7.6, from `applesmc_exporter -dump` (IOKit), the 87W adapter attached.
@@ -28,3 +35,15 @@ blanked with `scripts/redact-dump`; nothing else is changed.
 - `mbp13_2-hot-2026-12-11.tsv` and `.events`: the same keys at 0.5 Hz
   through 4 minutes of full CPU and GPU load and the cooldown: the fans,
   the thermal limits.
+- `mbp13_2-cpusteps-2026-12-10.tsv`, `mbp13_2-ports-2026-12-10.tsv`,
+  `mbp13_2-adapters1-2026-12-10.tsv`, `mbp13_2-adapters2-2026-12-10.tsv`
+  and `.events`: the 13,2's first recordings, about 200 keys at 1 Hz with
+  20 s CPU load steps: on the 87W; unplugged and the charger moved
+  through every port; the 140W with the 61W; the 87W with the Anker 45W
+  (the sequence is in the history of TODO.md, up to commit 4082151).
+- `mbp13_2-thermal-2026-12-10.tsv` and `.events`: 55 power and
+  temperature keys through idle, CPU, GPU and both, 90 s each.
+- `mbp13_2-idle-2026-12-11.tsv`: four minutes idle, every key.
+- `mbp13_2-2026-12-10.dumps.tsv`, `mbp13_2-idle-2026-12-11.dumps.tsv`,
+  `mbp13_2-hands-2026-12-11.dumps.tsv`, `mbp13_2-hot-2026-12-11.dumps.tsv`:
+  the full dumps taken around and during those sessions.

@@ -1,0 +1,102 @@
+# What we established for each MacBookPro13,2 key, from the recordings in dumps/.
+# key<TAB>finding; ? stands for one character (the port number). Read by scripts/atlas/atlas.py.
+AC-I	counter, steps at plug events
+AC-W	port in use, -1 on battery; bigger adapter wins
+ACDI	copy of ACIC
+ACEN	1 on AC, 0 on battery
+ACIC	input current limit, ~96.8% of offer, cap 3 A
+ACPW	input power limit = ACIC x D?VM
+B0AC	battery current mA, signed
+B0AP	battery power W, signed
+B0AV	battery voltage mV
+B0CT	cycle count
+B0DC	design capacity
+B0FC	full charge capacity
+B0RM	remaining capacity
+BC1V	cell 1 voltage, mV
+BC2V	cell 2 voltage, mV
+BC3V	cell 3 voltage, mV
+BCMV	highest of the three cell voltages (BC1V-BC3V), mV
+BNCR	copy of CHNC
+BPII	battery current A
+BQCC	charge passed mAh (ioreg PassedCharge)
+CHBI	charge current requested mA
+CHNC	not-charging reason (ioreg NotChargingReason)
+CLWK	time since wake, ~100 counts/s, saturates at 65535
+D?CA	attach count: +1 at each plug
+D?CD	detach count: +1 at each unplug
+D?CR	USB-PD contract count: the charger port went up by 2 across a sleep and wake; a USB device never moved it
+D?IR	the attached adapter's offered current, mA: its contract, not a measurement
+D?JB	power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise
+D?LR	power-source state: 0 the adapter powering us, 2 an adapter attached but not chosen, 1 none (a USB device still reads 1)
+D?VM	the attached adapter's lowest voltage, mV
+D?VR	the attached adapter's offered voltage, mV, in use or not; 0 with none. Ports: D1 top left, D2 bottom left, D3 top right, D4 bottom right
+D?VX	the attached adapter's highest voltage, mV
+DPBR	display backlight drive, ~5.4 x LDSB, 2-4 s behind
+DT0A	threshold 80
+DT0B	threshold 85
+DT0C	threshold 115
+EVCT	event counter: went up at sleep
+F0Ac	fan 0 rpm (Left side)
+F0ID	fan 0 label
+F0Mn	fan 0 min rpm (1250, where the fans start)
+F0Mx	fan 0 max rpm (6336)
+F0Tg	fan 0 target rpm
+F1Ac	fan 1 rpm (Right side)
+F1ID	fan 1 label
+F1Mn	fan 1 min rpm
+F1Mx	fan 1 max rpm
+F1Tg	fan 1 target rpm
+IBAC	battery current A, positive discharge
+IC0R	CPU regulator input current
+ID0R	DC in current
+ID0r	raw unfiltered ID0R, ~3 mA/count
+IPBR	current for PPBR
+IPBr	raw unfiltered IPBR
+LDSB	display brightness set, 0-255
+LDSD	display state: 3 on, 0 off
+MSLD	lid switch: 1 closed
+MSTc	CPU thermal limit level: 0, then 2-5 with the die at 93-95 C
+MSTi	GPU limit: flickered to 1 at the thermal limit
+NOPB	unknown: 0, 128 while the lid was closed
+PC0R	CPU regulator input power = VP0R x IC0R
+PCPC	CPU core power = RAPL core
+PCPG	iGPU power (GPU load only)
+PCPT	CPU package power = RAPL package
+PD0R	DC in power = VD0R x ID0R (13,2 name for PDTR)
+PPBR	VP0R x IPBR; tracks discharge on battery, 1.7 W on AC; unexplained
+PSTR	system total power, 1 s delayed, excludes charging
+PZ0G	copy of PC0R
+PZ1G	copy of IPBR
+TaLC	airflow left: warms under the left rear
+TaRC	airflow right: warms under the right rear
+TB0T	battery temp
+TB1T	battery cell under the left palm rest
+TB2T	battery temp
+TBXT	battery temp max
+TC0E	CPU die temp, ~2 C under TC0F
+TC0F	CPU die temp = powermetrics
+TC0P	CPU proximity, slow
+TC1C	core 1 temp
+TC2C	core 2 temp
+TCFC	PECI die-temp filter coefficient: 32 steady, drops to 3-4 on a fast rise
+TCGC	GPU temp on die
+TCMc	eDRAM temp: 0 at idle (powered down), 45-81 C under load
+TCMX	max of CPU core temps
+TCSA	system agent temp
+TCXC	max of CPU core temps
+TH0A	SSD; warms a little under the right rear
+Th1H	fin stack right
+Th2H	fin stack left
+TM0P	memory proximity, slow
+TPCD	chipset die temp, follows CPU
+Ts0P	skin near the trackpad: +8 C with heat on the trackpad, +0.4 C from the left palm rest
+Ts0S	synthetic skin, follows Ts0P
+Ts1P	trackpad (actuator)
+Ts1S	synthetic skin, follows Ts1P
+TTLD	left Thunderbolt controller die: warms with a device in D1/D2, and under the left rear
+TTRD	right Thunderbolt controller die: warms with a device in D3, and under the right rear
+VCAC	CPU core voltage
+VCGC	iGPU voltage
+VD0R	DC in voltage
+VP0R	internal bus voltage (12.8 V on AC, battery V on battery)
