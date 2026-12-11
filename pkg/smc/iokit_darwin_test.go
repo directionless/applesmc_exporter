@@ -4,8 +4,9 @@ package smc
 
 import "testing"
 
-// Needs an Intel Mac; skips elsewhere (Apple Silicon has no such service,
-// CI runs on Linux).
+// Needs an AppleSMC service; skips where there's none to open. Where there
+// is one (an Intel Mac; possibly a CI runner), it only reads #KEY, which
+// every SMC has.
 func TestIOKitOnHardware(t *testing.T) {
 	p, err := OpenIOKit()
 	if err != nil {

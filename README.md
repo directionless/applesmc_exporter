@@ -62,7 +62,7 @@ Each release has a linux/amd64 binary and a `SHA256SUMS` file. Pin both
 by URL and checksum:
 
 ```
-v=v0.0.1
+v=v0.1.0
 curl -fsSLO https://github.com/directionless/applesmc_exporter/releases/download/$v/applesmc_exporter_${v}_linux_amd64
 curl -fsSLO https://github.com/directionless/applesmc_exporter/releases/download/$v/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
