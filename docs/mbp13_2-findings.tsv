@@ -27,7 +27,8 @@ D?CA	attach count: +1 at each plug
 D?CD	detach count: +1 at each unplug
 D?CR	USB-PD contract count: the charger port went up by 2 across a sleep and wake; a USB device never moved it
 D?IR	the attached adapter's offered current, mA: its contract, not a measurement
-D?JB	power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise
+D?JB	power allotted to an attached device, mW: 15000 while one is attached (a USB stick, a bus-powered display), 7500 otherwise
+D?JA	15000 for 2 s at a USB device's attach, then 7500; 15000 throughout for a bus-powered DisplayPort display
 D?LR	power-source state: 0 the adapter powering us, 2 an adapter attached but not chosen, 1 none (a USB device still reads 1)
 D?VM	the attached adapter's lowest voltage, mV
 D?VR	the attached adapter's offered voltage, mV, in use or not; 0 with none. Ports: D1 top left, D2 bottom left, D3 top right, D4 bottom right
@@ -94,7 +95,7 @@ Ts0P	skin near the trackpad: +8 C with heat on the trackpad, +0.4 C from the lef
 Ts0S	synthetic skin, follows Ts0P
 Ts1P	trackpad (actuator)
 Ts1S	synthetic skin, follows Ts1P
-TTLD	left Thunderbolt controller die: warms with a device in D1/D2, and under the left rear
+TTLD	left Thunderbolt controller die: +4 C with a USB stick in D1/D2, +16 C carrying a display from D2; warms under the left rear
 TTRD	right Thunderbolt controller die: warms with a device in D3, and under the right rear
 VCAC	CPU core voltage
 VCGC	iGPU voltage

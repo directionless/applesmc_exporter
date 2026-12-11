@@ -7,7 +7,7 @@ $Num	ui8	1	flat-named								smc-count
 AC-A	flag	1	flat-unknown									
 AC-D	ui8	0	flat-unknown									
 AC-E	flag	0	flat-unknown									
-AC-I	ui16	2	confirmed		counter, steps at plug events	ports, adapters1, adapters2, battery, hands; dumps		4301..4469				
+AC-I	ui16	2	confirmed		counter, steps at plug events	ports, adapters1, adapters2, battery, hands, display; dumps		4301..4479				
 AC-N	ui8	1	flat-named								AC adapter number of ports	
 AC-R	ui8	1	flat-unknown									
 AC-U	flag	1	flat-unknown									
@@ -26,30 +26,30 @@ ACIN	flag	1	flat-unknown
 ACLM	ui16	2	flat-unknown									
 ACPW	ui32	4	confirmed		input power limit = ACIC x D?VM	ports, adapters2, battery		0..55176				
 ACVM	flag	1	flat-unknown									
-ADC0	ui16	2	moves-unknown			idle, hands, hot; dumps	gpu+0.97 sys+0.97 cpu+0.92	38..1422				
-ADC1	ui16	2	moves-unknown			idle, hands, hot; dumps		2910..2918				
-ADC2	ui16	2	moves-unknown			idle, hands, hot; dumps		16..21				
-ADC3	ui16	2	moves-unknown			idle, hands, hot; dumps	gpu+0.97 sys+0.96 cpu+0.92	34..754				
-ADC4	ui16	2	moves-unknown			idle, hands, hot; dumps	gpu-0.95 sys-0.95 cpu-0.89	3541..3598				
-ADC5	ui16	2	moves-unknown			idle, hands, hot; dumps	cpu_temp-0.94	1608..1718				
-ADC6	ui16	2	moves-unknown			idle, hands, hot; dumps		10..14				
-ADC7	ui16	2	moves-unknown			idle, hands, hot; dumps		5..9				
-ADC8	ui16	2	moves-unknown			idle, hands, hot; dumps		9..14				
-ADC9	ui16	2	moves-unknown			idle, hands, hot; dumps	gpu+0.85 sys+0.82	1..9				
-ADCa	ui16	2	moves-unknown			idle, hands, hot; dumps		4..9				
-ADCb	ui16	2	moves-unknown			idle, hands, hot; dumps		4..8				
-ADCc	ui16	2	moves-unknown			idle, hands, hot; dumps	gpu+0.97 sys+0.97 cpu+0.91	24..716				
-ADCd	ui16	2	moves-unknown			idle, hands, hot; dumps		11..16				
+ADC0	ui16	2	moves-unknown			idle, hands, hot, display; dumps	gpu+0.97 sys+0.97 cpu+0.92	38..1422				
+ADC1	ui16	2	moves-unknown			idle, hands, hot, display; dumps		2910..2918				
+ADC2	ui16	2	moves-unknown			idle, hands, hot, display; dumps		16..21				
+ADC3	ui16	2	moves-unknown			idle, hands, hot, display; dumps	gpu+0.97 sys+0.96 cpu+0.92	34..754				
+ADC4	ui16	2	moves-unknown			idle, hands, hot, display; dumps	gpu-0.95 sys-0.95 cpu-0.89	3541..3606				
+ADC5	ui16	2	moves-unknown			idle, hands, hot, display; dumps	cpu_temp-0.94	1608..1718				
+ADC6	ui16	2	moves-unknown			idle, hands, hot, display; dumps		10..14				
+ADC7	ui16	2	moves-unknown			idle, hands, hot, display; dumps		5..9				
+ADC8	ui16	2	moves-unknown			idle, hands, hot, display; dumps		9..14				
+ADC9	ui16	2	moves-unknown			idle, hands, hot, display; dumps	gpu+0.85 sys+0.82	1..9				
+ADCa	ui16	2	moves-unknown			idle, hands, hot, display; dumps		4..9				
+ADCb	ui16	2	moves-unknown			idle, hands, hot, display; dumps		4..8				
+ADCc	ui16	2	moves-unknown			idle, hands, hot, display; dumps	gpu+0.97 sys+0.97 cpu+0.91	24..716				
+ADCd	ui16	2	moves-unknown			idle, hands, hot, display; dumps		11..16				
 ADCe	ui16	2	moves-unknown			hot		0..1				
-ADCf	ui16	2	moves-unknown			idle, hands, hot; dumps		5..10				
-ADCg	ui16	2	moves-unknown			idle, hands, hot; dumps		12..19				
-ADCh	ui16	2	moves-unknown			idle, hands, hot; dumps		0..4				
-ADCi	ui16	2	moves-unknown			idle, hands, hot; dumps		5..16				
-ADCj	ui16	2	moves-unknown			idle, hands, hot; dumps		1..12				
-ADCk	ui16	2	moves-unknown			idle, hands, hot; dumps	cpu+0.87	802..1454				
-ADCl	ui16	2	moves-unknown			idle, hands, hot; dumps	gpu+0.98 sys+0.96 cpu+0.83	0..1408				
-ADCm	ui16	2	moves-unknown			idle, hands, hot; dumps	gpu+0.98 sys+0.95 cpu+0.83	4..764				
-ADCn	ui16	2	moves-unknown			idle, hands, hot; dumps		5..9				
+ADCf	ui16	2	moves-unknown			idle, hands, hot, display; dumps		5..10				
+ADCg	ui16	2	moves-unknown			idle, hands, hot, display; dumps		12..19				
+ADCh	ui16	2	moves-unknown			idle, hands, hot, display; dumps		0..4				
+ADCi	ui16	2	moves-unknown			idle, hands, hot, display; dumps		5..16				
+ADCj	ui16	2	moves-unknown			idle, hands, hot, display; dumps		1..12				
+ADCk	ui16	2	moves-unknown			idle, hands, hot, display; dumps	cpu+0.87	802..1454				
+ADCl	ui16	2	moves-unknown			idle, hands, hot, display; dumps	gpu+0.98 sys+0.96 cpu+0.83	0..1408				
+ADCm	ui16	2	moves-unknown			idle, hands, hot, display; dumps	gpu+0.98 sys+0.95 cpu+0.83	4..764				
+ADCn	ui16	2	moves-unknown			idle, hands, hot, display; dumps		5..9				
 ADSC	hex_	1	flat-unknown									
 ATCT	ui32	4	flat-unknown									
 ATPS	ui8	1	flat-unknown									
@@ -58,7 +58,7 @@ AUPO	ui8	1	flat-unknown
 AUWT	ui16	2	flat-unknown									
 B0AC	si16	2	confirmed		battery current mA, signed	ports, adapters1, adapters2, battery, idle, hands; dumps	dc_in+0.84	-2522..1540		Battery Actual current. (A)	Battery Actual Amperage (mA)	
 B0AP	flt	4	confirmed		battery power W, signed	ports, adapters1, adapters2, battery, idle, hands; dumps	batt_i+1.00 dc_in+0.86	-28.2301..19.3455				
-B0AV	ui16	2	confirmed		battery voltage mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	batt_i+0.98 dc_in+0.82	10948..12711		Battery Actual Voltage. (mV)	Battery Actual Voltage (mV)	
+B0AV	ui16	2	confirmed		battery voltage mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	batt_i+0.98 dc_in+0.82	10948..12711		Battery Actual Voltage. (mV)	Battery Actual Voltage (mV)	
 B0Al	ui16	2	flat-unknown									
 B0Am	ui8	1	flat-unknown									
 B0Ar	ui8	1	flat-unknown									
@@ -88,11 +88,11 @@ BATP	flag	1	flat-unknown
 BBAD	flag	1	flat-named								Battery Bad	
 BBIF	ui8	1	moves-unknown			ports, adapters2, battery		0..74				
 BBIN	flag	1	flat-named								Battery inside	
-BC1V	ui16	2	confirmed		cell 1 voltage, mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	batt_i+0.98 dc_in+0.82	3668..4235			Battery Cell 1 Voltage	
-BC2V	ui16	2	confirmed		cell 2 voltage, mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	batt_i+0.98 dc_in+0.83	3624..4241			Battery Cell 2 Voltage	
-BC3V	ui16	2	confirmed		cell 3 voltage, mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	batt_i+0.98 dc_in+0.82	3656..4238			Battery Cell 3 Voltage	
+BC1V	ui16	2	confirmed		cell 1 voltage, mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	batt_i+0.98 dc_in+0.82	3668..4235			Battery Cell 1 Voltage	
+BC2V	ui16	2	confirmed		cell 2 voltage, mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	batt_i+0.98 dc_in+0.83	3624..4241			Battery Cell 2 Voltage	
+BC3V	ui16	2	confirmed		cell 3 voltage, mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	batt_i+0.98 dc_in+0.82	3656..4238			Battery Cell 3 Voltage	
 BCLM	ui8	1	flat-unknown									
-BCMV	ui16	2	confirmed		highest of the three cell voltages (BC1V-BC3V), mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	batt_i+0.98 dc_in+0.84	3668..4241				
+BCMV	ui16	2	confirmed		highest of the three cell voltages (BC1V-BC3V), mV	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	batt_i+0.98 dc_in+0.84	3668..4241				
 BDD1	ui8	1	moves-unknown			ports, battery, idle, hands; dumps		13..26				
 BDD2	ui8	1	moves-unknown			ports, battery, idle, hands; dumps		12..26				
 BDD3	ui8	1	moves-unknown			ports, battery, idle, hands; dumps		12..26				
@@ -101,7 +101,7 @@ BEMB	flag	1	flat-named								Be mobile
 BFCT	ui16	2	flat-unknown									
 BFLO	ui8	1	flat-unknown									
 BFWC	ui16	2	moves-unknown			dumps						
-BIMX	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps		4394..6659				
+BIMX	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps		4394..6659				
 BIPD	ui16	2	flat-unknown									
 BITV	ui16	2	flat-unknown									
 BL0A	hex_	32	moves-unknown			dumps						
@@ -185,7 +185,7 @@ CHII	ui16	2	moves-unknown			battery		0..1452
 CHIM	flag	1	flat-unknown									
 CHIT	ui16	2	flat-unknown									
 CHNC	ui8	1	confirmed		not-charging reason (ioreg NotChargingReason)	battery, hands; dumps		0..24				
-CLKT	ui32	4	moves-unknown			idle, hands, hot; dumps		34741..38570				
+CLKT	ui32	4	moves-unknown			idle, hands, hot, display; dumps		34741..40966				
 CLSD	ui16	2	flat-unknown									
 CLWK	ui16	2	confirmed		time since wake, ~100 counts/s, saturates at 65535	hands, hot; dumps		0..65535			Clock since Wake	
 CPL1	sp78	0	flat-unknown									
@@ -214,8 +214,8 @@ D1CR	ui16	2	confirmed	D?CR	USB-PD contract count: the charger port went up by 2 
 D1Cd	hex_	14	flat-unknown									
 D1IC	ui16	2	flat-unknown									
 D1IR	ui16	2	confirmed	D?IR	the attached adapter's offered current, mA: its contract, not a measurement	ports, adapters2		0..4300				
-D1JA	ui32	4	flat-unknown									
-D1JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise	hands; dumps		7500..15000				
+D1JA	ui32	4	confirmed	D?JA	15000 for 2 s at a USB device's attach, then 7500; 15000 throughout for a bus-powered DisplayPort display							
+D1JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached (a USB stick, a bus-powered display), 7500 otherwise	hands; dumps		7500..15000				
 D1JD	{jst	17	moves-unknown			dumps						
 D1JR	ui32	0	flat-unknown									
 D1JS	ui32	0	flat-unknown									
@@ -230,14 +230,14 @@ D1ii	ch8*	32	moves-unknown			dumps
 D1im	ch8*	32	flat-unknown									
 D1in	ch8*	32	moves-unknown			dumps						
 D1is	ch8*	32	flat-unknown									
-D2CA	ui16	2	confirmed	D?CA	attach count: +1 at each plug	hands; dumps		3..4				
-D2CD	ui16	2	confirmed	D?CD	detach count: +1 at each unplug	hands; dumps		3..4				
+D2CA	ui16	2	confirmed	D?CA	attach count: +1 at each plug	hands, display; dumps		3..5				
+D2CD	ui16	2	confirmed	D?CD	detach count: +1 at each unplug	hands, display; dumps		3..5				
 D2CR	ui16	2	confirmed	D?CR	USB-PD contract count: the charger port went up by 2 across a sleep and wake; a USB device never moved it	dumps						
 D2Cd	hex_	14	flat-unknown									
 D2IC	ui16	2	flat-unknown									
 D2IR	ui16	2	confirmed	D?IR	the attached adapter's offered current, mA: its contract, not a measurement	ports, adapters2		0..4300			AC port current (in mA)	
-D2JA	ui32	4	moves-unknown			hands		7500..15000				
-D2JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise	hands; dumps		7500..15000				
+D2JA	ui32	4	confirmed	D?JA	15000 for 2 s at a USB device's attach, then 7500; 15000 throughout for a bus-powered DisplayPort display	hands, display; dumps		7500..15000				
+D2JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached (a USB stick, a bus-powered display), 7500 otherwise	hands, display; dumps		7500..15000				
 D2JD	{jst	17	moves-unknown			dumps						
 D2JR	ui32	0	flat-unknown									
 D2JS	ui32	0	flat-unknown									
@@ -258,8 +258,8 @@ D3CR	ui16	2	confirmed	D?CR	USB-PD contract count: the charger port went up by 2 
 D3Cd	hex_	14	moves-unknown			dumps						
 D3IC	ui16	2	flat-unknown									
 D3IR	ui16	2	confirmed	D?IR	the attached adapter's offered current, mA: its contract, not a measurement	ports, adapters1, adapters2; dumps		0..4700			AC port current (in mA)	
-D3JA	ui32	4	moves-unknown			hands		7500..15000				
-D3JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise	hands; dumps		7500..15000				
+D3JA	ui32	4	confirmed	D?JA	15000 for 2 s at a USB device's attach, then 7500; 15000 throughout for a bus-powered DisplayPort display	hands		7500..15000				
+D3JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached (a USB stick, a bus-powered display), 7500 otherwise	hands; dumps		7500..15000				
 D3JD	{jst	17	moves-unknown			dumps						
 D3JR	ui32	0	flat-unknown									
 D3JS	ui32	0	flat-unknown									
@@ -280,8 +280,8 @@ D4CR	ui16	2	confirmed	D?CR	USB-PD contract count: the charger port went up by 2 
 D4Cd	hex_	14	flat-unknown									
 D4IC	ui16	2	flat-unknown									
 D4IR	ui16	2	confirmed	D?IR	the attached adapter's offered current, mA: its contract, not a measurement	ports, adapters1, battery; dumps		0..4300			AC port current (in mA)	
-D4JA	ui32	4	flat-unknown									
-D4JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise							
+D4JA	ui32	4	confirmed	D?JA	15000 for 2 s at a USB device's attach, then 7500; 15000 throughout for a bus-powered DisplayPort display							
+D4JB	ui32	4	confirmed	D?JB	power allotted to an attached device, mW: 15000 while one is attached (a USB stick, a bus-powered display), 7500 otherwise							
 D4JD	{jst	17	flat-unknown									
 D4JR	ui32	0	flat-unknown									
 D4JS	ui32	0	flat-unknown									
@@ -309,9 +309,9 @@ DM0I	{hdi	14	flat-unknown
 DM0M	ui8	1	flat-unknown									
 DM0P	ui8	1	flat-unknown									
 DM0R	ui8	1	flat-unknown									
-DM0S	ui8	1	moves-unknown			hands; dumps		1..2				
+DM0S	ui8	1	moves-unknown			hands, display; dumps		1..2				
 DM0W	ui8	1	flat-unknown									
-DM0h	ui8	1	moves-unknown			idle, hands, hot; dumps		1..235				
+DM0h	ui8	1	moves-unknown			idle, hands, hot, display; dumps		1..235				
 DM0r	ui8	1	flat-unknown									
 DM0w	ui8	1	flat-unknown									
 DME!	hex_	1	flat-unknown									
@@ -321,7 +321,7 @@ DMP!	hex_	1	flat-unknown
 DMS!	hex_	1	flat-unknown									
 DPB0	ui8	1	flat-unknown									
 DPB1	ui8	1	flat-unknown									
-DPBR	ui16	2	confirmed		display backlight drive, ~5.4 x LDSB, 2-4 s behind	idle, hands, hot; dumps		0..65535				
+DPBR	ui16	2	confirmed		display backlight drive, ~5.4 x LDSB, 2-4 s behind	idle, hands, hot, display; dumps		0..65535				
 DPLM	{lim	0	flat-unknown									
 DSAS	flag	1	flat-unknown									
 DT0A	sp78	2	confirmed		threshold 80							
@@ -390,7 +390,7 @@ FPDc	fp79	2	moves-unknown			hands, hot; dumps	cpu_temp+0.82	0..34.1797
 FRmn	ui16	2	flat-unknown									
 FRmp	ui16	2	moves-unknown			hot; dumps		0..1				
 FS! 	ui16	2	flat-unknown									
-FSDc	ui16	2	moves-unknown			idle, hands, hot; dumps		0..65280				
+FSDc	ui16	2	moves-unknown			idle, hands, hot, display; dumps		0..65280				
 G3AO	ui32	4	flat-unknown									
 G3NO	ui8	0	flat-unknown									
 G3WD	flag	1	flat-unknown									
@@ -411,19 +411,19 @@ IAPC	flt	4	flat-named						Wireless	WLAN lowside current (Amps)
 IB0L	flt	4	flat-named						Battery			
 IBAC	sp78	2	confirmed		battery current A, positive discharge	ports, adapters1, adapters2, battery, idle, hands; dumps	batt_i-0.99 dc_in-0.84	-1.50391..2.46094		Battery Current (Amps)		Battery
 IBLR	flt	4	flat-named						Display Backlight			
-IBSC	flt	4	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu+0.98 sys+0.92 batt_i-0.80	0.0172811..6.44719				
+IBSC	flt	4	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu+0.98 sys+0.92 batt_i-0.80	0.0172811..6.44719				
 IBTC	flt	4	flat-named						Bluetooth			
-IC0R	flt	4	confirmed		CPU regulator input current	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu+0.99 sys+0.99 gpu+0.97 dc_in+0.95	0.108848..3.37361	CPU GPU/VCCIO/MEM	CPU highside current (Amps)		CPU High side
+IC0R	flt	4	confirmed		CPU regulator input current	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu+0.99 sys+0.99 gpu+0.97 dc_in+0.95	0.108848..3.37361	CPU GPU/VCCIO/MEM	CPU highside current (Amps)		CPU High side
 ICAC	flt	4	flat-named						CPU IA Core			
 ICAM	flt	4	flat-named						CPU IA Core (IMON)			
 ICEC	flt	4	flat-named						CPU VccEDRAM			
-ICEc	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps		4..9				
+ICEc	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps		4..9				
 ICGC	flt	4	flat-named						Intel GPU			
 ICGM	flt	4	flat-named						Intel GPU (IMON)			
 ICMC	flt	4	flat-named						Camera	Camera S2 Current (Amps)		
 ICSC	flt	4	flat-named						CPU VCCSA			
-ID0R	flt	4	confirmed		DC in current	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	dc_in+1.00 cpu+0.99 sys+0.99 gpu+0.98 batt_i+0.83	0.000904798..2.50925	DC In (AMON)	DCIN/Adapter Current (SPS! force bit 3) (Amps)		DC In
-ID0r	ui16	2	confirmed		raw unfiltered ID0R, ~3 mA/count	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	gpu+0.97 sys+0.97 dc_in+0.90 cpu+0.89	0..723				
+ID0R	flt	4	confirmed		DC in current	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	dc_in+1.00 cpu+0.99 sys+0.99 gpu+0.98 batt_i+0.83	0.000904798..2.50925	DC In (AMON)	DCIN/Adapter Current (SPS! force bit 3) (Amps)		DC In
+ID0r	ui16	2	confirmed		raw unfiltered ID0R, ~3 mA/count	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	gpu+0.97 sys+0.97 dc_in+0.90 cpu+0.89	0..723				
 IF3C	flt	4	flat-unknown									
 IF5C	flt	4	flat-unknown									
 IHCC	flt	4	flat-named						SSD 3.3V			
@@ -432,16 +432,16 @@ IIDC	flt	4	flat-unknown
 IKBC	flt	4	flat-named						Keyboard Backlight			
 ILDC	flt	4	flat-named						Display	LCD Panel Current  (Amps)		
 IM0C	flt	4	flat-named						1.2V (CPU & Memory)	1.2V to CPU/MEM lowside current (Amps)		
-IM0c	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	gpu+0.84	1..9				
+IM0c	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	gpu+0.84	1..9				
 IM1C	flt	4	flat-named						1.8V Memory	1.8V S3 lowside current (Amps)		
-IM1c	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps		4..18				
+IM1c	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps		4..18				
 IMCC	flt	4	flat-named						1.2V CPU			
 IO3R	flt	4	flat-named						3.3V Other	Current other 3.3V High. (Amps)		
-IO3r	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps		9..14				
+IO3r	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps		9..14				
 IO5R	flt	4	flat-named						5V Other	Battery current BMON. (Amps)		
-IO5r	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps		5..9				
-IPBR	flt	4	confirmed		current for PPBR	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu+0.99 sys+0.92 batt_i-0.86	0.131302..2.53267	Battery (BMON)	Battery current BMON. (Amps)		
-IPBr	ui16	2	confirmed		raw unfiltered IPBR	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	batt_i-0.82	16..449				
+IO5r	ui16	2	moves-unknown			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps		5..9				
+IPBR	flt	4	confirmed		current for PPBR	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu+0.99 sys+0.92 batt_i-0.86	0.131302..2.53267	Battery (BMON)	Battery current BMON. (Amps)		
+IPBr	ui16	2	confirmed		raw unfiltered IPBR	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	batt_i-0.82	16..449				
 IS1C	flt	4	flat-named						1.0V Southbridge IO			
 ISCC	flt	4	flat-named						Platform Controller Hub PC			
 IT3C	flt	4	flat-named						Keyboard/Trackpad			
@@ -457,18 +457,18 @@ KINV	ch8*	4	flat-unknown
 KINX	hex_	4	flat-unknown									
 LAcN	ui8	0	flat-unknown									
 LAtN	ui16	0	flat-unknown									
-LC2D	ui16	2	moves-unknown			idle, hands, hot; dumps		31313..37991				
-LC2E	ui16	2	moves-unknown			idle, hands, hot; dumps		31313..37991				
+LC2D	ui16	2	moves-unknown			idle, hands, hot, display; dumps		31313..39199				
+LC2E	ui16	2	moves-unknown			idle, hands, hot, display; dumps		31313..39199				
 LCCC	ui8	1	flat-unknown									
-LCCN	ui8	1	moves-unknown			idle, hands, hot; dumps		10..251				
-LCCQ	ui8	1	moves-unknown			idle, hands, hot; dumps		1..253				
+LCCN	ui8	1	moves-unknown			idle, hands, hot, display; dumps		10..251				
+LCCQ	ui8	1	moves-unknown			idle, hands, hot, display; dumps		1..253				
 LCKA	ui8	1	flat-unknown									
-LCKN	ui8	1	moves-unknown			idle, hands, hot; dumps		0..255				
+LCKN	ui8	1	moves-unknown			idle, hands, hot, display; dumps		0..255				
 LCLD	ui16	2	flat-unknown									
 LCLG	ui8	1	flat-unknown									
-LCSA	ui8	1	moves-unknown			idle, hands, hot; dumps		3..253				
-LCTN	ui8	1	moves-unknown			idle, hands, hot; dumps		0..255				
-LCTQ	ui8	1	moves-unknown			idle, hands, hot; dumps		0..255				
+LCSA	ui8	1	moves-unknown			idle, hands, hot, display; dumps		3..253				
+LCTN	ui8	1	moves-unknown			idle, hands, hot, display; dumps		0..255				
+LCTQ	ui8	1	moves-unknown			idle, hands, hot, display; dumps		0..255				
 LDCR	ui32	0	flat-unknown									
 LDEN	ui16	2	flat-unknown									
 LDI2	ui8	1	flat-unknown									
@@ -476,7 +476,7 @@ LDKN	ui8	1	flat-named								Returns device generation, which is 2 for new SMC. 
 LDLG	ui8	0	flat-named								Log Dialogue	
 LDLT	ui8	1	flat-unknown									
 LDS4	ui8	1	flat-unknown									
-LDSB	ui8	1	confirmed		display brightness set, 0-255	hands, hot; dumps		0..204				
+LDSB	ui8	1	confirmed		display brightness set, 0-255	hands, hot, display; dumps		0..204				
 LDSD	ui8	1	confirmed		display state: 3 on, 0 off	hands; dumps		0..3				
 LDSE	ui8	1	flat-unknown									
 LDSP	flag	0	flat-unknown									
@@ -634,24 +634,24 @@ OOBS	hex_	32	flat-unknown
 OOBT	hex_	2	flat-unknown									
 OOBW	hex_	21	flat-unknown									
 OSSS	hex_	32	flat-unknown									
-OSWD	ui16	2	moves-named			idle, hands, hot; dumps		0..30			Operating System Watchdog Reboot timer	
+OSWD	ui16	2	moves-named			idle, hands, hot, display; dumps		0..30			Operating System Watchdog Reboot timer	
 P18C	flt	4	flat-unknown									
 PAPC	flt	4	flat-named							Airport Power   (watts)		
 PB0L	flt	4	flat-unknown									
 PBLR	flt	4	flat-named									Display Backlight
 PBTC	flt	4	flat-unknown									
-PC0R	flt	4	confirmed		CPU regulator input power = VP0R x IC0R	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	1.30088..43.1177	CPU Highside (PBUS)	CPU High Side Power	Average CPU High side power (IC0R * VD0R) in watts	CPU Computing high side
+PC0R	flt	4	confirmed		CPU regulator input power = VP0R x IC0R	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	1.30088..43.1177	CPU Highside (PBUS)	CPU High Side Power	Average CPU High side power (IC0R * VD0R) in watts	CPU Computing high side
 PCAC	flt	4	flat-named						CPU Core		CPU core in watts	CPU A core power (PCAC)
 PCAM	flt	4	flat-named						CPU Core (IMON)		CPU core (IMON) in watts	CPU Core (IMON)
 PCEC	flt	4	flat-named						CPU VccEDRAM		CPU VccEDRAM power in watts	CPU VccEDRAM
 PCGC	flt	4	flat-named						Intel GPU		Intel GPU (IMON) power in watts	Intel GPU
 PCGM	flt	4	flat-named						Intel GPU (IMON)		Intel GPU (IMON) power in watts	Intel GPU (IMON)
 PCMC	flt	4	flat-named							S2 Camera Power (Watts)		
-PCPC	sp78	2	confirmed		CPU core power = RAPL core	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	dc_in+0.95 sys+0.92 gpu+0.86	0..16.8828	CPU Package Core	CPU package core power (PECI) (Watts)	CPU package core power (PECI) in watts	CPU Package
-PCPG	sp78	2	confirmed		iGPU power (GPU load only)	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	sys+0.98 dc_in+0.89 cpu+0.86	0..18.7812	CPU Package GPU	CPU package Gfx power (PECI) (Watts)	CPU package Gfx power (PECI) in watts	GPU Intel Graphics
-PCPT	sp78	2	confirmed		CPU package power = RAPL package	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	0..37.3828	CPU Package Total	CPU package total power (PECI) (Watts)	CPU package total power (PECI) in watts	CPU Package total
+PCPC	sp78	2	confirmed		CPU core power = RAPL core	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	dc_in+0.95 sys+0.92 gpu+0.86	0..16.8828	CPU Package Core	CPU package core power (PECI) (Watts)	CPU package core power (PECI) in watts	CPU Package
+PCPG	sp78	2	confirmed		iGPU power (GPU load only)	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	sys+0.98 dc_in+0.89 cpu+0.86	0..18.7812	CPU Package GPU	CPU package Gfx power (PECI) (Watts)	CPU package Gfx power (PECI) in watts	GPU Intel Graphics
+PCPT	sp78	2	confirmed		CPU package power = RAPL package	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	0..37.3828	CPU Package Total	CPU package total power (PECI) (Watts)	CPU package total power (PECI) in watts	CPU Package total
 PCSC	flt	4	flat-named						CPU VCCSA		CPU VCCSA Power in watts	
-PD0R	flt	4	confirmed		DC in power = VD0R x ID0R (13,2 name for PDTR)	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	cpu+0.99 gpu+0.98 sys+0.98 batt_i+0.84	0..50.0764	USBC/MPM Input	DCIN/Adapter Rail Power (Watts)		
+PD0R	flt	4	confirmed		DC in power = VD0R x ID0R (13,2 name for PDTR)	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	cpu+0.99 gpu+0.98 sys+0.98 batt_i+0.84	0..50.0764	USBC/MPM Input	DCIN/Adapter Rail Power (Watts)		
 PF3C	flt	4	flat-unknown									
 PF5C	flt	4	flat-unknown									
 PHCC	flt	4	flat-named						SSD 3.3V S5			
@@ -665,24 +665,24 @@ PM1C	flt	4	flat-named						Memory 1.8V	DDR Power (CPU & Memory) (Watts)
 PMCC	flt	4	flat-named						CPU/Memory 1.2V			
 PO3R	flt	4	flat-named						3.3V S4	Other 3.3V High Side Power   (Watts)		
 PO5R	flt	4	flat-named						5V S4	Other 5V High Side Power   (Watts)		
-PPBR	flt	4	confirmed		VP0R x IPBR; tracks discharge on battery, 1.7 W on AC; unexplained	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu+0.99 sys+0.91 batt_i-0.86	1.57969..28.2287	Battery (BMON)	PBus (BMON) Batt Dischg Power (Watts)		Battery
+PPBR	flt	4	confirmed		VP0R x IPBR; tracks discharge on battery, 1.7 W on AC; unexplained	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu+0.99 sys+0.91 batt_i-0.86	1.57969..28.2287	Battery (BMON)	PBus (BMON) Batt Dischg Power (Watts)		Battery
 PS1C	flt	4	flat-named						Southbridge IO 1.0V			
 PSCC	flt	4	flat-unknown									
-PSTR	sp78	2	confirmed		system total power, 1 s delayed, excludes charging	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	gpu+0.98 cpu+0.92	2.25391..51.4102	System Total	System Total Power Consumed (Delayed 1 Second) (Watts)	System Total Power Consumed (Delayed 1 Second) in watts	System Total
+PSTR	sp78	2	confirmed		system total power, 1 s delayed, excludes charging	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	gpu+0.98 cpu+0.92	2.25391..51.4102	System Total	System Total Power Consumed (Delayed 1 Second) (Watts)	System Total Power Consumed (Delayed 1 Second) in watts	System Total
 PTAR	flt	4	flat-named						Trackpad Actuator			
 PULC	flt	4	flat-unknown									
 PURC	flt	4	flat-unknown									
 PZ0E	flt	4	flat-named							Zone 0 Target Power		
-PZ0F	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	sys+0.98 gpu+0.98 cpu+0.92 cpu_temp+0.81	2.191..41.1156		Zone 0 Filtered Power		
-PZ0G	flt	4	confirmed		copy of PC0R	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	1.30088..43.1177		Zone 0 average power (Watts)		
+PZ0F	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	sys+0.98 gpu+0.98 cpu+0.92 cpu_temp+0.81	2.191..41.1156		Zone 0 Filtered Power		
+PZ0G	flt	4	confirmed		copy of PC0R	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	1.30088..43.1177		Zone 0 average power (Watts)		
 PZ0T	flt	4	moves-named			hot; dumps		0..19.8612		Zone 0 Abstract Throttle		
 PZ1E	flt	4	moves-named			hands; dumps		9.29..9.29003		Zone 1 Target Power		
-PZ1F	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	batt_i-0.80	0.124542..2.81318		Zone 1 Filtered Power		
-PZ1G	flt	4	confirmed		copy of IPBR	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu+0.98 sys+0.91 batt_i-0.86	0.131302..2.53267		Zone 1 average power (Watts)		
+PZ1F	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	batt_i-0.80	0.124542..2.81318		Zone 1 Filtered Power		
+PZ1G	flt	4	confirmed		copy of IPBR	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu+0.98 sys+0.91 batt_i-0.86	0.131302..2.53267		Zone 1 average power (Watts)		
 PZ1T	flt	4	flat-named							Zone 1 Abstract Throttle		
 PZ2E	flt	4	moves-named			hands; dumps		59.2893..59.29		Zone 2 Target Power		
-PZ2F	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	gpu-0.89 sys-0.85	0.0177116..55.6512		Zone 2 Filtered Power		
-PZ2G	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu+0.98 sys+0.91	0.0172811..6.44719		Zone 2 average power (Watts)		
+PZ2F	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	gpu-0.89 sys-0.85	0.0175626..55.6512		Zone 2 Filtered Power		
+PZ2G	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu+0.98 sys+0.91	0.0172811..6.44719		Zone 2 average power (Watts)		
 PZ2T	flt	4	flat-named							Zone 2 Abstract Throttle		
 QCEC	si8	1	flat-unknown									
 QCFE	flt	4	flat-unknown									
@@ -724,7 +724,7 @@ RVBF	{rev	6	flat-unknown
 RVCR	{rev	6	flat-named								Revision Crash Version	
 RVUF	{rev	6	flat-unknown									
 SACT	ui16	2	flat-unknown									
-SAPN	ui8	1	moves-unknown			hands, hot; dumps		0..1				
+SAPN	ui8	1	moves-unknown			hands, hot, display; dumps		0..1				
 SAS!	hex_	4	flat-unknown									
 SBF 	hex_	4	flat-unknown									
 SBFC	flag	0	flat-unknown									
@@ -778,47 +778,47 @@ SRS!	hex_	4	flat-unknown
 STDK	ui16	2	flat-unknown									
 STFD	flag	1	flat-unknown									
 SWER	hex_	1	flat-unknown									
-TA0V	sp78	2	moves-named			thermal, idle, hands, hot; dumps		15.3867..16.8828		Ambient virtual temp (DegC)		
-TB0T	sp78	2	confirmed		battery temp	thermal, battery, idle, hands, hot; dumps		25.2969..33.8984		Battery Temp(TB0T)		
-TB1T	sp78	2	confirmed		battery cell under the left palm rest	thermal, battery, idle, hands, hot; dumps		23.2969..28.1992	Battery Sensor 1	Battery Thermistor 0(TB1T)		Battery
-TB2T	sp78	2	confirmed		battery temp	thermal, battery, idle, hands, hot; dumps		25.2969..33.8984	Battery Sensor 2	Battery Thermistor 1(TB2T)		Battery 2
-TBXT	sp78	2	confirmed		battery temp max	thermal, battery, idle, hands, hot; dumps		25.2969..33.8984		Battery temp (Same as TB0T) (DegC)		
-TC0E	sp78	2	confirmed		CPU die temp, ~2 C under TC0F	thermal, idle, hands, hot; dumps	cpu_temp+1.00	-127..92.8516		CPU PECI Die filtered temp (DegC)	CPU PECI Die filtered temp in C°, 1 per physical CPU	CPU diode virtual
-TC0F	sp78	2	confirmed		CPU die temp = powermetrics	thermal, idle, hands, hot; dumps		-127..95.668		CPU PECI Die filtered and adjusted temp for fan/power control (DegC)	CPU PECI Die filtered and adjusted temp for fan/power control in C°, 1 per physical CPU	CPU diode filtered
-TC0P	sp78	2	confirmed		CPU proximity, slow	thermal, idle, hands, hot; dumps	cpu_temp+0.99	31.3125..76.0625	CPU Proximity	CPU proximity temp (DegC)	CPU Proximity Temperature in C°, 1 per physical CPU	CPU proximity
-TC1C	sp78	2	confirmed		core 1 temp	thermal, idle, hands, hot; dumps	cpu_temp+0.95 sys+0.88 gpu+0.88 cpu+0.84	34..96	CPU Digital Core 1	CPU Core 0 temp (PECI) (DegC)	CPU Core Temperature from PECI in C°, 1 per physical core	CPU Core %
-TC2C	sp78	2	confirmed		core 2 temp	thermal, idle, hands, hot; dumps	cpu_temp+0.94 sys+0.89 gpu+0.88 cpu+0.85	34..97	CPU Digital Core 2	CPU Core 1 temp (PECI) (DegC)	CPU Core Temperature from PECI in C°, 1 per physical core	CPU Core %
-TCFC	ui16	2	confirmed		PECI die-temp filter coefficient: 32 steady, drops to 3-4 on a fast rise	thermal, idle, hands, hot; dumps		3..33024		CPU PECI die temp filter coeff	CPU PECI die temp filter coeff	CPU Core %
-TCGC	sp78	2	confirmed		GPU temp on die	thermal, idle, hands, hot; dumps	cpu_temp+0.97 gpu+0.88 sys+0.88	35..89	Intel GPU	CPU Gfx Core absolute cooked temp (PECI) (DegC)	CPU Gfx Core absolute cooked temp, in C°	CPU Core %
-TCMX	sp78	2	confirmed		max of CPU core temps	thermal, idle, hands, hot; dumps	cpu_temp+0.95 sys+0.88 gpu+0.88 cpu+0.84	35..97		Max PECI reported temp  (DegC)		
-TCMc	sp78	2	confirmed		eDRAM temp: 0 at idle (powered down), 45-81 C under load	thermal, hands, hot; dumps	gpu+0.99 sys+0.97 cpu+0.97	0..81		CPU eDRAM Hot Indicator(PECI) (DegC)		CPU core %
-TCSA	sp78	2	confirmed		system agent temp	thermal, idle, hands, hot; dumps	cpu_temp+0.97 sys+0.86 gpu+0.86	31..85	CPU System Agent Core	CPU System Agent Core temp (PECI) (DegC)		
-TCTD	sp78	2	moves-named			thermal, idle, hands, hot; dumps		-127..1.375		CPU PECI die temp Trend (DegC)		
-TCXC	sp78	2	confirmed		max of CPU core temps	thermal, idle, hands, hot; dumps	cpu_temp+0.95 sys+0.89 gpu+0.88 cpu+0.84	35..95.6406	CPU Core (PECI)	CPU PECI die temp  (DegC)		CPU Core %
-TH0A	sp78	2	confirmed		SSD; warms a little under the right rear	thermal, idle, hands, hot; dumps		-127..32.25	SSD Proximity	Drive OOBv3 absolute cooked temp A (DegC)		Disk % (A)
-TH0B	sp78	2	moves-named			thermal, idle, hands, hot; dumps		-127..31.75	NAND Proximity 1	Drive OOBv3 absolute cooked temp B (DegC)		Disk % (B)
-TH0C	sp78	2	moves-named			thermal, idle, hands, hot; dumps	cpu_temp+0.88	-127..32.375	NAND Proximity 2	Drive OOBv3 absolute cooked temp C (DegC)		Disk % (C)
-TH0F	sp78	2	moves-named			thermal, idle, hands, hot; dumps		-55.9805..-10		Drive OOBv3 relative filtered temp Max (DegC)		
-TH0R	sp78	2	moves-named			thermal, idle, hands, hot; dumps		-127..-47.75		Drive 0 OOBv3 relative cooked temp Max (DegC)		
-TH0a	sp78	2	moves-named			thermal, idle, hands, hot; dumps		-127..32.25		Drive 0 OOBv3 absolute raw temp A (DegC)		
-TH0b	sp78	2	moves-named			thermal, idle, hands, hot; dumps		-127..31.75		Drive 0 OOBv3 absolute raw temp B (DegC)		
-TH0c	sp78	2	moves-named			thermal, idle, hands, hot; dumps	cpu_temp+0.88	-127..32.375		Drive 0 OOBv3 absolute raw temp C (DegC)		
+TA0V	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps		15.3867..16.8828		Ambient virtual temp (DegC)		
+TB0T	sp78	2	confirmed		battery temp	thermal, battery, idle, hands, hot, display; dumps		25.2969..33.8984		Battery Temp(TB0T)		
+TB1T	sp78	2	confirmed		battery cell under the left palm rest	thermal, battery, idle, hands, hot, display; dumps		23.2969..28.1992	Battery Sensor 1	Battery Thermistor 0(TB1T)		Battery
+TB2T	sp78	2	confirmed		battery temp	thermal, battery, idle, hands, hot, display; dumps		25.2969..33.8984	Battery Sensor 2	Battery Thermistor 1(TB2T)		Battery 2
+TBXT	sp78	2	confirmed		battery temp max	thermal, battery, idle, hands, hot, display; dumps		25.2969..33.8984		Battery temp (Same as TB0T) (DegC)		
+TC0E	sp78	2	confirmed		CPU die temp, ~2 C under TC0F	thermal, idle, hands, hot, display; dumps	cpu_temp+1.00	-127..92.8516		CPU PECI Die filtered temp (DegC)	CPU PECI Die filtered temp in C°, 1 per physical CPU	CPU diode virtual
+TC0F	sp78	2	confirmed		CPU die temp = powermetrics	thermal, idle, hands, hot, display; dumps		-127..95.668		CPU PECI Die filtered and adjusted temp for fan/power control (DegC)	CPU PECI Die filtered and adjusted temp for fan/power control in C°, 1 per physical CPU	CPU diode filtered
+TC0P	sp78	2	confirmed		CPU proximity, slow	thermal, idle, hands, hot, display; dumps	cpu_temp+0.99	31.3125..76.0625	CPU Proximity	CPU proximity temp (DegC)	CPU Proximity Temperature in C°, 1 per physical CPU	CPU proximity
+TC1C	sp78	2	confirmed		core 1 temp	thermal, idle, hands, hot, display; dumps	cpu_temp+0.95 sys+0.88 gpu+0.88 cpu+0.84	33..96	CPU Digital Core 1	CPU Core 0 temp (PECI) (DegC)	CPU Core Temperature from PECI in C°, 1 per physical core	CPU Core %
+TC2C	sp78	2	confirmed		core 2 temp	thermal, idle, hands, hot, display; dumps	cpu_temp+0.94 sys+0.89 gpu+0.88 cpu+0.85	33..97	CPU Digital Core 2	CPU Core 1 temp (PECI) (DegC)	CPU Core Temperature from PECI in C°, 1 per physical core	CPU Core %
+TCFC	ui16	2	confirmed		PECI die-temp filter coefficient: 32 steady, drops to 3-4 on a fast rise	thermal, idle, hands, hot, display; dumps		3..33024		CPU PECI die temp filter coeff	CPU PECI die temp filter coeff	CPU Core %
+TCGC	sp78	2	confirmed		GPU temp on die	thermal, idle, hands, hot, display; dumps	cpu_temp+0.97 gpu+0.88 sys+0.88	33..89	Intel GPU	CPU Gfx Core absolute cooked temp (PECI) (DegC)	CPU Gfx Core absolute cooked temp, in C°	CPU Core %
+TCMX	sp78	2	confirmed		max of CPU core temps	thermal, idle, hands, hot, display; dumps	cpu_temp+0.95 sys+0.88 gpu+0.88 cpu+0.84	34.1719..97		Max PECI reported temp  (DegC)		
+TCMc	sp78	2	confirmed		eDRAM temp: 0 at idle (powered down), 45-81 C under load	thermal, hands, hot, display; dumps	gpu+0.99 sys+0.97 cpu+0.97	0..81		CPU eDRAM Hot Indicator(PECI) (DegC)		CPU core %
+TCSA	sp78	2	confirmed		system agent temp	thermal, idle, hands, hot, display; dumps	cpu_temp+0.97 sys+0.86 gpu+0.86	30..85	CPU System Agent Core	CPU System Agent Core temp (PECI) (DegC)		
+TCTD	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps		-127..1.375		CPU PECI die temp Trend (DegC)		
+TCXC	sp78	2	confirmed		max of CPU core temps	thermal, idle, hands, hot, display; dumps	cpu_temp+0.95 sys+0.89 gpu+0.88 cpu+0.84	34.1719..95.6406	CPU Core (PECI)	CPU PECI die temp  (DegC)		CPU Core %
+TH0A	sp78	2	confirmed		SSD; warms a little under the right rear	thermal, idle, hands, hot, display; dumps		-127..32.25	SSD Proximity	Drive OOBv3 absolute cooked temp A (DegC)		Disk % (A)
+TH0B	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps		-127..31.75	NAND Proximity 1	Drive OOBv3 absolute cooked temp B (DegC)		Disk % (B)
+TH0C	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps	cpu_temp+0.88	-127..32.375	NAND Proximity 2	Drive OOBv3 absolute cooked temp C (DegC)		Disk % (C)
+TH0F	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps		-55.9805..-10		Drive OOBv3 relative filtered temp Max (DegC)		
+TH0R	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps		-127..-47.75		Drive 0 OOBv3 relative cooked temp Max (DegC)		
+TH0a	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps		-127..32.25		Drive 0 OOBv3 absolute raw temp A (DegC)		
+TH0b	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps		-127..31.75		Drive 0 OOBv3 absolute raw temp B (DegC)		
+TH0c	sp78	2	moves-named			thermal, idle, hands, hot, display; dumps	cpu_temp+0.88	-127..32.375		Drive 0 OOBv3 absolute raw temp C (DegC)		
 TH0x	sp78	2	flat-named							Drive 0 OOBv3 temp Max  (DegC)		NAND
-TM0P	sp78	2	confirmed		memory proximity, slow	thermal, idle, hands, hot; dumps	cpu_temp+0.94	30.5625..65.0625	Memory Proximity	Dimm Proximity temp(DegC)		
-TPCD	sp78	2	confirmed		chipset die temp, follows CPU	thermal, idle, hands, hot; dumps	cpu_temp+0.99 gpu+0.82 sys+0.82	-127..77	Platform Controller Hub Die	PCH Die temp (DegC)		
+TM0P	sp78	2	confirmed		memory proximity, slow	thermal, idle, hands, hot, display; dumps	cpu_temp+0.94	30.5625..65.0625	Memory Proximity	Dimm Proximity temp(DegC)		
+TPCD	sp78	2	confirmed		chipset die temp, follows CPU	thermal, idle, hands, hot, display; dumps	cpu_temp+0.99 gpu+0.82 sys+0.82	-127..77	Platform Controller Hub Die	PCH Die temp (DegC)		
 TSDO	sp78	2	flat-unknown									
 TSDV	sp78	2	flat-unknown									
-TTLD	sp78	2	confirmed		left Thunderbolt controller die: warms with a device in D1/D2, and under the left rear	thermal, idle, hands, hot; dumps		24.875..39.75	Left Thunderbolt Die			Thunderbolt left
-TTRD	sp78	2	confirmed		right Thunderbolt controller die: warms with a device in D3, and under the right rear	thermal, idle, hands, hot; dumps		23.9375..38.0625	Right Thunderbolt Die			Thunderbolt right
+TTLD	sp78	2	confirmed		left Thunderbolt controller die: +4 C with a USB stick in D1/D2, +16 C carrying a display from D2; warms under the left rear	thermal, idle, hands, hot, display; dumps		24.875..45.6875	Left Thunderbolt Die			Thunderbolt left
+TTRD	sp78	2	confirmed		right Thunderbolt controller die: warms with a device in D3, and under the right rear	thermal, idle, hands, hot, display; dumps		23.9375..38.0625	Right Thunderbolt Die			Thunderbolt right
 TW0P	sp78	2	flat-named						Airport Proximity	Wireless proximity (DegC)		Airport
-TaLC	sp78	2	confirmed		airflow left: warms under the left rear	thermal, idle, hands, hot; dumps		26.5..34.3125	Airflow Left Side			
-TaRC	sp78	2	confirmed		airflow right: warms under the right rear	thermal, idle, hands, hot; dumps	cpu_temp+0.86	24.375..31.875	Airflow Right Side			
-Th1H	sp78	2	confirmed		fin stack right	thermal, idle, hands, hot; dumps	cpu_temp+0.91	29.875..62.6875	Fin Stack Proximity Right	Finstack proximity temp (SIT! force bit 14) (DegC)		Heatpipe %
-Th2H	sp78	2	confirmed		fin stack left	thermal, idle, hands, hot; dumps	cpu_temp+0.96	29..67.9375	Fin Stack Proximity Left	Fin Stack Temp(Th2H)		Heatpipe %
-Ts0P	sp78	2	confirmed		skin near the trackpad: +8 C with heat on the trackpad, +0.4 C from the left palm rest	thermal, idle, hands, hot; dumps		22.6875..32.625	Palm Rest	Palm Rest Temp (DegC)		
-Ts0S	sp78	2	confirmed		synthetic skin, follows Ts0P	thermal, idle, hands, hot; dumps		26.0859..39.0703		Synthetic bottom skin (DegC)		
-Ts1P	sp78	2	confirmed		trackpad (actuator)	thermal, idle, hands, hot; dumps		21.1875..35.6875	Trackpad Actuator	Actuator Temp (DegC)		
-Ts1S	sp78	2	confirmed		synthetic skin, follows Ts1P	thermal, idle, hands, hot; dumps		26.7148..40.5938		Synthetic Top skin (DegC)		
+TaLC	sp78	2	confirmed		airflow left: warms under the left rear	thermal, idle, hands, hot, display; dumps		26.5..34.3125	Airflow Left Side			
+TaRC	sp78	2	confirmed		airflow right: warms under the right rear	thermal, idle, hands, hot, display; dumps	cpu_temp+0.86	24.375..31.875	Airflow Right Side			
+Th1H	sp78	2	confirmed		fin stack right	thermal, idle, hands, hot, display; dumps	cpu_temp+0.91	29.875..62.6875	Fin Stack Proximity Right	Finstack proximity temp (SIT! force bit 14) (DegC)		Heatpipe %
+Th2H	sp78	2	confirmed		fin stack left	thermal, idle, hands, hot, display; dumps	cpu_temp+0.96	29..67.9375	Fin Stack Proximity Left	Fin Stack Temp(Th2H)		Heatpipe %
+Ts0P	sp78	2	confirmed		skin near the trackpad: +8 C with heat on the trackpad, +0.4 C from the left palm rest	thermal, idle, hands, hot, display; dumps		22.6875..32.625	Palm Rest	Palm Rest Temp (DegC)		
+Ts0S	sp78	2	confirmed		synthetic skin, follows Ts0P	thermal, idle, hands, hot, display; dumps		26.0859..39.0703		Synthetic bottom skin (DegC)		
+Ts1P	sp78	2	confirmed		trackpad (actuator)	thermal, idle, hands, hot, display; dumps		21.1875..35.6875	Trackpad Actuator	Actuator Temp (DegC)		
+Ts1S	sp78	2	confirmed		synthetic skin, follows Ts1P	thermal, idle, hands, hot, display; dumps		26.7148..40.5938		Synthetic Top skin (DegC)		
 UFIS	ui32	4	flat-unknown									
 UREV	ui8	1	flat-unknown									
 URPP	ui32	4	flat-unknown									
@@ -827,11 +827,11 @@ USR0	ui32	4	flat-unknown
 USR1	ui32	4	flat-unknown									
 USR2	ui32	4	flat-unknown									
 USR3	ui32	4	flat-unknown									
-VCAC	flt	4	confirmed		CPU core voltage	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	cpu+0.98 sys+0.93 dc_in+0.91 gpu+0.85	0.482887..1.04615	CPU IA Core			CPU IA
-VCGC	flt	4	confirmed		iGPU voltage	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot; dumps	gpu+1.00 sys+0.97 dc_in+0.88 cpu+0.85	3.57617e-05..1.0321	Intel GPU			CPU Core %
-VCSC	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps		0.00479779..0.00497088	CPU VCCSA			CPU System Agent
-VD0R	flt	4	confirmed		DC in voltage	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu-0.99 gpu-0.98 sys-0.97 cpu_temp-0.80	0..20.5413	DC In	DC In voltage. (SPS! force bit 4) (Volts)		DC In
-VP0R	flt	4	confirmed		internal bus voltage (12.8 V on AC, battery V on battery)	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps	cpu-0.96 sys-0.87 gpu-0.86	10.9549..12.8026	PBus	PBus rail Voltage. (Volts)		12V rail
+VCAC	flt	4	confirmed		CPU core voltage	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	cpu+0.98 sys+0.93 dc_in+0.91 gpu+0.85	0.482887..1.04615	CPU IA Core			CPU IA
+VCGC	flt	4	confirmed		iGPU voltage	cpusteps, ports, adapters1, adapters2, thermal, battery, idle, hands, hot, display; dumps	gpu+1.00 sys+0.97 dc_in+0.88 cpu+0.85	3.57617e-05..1.0321	Intel GPU			CPU Core %
+VCSC	flt	4	moves-named			cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps		0.00479779..0.00498161	CPU VCCSA			CPU System Agent
+VD0R	flt	4	confirmed		DC in voltage	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu-0.99 gpu-0.98 sys-0.97 cpu_temp-0.80	0..20.5413	DC In	DC In voltage. (SPS! force bit 4) (Volts)		DC In
+VP0R	flt	4	confirmed		internal bus voltage (12.8 V on AC, battery V on battery)	cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps	cpu-0.96 sys-0.87 gpu-0.86	10.9549..12.8026	PBus	PBus rail Voltage. (Volts)		12V rail
 VSCC	flt	4	flat-named						Southbridge VCC			
 WCPD	ui8	1	flat-unknown									
 WCPW	ui8	1	flat-unknown									

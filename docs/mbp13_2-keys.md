@@ -11,7 +11,7 @@ What was done to it: CPU load (0-8 threads), GPU load (a Metal compute
 loop), both at once until the fans and thermal limits engaged; four
 adapters (45-140 W) one at a time and two at once, in each USB-C port; on
 battery, then charging from 86%; screen brightness; disk writes; a USB 3
-stick in three ports; the keyboard backlight; the camera; the speakers; a
+stick in three ports; a bus-powered USB-C display; the keyboard backlight; the camera; the speakers; a
 heat pack on the palm rests, the trackpad and three spots underneath; the
 lid closed until it slept, then opened.
 
@@ -26,7 +26,7 @@ The section between the markers is generated: change
 `scripts/atlas/mbp13_2` (see [scripts/atlas](../scripts/atlas/README.md)).
 
 <!-- atlas:begin -->
-Of its 873 keys: 127 have a finding below; 170 more changed during the tests without one (135 with no published name either); the other 576 never changed (limits, settings, constants, and rails that read 0).
+Of its 873 keys: 131 have a finding below; 168 more changed during the tests without one (133 with no published name either); the other 574 never changed (limits, settings, constants, and rails that read 0).
 
 ## Findings
 
@@ -89,7 +89,8 @@ Of its 873 keys: 127 have a finding below; 170 more changed during the tests wit
 | `D?CD` | `ui16` | detach count: +1 at each unplug |  |
 | `D?CR` | `ui16` | USB-PD contract count: the charger port went up by 2 across a sleep and wake; a USB device never moved it |  |
 | `D?IR` | `ui16` | the attached adapter's offered current, mA: its contract, not a measurement |  |
-| `D?JB` | `ui32` | power allotted to an attached device, mW: 15000 while one is attached, 7500 otherwise |  |
+| `D?JA` | `ui32` | 15000 for 2 s at a USB device's attach, then 7500; 15000 throughout for a bus-powered DisplayPort display |  |
+| `D?JB` | `ui32` | power allotted to an attached device, mW: 15000 while one is attached (a USB stick, a bus-powered display), 7500 otherwise |  |
 | `D?LR` | `ui8` | power-source state: 0 the adapter powering us, 2 an adapter attached but not chosen, 1 none (a USB device still reads 1) |  |
 | `D?VM` | `ui16` | the attached adapter's lowest voltage, mV |  |
 | `D?VR` | `ui16` | the attached adapter's offered voltage, mV, in use or not; 0 with none. Ports: D1 top left, D2 bottom left, D3 top right, D4 bottom right |  |
@@ -117,7 +118,7 @@ Of its 873 keys: 127 have a finding below; 170 more changed during the tests wit
 | `TH0A` | `sp78` | SSD; warms a little under the right rear | SSD Proximity (iStat) |
 | `TM0P` | `sp78` | memory proximity, slow | Memory Proximity (iStat) |
 | `TPCD` | `sp78` | chipset die temp, follows CPU | Platform Controller Hub Die (iStat) |
-| `TTLD` | `sp78` | left Thunderbolt controller die: warms with a device in D1/D2, and under the left rear | Left Thunderbolt Die (iStat) |
+| `TTLD` | `sp78` | left Thunderbolt controller die: +4 C with a USB stick in D1/D2, +16 C carrying a display from D2; warms under the left rear | Left Thunderbolt Die (iStat) |
 | `TTRD` | `sp78` | right Thunderbolt controller die: warms with a device in D3, and under the right rear | Right Thunderbolt Die (iStat) |
 | `TaLC` | `sp78` | airflow left: warms under the left rear | Airflow Left Side (iStat) |
 | `TaRC` | `sp78` | airflow right: warms under the right rear | Airflow Right Side (iStat) |
@@ -176,30 +177,30 @@ Where they changed (recordings, or "dumps": between full dumps), and the load th
 | `AC-p` | `ui8` | 2..5 | adapters1, adapters2; dumps |  |  |
 | `AC-s` | `ui16` | 0..5 | ports, adapters2; dumps |  |  |
 | `AC-t` | `ui16` | 8..19 | ports, adapters1, adapters2; dumps |  |  |
-| `ADC0` | `ui16` | 38..1422 | idle, hands, hot; dumps | gpu+0.97 sys+0.97 cpu+0.92 |  |
-| `ADC1` | `ui16` | 2910..2918 | idle, hands, hot; dumps |  |  |
-| `ADC2` | `ui16` | 16..21 | idle, hands, hot; dumps |  |  |
-| `ADC3` | `ui16` | 34..754 | idle, hands, hot; dumps | gpu+0.97 sys+0.96 cpu+0.92 |  |
-| `ADC4` | `ui16` | 3541..3598 | idle, hands, hot; dumps | gpu-0.95 sys-0.95 cpu-0.89 |  |
-| `ADC5` | `ui16` | 1608..1718 | idle, hands, hot; dumps | cpu_temp-0.94 |  |
-| `ADC6` | `ui16` | 10..14 | idle, hands, hot; dumps |  |  |
-| `ADC7` | `ui16` | 5..9 | idle, hands, hot; dumps |  |  |
-| `ADC8` | `ui16` | 9..14 | idle, hands, hot; dumps |  |  |
-| `ADC9` | `ui16` | 1..9 | idle, hands, hot; dumps | gpu+0.85 sys+0.82 |  |
-| `ADCa` | `ui16` | 4..9 | idle, hands, hot; dumps |  |  |
-| `ADCb` | `ui16` | 4..8 | idle, hands, hot; dumps |  |  |
-| `ADCc` | `ui16` | 24..716 | idle, hands, hot; dumps | gpu+0.97 sys+0.97 cpu+0.91 |  |
-| `ADCd` | `ui16` | 11..16 | idle, hands, hot; dumps |  |  |
+| `ADC0` | `ui16` | 38..1422 | idle, hands, hot, display; dumps | gpu+0.97 sys+0.97 cpu+0.92 |  |
+| `ADC1` | `ui16` | 2910..2918 | idle, hands, hot, display; dumps |  |  |
+| `ADC2` | `ui16` | 16..21 | idle, hands, hot, display; dumps |  |  |
+| `ADC3` | `ui16` | 34..754 | idle, hands, hot, display; dumps | gpu+0.97 sys+0.96 cpu+0.92 |  |
+| `ADC4` | `ui16` | 3541..3606 | idle, hands, hot, display; dumps | gpu-0.95 sys-0.95 cpu-0.89 |  |
+| `ADC5` | `ui16` | 1608..1718 | idle, hands, hot, display; dumps | cpu_temp-0.94 |  |
+| `ADC6` | `ui16` | 10..14 | idle, hands, hot, display; dumps |  |  |
+| `ADC7` | `ui16` | 5..9 | idle, hands, hot, display; dumps |  |  |
+| `ADC8` | `ui16` | 9..14 | idle, hands, hot, display; dumps |  |  |
+| `ADC9` | `ui16` | 1..9 | idle, hands, hot, display; dumps | gpu+0.85 sys+0.82 |  |
+| `ADCa` | `ui16` | 4..9 | idle, hands, hot, display; dumps |  |  |
+| `ADCb` | `ui16` | 4..8 | idle, hands, hot, display; dumps |  |  |
+| `ADCc` | `ui16` | 24..716 | idle, hands, hot, display; dumps | gpu+0.97 sys+0.97 cpu+0.91 |  |
+| `ADCd` | `ui16` | 11..16 | idle, hands, hot, display; dumps |  |  |
 | `ADCe` | `ui16` | 0..1 | hot |  |  |
-| `ADCf` | `ui16` | 5..10 | idle, hands, hot; dumps |  |  |
-| `ADCg` | `ui16` | 12..19 | idle, hands, hot; dumps |  |  |
-| `ADCh` | `ui16` | 0..4 | idle, hands, hot; dumps |  |  |
-| `ADCi` | `ui16` | 5..16 | idle, hands, hot; dumps |  |  |
-| `ADCj` | `ui16` | 1..12 | idle, hands, hot; dumps |  |  |
-| `ADCk` | `ui16` | 802..1454 | idle, hands, hot; dumps | cpu+0.87 |  |
-| `ADCl` | `ui16` | 0..1408 | idle, hands, hot; dumps | gpu+0.98 sys+0.96 cpu+0.83 |  |
-| `ADCm` | `ui16` | 4..764 | idle, hands, hot; dumps | gpu+0.98 sys+0.95 cpu+0.83 |  |
-| `ADCn` | `ui16` | 5..9 | idle, hands, hot; dumps |  |  |
+| `ADCf` | `ui16` | 5..10 | idle, hands, hot, display; dumps |  |  |
+| `ADCg` | `ui16` | 12..19 | idle, hands, hot, display; dumps |  |  |
+| `ADCh` | `ui16` | 0..4 | idle, hands, hot, display; dumps |  |  |
+| `ADCi` | `ui16` | 5..16 | idle, hands, hot, display; dumps |  |  |
+| `ADCj` | `ui16` | 1..12 | idle, hands, hot, display; dumps |  |  |
+| `ADCk` | `ui16` | 802..1454 | idle, hands, hot, display; dumps | cpu+0.87 |  |
+| `ADCl` | `ui16` | 0..1408 | idle, hands, hot, display; dumps | gpu+0.98 sys+0.96 cpu+0.83 |  |
+| `ADCm` | `ui16` | 4..764 | idle, hands, hot, display; dumps | gpu+0.98 sys+0.95 cpu+0.83 |  |
+| `ADCn` | `ui16` | 5..9 | idle, hands, hot, display; dumps |  |  |
 | `B0FG` | `hex_` |  | dumps |  |  |
 | `B0OS` | `hex_` |  | dumps |  | Battery Extended Operation Status (kBExtendedOperationStatusCmd) (VirtualSMC) |
 | `B0RI` | `ui16` | 0..3667 | hands; dumps |  |  |
@@ -210,7 +211,7 @@ Where they changed (recordings, or "dumps": between full dumps), and the load th
 | `BDD2` | `ui8` | 12..26 | ports, battery, idle, hands; dumps |  |  |
 | `BDD3` | `ui8` | 12..26 | ports, battery, idle, hands; dumps |  |  |
 | `BFWC` | `ui16` |  | dumps |  |  |
-| `BIMX` | `ui16` | 4394..6659 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
+| `BIMX` | `ui16` | 4394..6659 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps |  |  |
 | `BL0A` | `hex_` |  | dumps |  |  |
 | `BL0B` | `hex_` |  | dumps |  |  |
 | `BLTO` | `ui32` |  | dumps |  |  |
@@ -234,39 +235,37 @@ Where they changed (recordings, or "dumps": between full dumps), and the load th
 | `CHGI` | `ui16` | 0..768 | battery, idle, hands; dumps | dc_in+0.84 |  |
 | `CHGV` | `ui16` | 12712..12720 | hands; dumps |  |  |
 | `CHII` | `ui16` | 0..1452 | battery |  |  |
-| `CLKT` | `ui32` | 34741..38570 | idle, hands, hot; dumps |  |  |
+| `CLKT` | `ui32` | 34741..40966 | idle, hands, hot, display; dumps |  |  |
 | `D1JD` | `{jst` |  | dumps |  |  |
-| `D2JA` | `ui32` | 7500..15000 | hands |  |  |
 | `D2JD` | `{jst` |  | dumps |  |  |
 | `D3Cd` | `hex_` |  | dumps |  |  |
-| `D3JA` | `ui32` | 7500..15000 | hands |  |  |
 | `D3JD` | `{jst` |  | dumps |  |  |
-| `DM0S` | `ui8` | 1..2 | hands; dumps |  |  |
-| `DM0h` | `ui8` | 1..235 | idle, hands, hot; dumps |  |  |
+| `DM0S` | `ui8` | 1..2 | hands, display; dumps |  |  |
+| `DM0h` | `ui8` | 1..235 | idle, hands, hot, display; dumps |  |  |
 | `DUTC` | `flag` |  | dumps |  |  |
 | `ENV0` | `ui8` | 2..3 | hands; dumps |  |  |
 | `F0VT` | `sp78` | 0..39.5469 | hot; dumps | cpu_temp+0.87 |  |
 | `FOFC` | `ui32` |  | dumps |  |  |
 | `FPDc` | `fp79` | 0..34.1797 | hands, hot; dumps | cpu_temp+0.82 |  |
 | `FRmp` | `ui16` | 0..1 | hot; dumps |  |  |
-| `FSDc` | `ui16` | 0..65280 | idle, hands, hot; dumps |  |  |
+| `FSDc` | `ui16` | 0..65280 | idle, hands, hot, display; dumps |  |  |
 | `HDBS` | `ui8` | 0..1 | hands; dumps |  |  |
 | `HDSW` | `hex_` |  | dumps |  |  |
-| `IBSC` | `flt` | 0.0172811..6.44719 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | cpu+0.98 sys+0.92 batt_i-0.80 |  |
-| `ICEc` | `ui16` | 4..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
-| `IM0c` | `ui16` | 1..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | gpu+0.84 |  |
-| `IM1c` | `ui16` | 4..18 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
-| `IO3r` | `ui16` | 9..14 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
-| `IO5r` | `ui16` | 5..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  |  |
+| `IBSC` | `flt` | 0.0172811..6.44719 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps | cpu+0.98 sys+0.92 batt_i-0.80 |  |
+| `ICEc` | `ui16` | 4..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps |  |  |
+| `IM0c` | `ui16` | 1..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps | gpu+0.84 |  |
+| `IM1c` | `ui16` | 4..18 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps |  |  |
+| `IO3r` | `ui16` | 9..14 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps |  |  |
+| `IO5r` | `ui16` | 5..9 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps |  |  |
 | `KINC` | `ui16` |  | dumps |  |  |
-| `LC2D` | `ui16` | 31313..37991 | idle, hands, hot; dumps |  |  |
-| `LC2E` | `ui16` | 31313..37991 | idle, hands, hot; dumps |  |  |
-| `LCCN` | `ui8` | 10..251 | idle, hands, hot; dumps |  |  |
-| `LCCQ` | `ui8` | 1..253 | idle, hands, hot; dumps |  |  |
-| `LCKN` | `ui8` | 0..255 | idle, hands, hot; dumps |  |  |
-| `LCSA` | `ui8` | 3..253 | idle, hands, hot; dumps |  |  |
-| `LCTN` | `ui8` | 0..255 | idle, hands, hot; dumps |  |  |
-| `LCTQ` | `ui8` | 0..255 | idle, hands, hot; dumps |  |  |
+| `LC2D` | `ui16` | 31313..39199 | idle, hands, hot, display; dumps |  |  |
+| `LC2E` | `ui16` | 31313..39199 | idle, hands, hot, display; dumps |  |  |
+| `LCCN` | `ui8` | 10..251 | idle, hands, hot, display; dumps |  |  |
+| `LCCQ` | `ui8` | 1..253 | idle, hands, hot, display; dumps |  |  |
+| `LCKN` | `ui8` | 0..255 | idle, hands, hot, display; dumps |  |  |
+| `LCSA` | `ui8` | 3..253 | idle, hands, hot, display; dumps |  |  |
+| `LCTN` | `ui8` | 0..255 | idle, hands, hot, display; dumps |  |  |
+| `LCTQ` | `ui8` | 0..255 | idle, hands, hot, display; dumps |  |  |
 | `LPMC` | `ui32` |  | dumps |  |  |
 | `MSAc` | `fp88` | 0..6 | hot; dumps |  |  |
 | `MSAg` | `fp88` | 0..1 | hot |  |  |
@@ -292,14 +291,14 @@ Where they changed (recordings, or "dumps": between full dumps), and the load th
 | `MT0c` | `flt` | 0..6 | hot; dumps |  |  |
 | `MT0g` | `flt` | 0..1 | hot |  |  |
 | `MT0t` | `flt` | 0..1 | hot; dumps |  |  |
-| `OSWD` | `ui16` | 0..30 | idle, hands, hot; dumps |  | Operating System Watchdog Reboot timer (VirtualSMC) |
-| `PZ0F` | `flt` | 2.191..41.1156 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | sys+0.98 gpu+0.98 cpu+0.92 cpu_temp+0.81 | Zone 0 Filtered Power (Apple libSMC) |
+| `OSWD` | `ui16` | 0..30 | idle, hands, hot, display; dumps |  | Operating System Watchdog Reboot timer (VirtualSMC) |
+| `PZ0F` | `flt` | 2.191..41.1156 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps | sys+0.98 gpu+0.98 cpu+0.92 cpu_temp+0.81 | Zone 0 Filtered Power (Apple libSMC) |
 | `PZ0T` | `flt` | 0..19.8612 | hot; dumps |  | Zone 0 Abstract Throttle (Apple libSMC) |
 | `PZ1E` | `flt` | 9.29..9.29003 | hands; dumps |  | Zone 1 Target Power (Apple libSMC) |
-| `PZ1F` | `flt` | 0.124542..2.81318 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | batt_i-0.80 | Zone 1 Filtered Power (Apple libSMC) |
+| `PZ1F` | `flt` | 0.124542..2.81318 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps | batt_i-0.80 | Zone 1 Filtered Power (Apple libSMC) |
 | `PZ2E` | `flt` | 59.2893..59.29 | hands; dumps |  | Zone 2 Target Power (Apple libSMC) |
-| `PZ2F` | `flt` | 0.0177116..55.6512 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | gpu-0.89 sys-0.85 | Zone 2 Filtered Power (Apple libSMC) |
-| `PZ2G` | `flt` | 0.0172811..6.44719 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps | cpu+0.98 sys+0.91 | Zone 2 average power (Watts) (Apple libSMC) |
+| `PZ2F` | `flt` | 0.0175626..55.6512 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps | gpu-0.89 sys-0.85 | Zone 2 Filtered Power (Apple libSMC) |
+| `PZ2G` | `flt` | 0.0172811..6.44719 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps | cpu+0.98 sys+0.91 | Zone 2 average power (Watts) (Apple libSMC) |
 | `QCHA` | `flt` | 0..0.416992 | hot; dumps |  |  |
 | `QCHE` | `flt` | 0..0.255435 | hot; dumps |  |  |
 | `QCHa` | `si8` | -1..7 | hot; dumps |  |  |
@@ -311,18 +310,18 @@ Where they changed (recordings, or "dumps": between full dumps), and the load th
 | `QILE` | `flt` | 0..0.532245 | hot; dumps | cpu_temp+0.85 |  |
 | `QILV` | `ui8` | 0..27 | hot; dumps | cpu_temp+0.85 |  |
 | `QILv` | `flt` | 0..0.106449 | hot; dumps | cpu_temp+0.85 |  |
-| `SAPN` | `ui8` | 0..1 | hands, hot; dumps |  |  |
+| `SAPN` | `ui8` | 0..1 | hands, hot, display; dumps |  |  |
 | `SBFV` | `hex_` |  | dumps |  |  |
-| `TA0V` | `sp78` | 15.3867..16.8828 | thermal, idle, hands, hot; dumps |  | Ambient virtual temp (DegC) (Apple libSMC) |
-| `TCTD` | `sp78` | -127..1.375 | thermal, idle, hands, hot; dumps |  | CPU PECI die temp Trend (DegC) (Apple libSMC) |
-| `TH0B` | `sp78` | -127..31.75 | thermal, idle, hands, hot; dumps |  | NAND Proximity 1 (iStat) |
-| `TH0C` | `sp78` | -127..32.375 | thermal, idle, hands, hot; dumps | cpu_temp+0.88 | NAND Proximity 2 (iStat) |
-| `TH0F` | `sp78` | -55.9805..-10 | thermal, idle, hands, hot; dumps |  | Drive OOBv3 relative filtered temp Max (DegC) (Apple libSMC) |
-| `TH0R` | `sp78` | -127..-47.75 | thermal, idle, hands, hot; dumps |  | Drive 0 OOBv3 relative cooked temp Max (DegC) (Apple libSMC) |
-| `TH0a` | `sp78` | -127..32.25 | thermal, idle, hands, hot; dumps |  | Drive 0 OOBv3 absolute raw temp A (DegC) (Apple libSMC) |
-| `TH0b` | `sp78` | -127..31.75 | thermal, idle, hands, hot; dumps |  | Drive 0 OOBv3 absolute raw temp B (DegC) (Apple libSMC) |
-| `TH0c` | `sp78` | -127..32.375 | thermal, idle, hands, hot; dumps | cpu_temp+0.88 | Drive 0 OOBv3 absolute raw temp C (DegC) (Apple libSMC) |
-| `VCSC` | `flt` | 0.00479779..0.00497088 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot; dumps |  | CPU VCCSA (iStat) |
+| `TA0V` | `sp78` | 15.3867..16.8828 | thermal, idle, hands, hot, display; dumps |  | Ambient virtual temp (DegC) (Apple libSMC) |
+| `TCTD` | `sp78` | -127..1.375 | thermal, idle, hands, hot, display; dumps |  | CPU PECI die temp Trend (DegC) (Apple libSMC) |
+| `TH0B` | `sp78` | -127..31.75 | thermal, idle, hands, hot, display; dumps |  | NAND Proximity 1 (iStat) |
+| `TH0C` | `sp78` | -127..32.375 | thermal, idle, hands, hot, display; dumps | cpu_temp+0.88 | NAND Proximity 2 (iStat) |
+| `TH0F` | `sp78` | -55.9805..-10 | thermal, idle, hands, hot, display; dumps |  | Drive OOBv3 relative filtered temp Max (DegC) (Apple libSMC) |
+| `TH0R` | `sp78` | -127..-47.75 | thermal, idle, hands, hot, display; dumps |  | Drive 0 OOBv3 relative cooked temp Max (DegC) (Apple libSMC) |
+| `TH0a` | `sp78` | -127..32.25 | thermal, idle, hands, hot, display; dumps |  | Drive 0 OOBv3 absolute raw temp A (DegC) (Apple libSMC) |
+| `TH0b` | `sp78` | -127..31.75 | thermal, idle, hands, hot, display; dumps |  | Drive 0 OOBv3 absolute raw temp B (DegC) (Apple libSMC) |
+| `TH0c` | `sp78` | -127..32.375 | thermal, idle, hands, hot, display; dumps | cpu_temp+0.88 | Drive 0 OOBv3 absolute raw temp C (DegC) (Apple libSMC) |
+| `VCSC` | `flt` | 0.00479779..0.00498161 | cpusteps, ports, adapters1, adapters2, battery, idle, hands, hot, display; dumps |  | CPU VCCSA (iStat) |
 | `WOr0` | `si8` | -1..2 | hot; dumps | cpu_temp+0.86 |  |
 | `WPo0` | `si8` | -1..0 | hot; dumps | gpu+0.84 sys+0.81 |  |
 <!-- atlas:end -->
@@ -342,6 +341,10 @@ Where they changed (recordings, or "dumps": between full dumps), and the load th
 - The heat pack placed the sensors: left rear `TTLD`, `TaLC`; centre
   `TB0T`/`TB2T`, `TM0P`, `TC0P`, both fin stacks; right rear `TTRD`,
   `TaRC`, weakly `TH0*`; left palm rest `TB1T`; trackpad `Ts1P`, `Ts0P`.
+- A bus-powered display on D2 cost about 7 W of `PSTR` (display, its
+  DisplayPort link and the GPU); no key measures what a port supplies,
+  only what it allots (`D?JB`). `SAPN` went 1 to 0 when it attached and
+  stayed 0.
 - `PPBR` is not battery power: 1.7 W on the charger whether the battery
   is full or charging at 15 W; on battery about 0.4-1.2 W above the
   battery's discharge.

@@ -271,6 +271,9 @@ known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
   the input current and power limits, about 97% of the offer, capped at
   3 A on that model. `D?in` / `D?is` are the adapter's name and serial.
 
+`scripts/unplug-check` (Linux, root) records the charger, battery and
+power keys next to power_supply while the charger is unplugged and
+plugged back in, prompting for each and watching the charge.
 `scripts/rapl-check` (Linux, root) records the power, voltage and
 temperature keys next to RAPL at 1 Hz while stepping CPU load, for
 checking keys on a new model. `scripts/redact-dump` blanks the adapter

@@ -1,0 +1,83 @@
+#!/bin/bash
+# unplug-check: record the charger, battery and power keys next to Linux's
+# power_supply readings while the charger is unplugged and plugged back in.
+# Linux, root, bash 4+.
+#
+#   sudo scripts/unplug-check [OUT-PREFIX]
+#
+# Writes OUT.tsv (applesmc_exporter -sample of the keys this machine has, at
+# 1 Hz), OUT.ps.tsv (power_supply at 1 Hz) and OUT.events (when the charger
+# went and came back, read from power_supply, not typed). It tells you when
+# to unplug and when to plug back in: after UNPLUG_S seconds on battery
+# (default 180), or sooner if the charge falls below MIN_PCT (default 30).
+# Stop applesmc_exporter first; EXPORTER is the binary (default
+# ./applesmc_exporter, built from main: -sample isn't in v0.0.x).
+set -eu
+
+EXPORTER=${EXPORTER:-./applesmc_exporter}
+UNPLUG_S=${UNPLUG_S:-180}
+MIN_PCT=${MIN_PCT:-30}
+OUT=${1:-unplug-$(hostname)-$(date +%Y%m%d-%H%M%S)}
+WANT="PDTR PD0R VD0R ID0R PSTR PPBR IPBR VP0R PC0R PCPT B0AP B0AC B0AV IBAC BPII B0RM B0FC
+	CHBI CHNC BNCR AC-W ACIC ACDI ACPW ACEN AC-I D0VR D0IR D1VR D2VR D3VR D4VR D1IR D2IR D3IR D4IR
+	D1LR D2LR D3LR D4LR D1CR D2CR D3CR D4CR"
+
+die() { echo "unplug-check: $*" >&2; exit 1; }
+say() { echo "unplug-check: $*" >&2; }
+[ "$(id -u)" = 0 ] || die "needs root"
+[ -x "$EXPORTER" ] || die "no $EXPORTER; build main (make build), or set EXPORTER"
+if pgrep -f '(^|/)applesmc_exporter( |$)' >/dev/null; then
+	die "applesmc_exporter is running; stop it first (systemctl stop applesmc_exporter)"
+fi
+ac=$(grep -l '^Mains$' /sys/class/power_supply/*/type 2>/dev/null | head -1 | xargs -r dirname)
+bat=$(grep -l '^Battery$' /sys/class/power_supply/*/type 2>/dev/null | head -1 | xargs -r dirname)
+[ -n "$ac" ] && [ -n "$bat" ] || die "no Mains and Battery under /sys/class/power_supply"
+online() { cat "$ac/online"; }
+pct() { cat "$bat/capacity"; }
+[ "$(online)" = 1 ] || die "start on the charger"
+
+have=$("$EXPORTER" -dump | cut -f2)
+keys=""
+for k in $WANT; do
+	if grep -qx -- "$k" <<<"$have"; then keys="$keys $k"; fi
+done
+
+ev() { echo "$(date +%s) $*" >> "$OUT.events"; say "$*"; }
+: > "$OUT.events"
+ev "start: $(cat /sys/class/dmi/id/product_name 2>/dev/null), battery $(pct)%, keys:$keys"
+"$EXPORTER" -sample 1s $keys > "$OUT.tsv" &
+sampler=$!
+fields="online status capacity energy_now power_now voltage_now current_now charge_now"
+( printf 'unix'; for f in $fields; do printf '\t%s' "$f"; done; echo
+  while kill -0 $sampler 2>/dev/null; do
+	printf '%s' "$(date +%s)"
+	for f in $fields; do
+		if [ "$f" = online ]; then v=$(online); else v=$(cat "$bat/$f" 2>/dev/null || echo NA); fi
+		printf '\t%s' "$v"
+	done
+	echo
+	sleep 1
+  done ) > "$OUT.ps.tsv" &
+trap 'kill $sampler 2>/dev/null || true' EXIT INT TERM
+
+sleep 60
+printf '\a' >&2
+ev "prompt: UNPLUG THE CHARGER NOW"
+until [ "$(online)" = 0 ]; do sleep 1; done
+ev "unplugged (power_supply online 0), battery $(pct)%"
+end=$((SECONDS + UNPLUG_S))
+while [ $SECONDS -lt $end ] && [ "$(pct)" -ge "$MIN_PCT" ]; do sleep 5; done
+printf '\a' >&2
+ev "prompt: PLUG THE CHARGER BACK IN NOW (battery $(pct)%)"
+n=0
+until [ "$(online)" = 1 ]; do
+	sleep 1
+	n=$((n + 1))
+	if [ $((n % 30)) = 0 ]; then printf '\a' >&2; say "still on battery ($(pct)%): plug the charger back in"; fi
+done
+ev "plugged in (power_supply online 1), battery $(pct)%"
+sleep 120
+ev "done, battery $(pct)%"
+kill $sampler 2>/dev/null || true
+wait 2>/dev/null || true
+say "wrote $OUT.tsv, $OUT.ps.tsv, $OUT.events; restart the exporter (systemctl start applesmc_exporter)"

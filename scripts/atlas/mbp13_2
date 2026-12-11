@@ -12,7 +12,7 @@ D=dumps/mbp13_2
 python3 -I scripts/atlas/atlas.py --model MacBookPro13,2 ${SRC:+--sources "$SRC"} \
 	--findings docs/mbp13_2-findings.tsv \
 	--dumps $D-macos-2026-12-10.txt $D-2026-12-10.dumps.tsv $D-idle-2026-12-11.dumps.tsv \
-		$D-hands-2026-12-11.dumps.tsv $D-hot-2026-12-11.dumps.tsv \
+		$D-hands-2026-12-11.dumps.tsv $D-hot-2026-12-11.dumps.tsv $D-display-2026-12-11.dumps.tsv \
 	--rec cpusteps=$D-cpusteps-2026-12-10.tsv@cpu,sys,cpu_temp \
 		ports=$D-ports-2026-12-10.tsv@cpu,dc_in,sys \
 		adapters1=$D-adapters1-2026-12-10.tsv@cpu,dc_in,sys \
@@ -22,5 +22,6 @@ python3 -I scripts/atlas/atlas.py --model MacBookPro13,2 ${SRC:+--sources "$SRC"
 		idle=$D-idle-2026-12-11.tsv \
 		hands=$D-hands-2026-12-11.tsv \
 		hot=$D-hot-2026-12-11.tsv@cpu,gpu,cpu_temp,sys \
+		display=$D-display-2026-12-11.tsv \
 	--out docs/mbp13_2-atlas.tsv
 python3 -I scripts/atlas/gen.py docs/mbp13_2-atlas.tsv docs/mbp13_2-keys.md

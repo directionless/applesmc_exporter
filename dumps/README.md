@@ -47,3 +47,7 @@ complete, then only the rows that changed).
 - `mbp13_2-2026-12-10.dumps.tsv`, `mbp13_2-idle-2026-12-11.dumps.tsv`,
   `mbp13_2-hands-2026-12-11.dumps.tsv`, `mbp13_2-hot-2026-12-11.dumps.tsv`:
   the full dumps taken around and during those sessions.
+- `mbp13_2-display-2026-12-11.tsv`, `.events`, `.dumps.tsv`: a bus-powered
+  USB-C display (2560 x 1600, DisplayPort) attached to D2 for two minutes,
+  then detached with the internal screen held on: system power about 7 W
+  lower without it, though no key measures a port's output.
