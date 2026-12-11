@@ -62,6 +62,15 @@ func (r *Reader) rescan() error {
 	return nil
 }
 
+// Has reports whether the last scan found key. It doesn't rescan: it's for
+// learning, once at startup, which keys this machine has at all.
+func (r *Reader) Has(key string) bool {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	_, ok := r.index[key]
+	return ok
+}
+
 // Read returns the value of key, which must have type typ. Any failure
 // returns an error and no value: the caller leaves the key out.
 func (r *Reader) Read(key, typ string) (float64, error) {

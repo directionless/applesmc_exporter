@@ -1,6 +1,7 @@
 // Package keys is the table of SMC keys the exporter serves, with why we
-// believe each one means what we say. A key goes in only with at least one
-// source and one check; the README's key section is generated from here
+// believe each one means what we say. A key goes in only with a published
+// source and a check, or, if nobody has published it, checks on more than
+// one machine; the README's key section is generated from here
 // (go test ./pkg/keys -update).
 package keys
 
@@ -19,6 +20,7 @@ type Source struct{ Where, Says string }
 type Key struct {
 	Name   string  // four-character SMC key
 	Type   string  // SMC type, as key_at_index_type gives it
+	Scale  float64 // multiplies the decoded value into the metric's unit (mA → A: 0.001); 0 means 1
 	Means  string  // what it measures, in a few words
 	Metric string  // Prometheus metric name
 	Help   string  // the metric's help text; the same for every row sharing Metric
@@ -138,6 +140,85 @@ var All = []Key{
 			"Whether it covers the CPU package alone or other loads on the same regulators; GPU load wasn't tried on the hosts.",
 		},
 	},
+	{
+		Name: "ACIC", Type: "ui16", Scale: 0.001,
+		Means:  "the charger input current limit (the SMC gives mA)",
+		Metric: "applesmc_ac_input_limit_amps",
+		Help:   "The current limit the Apple SMC sets on the charger input, in amps; 0 on battery.",
+		Labels: []Label{{"key", "ACIC"}},
+		Checks: []string{
+			"2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: about 96.8% of the adapter's offered current (D?IR at the port in use), capped at 2904 mA (45 W, 2.25 A offered: 2176 mA; 87 W, 4.3 A: 2904); 0 on battery",
+			"2026-12-11, macbook1-3 (13,3, 14,3), each on an adapter offering 20 V 3 A: 2904 mA on the charger, 0 for the 5 minutes unplugged, 2904 again on it",
+			"2026-12-11, macbook4 (11,5, MagSafe 2, 85 W adapter): 4096 mA on the charger, 0 unplugged, 4096 again on it",
+		},
+		Unchecked: []string{
+			"Whether the SMC holds DC in to it: DC in never came near it (at most 2.18 A, on macbook2).",
+		},
+	},
+	{
+		Name: "ACPW", Type: "ui32", Scale: 0.001,
+		Means:  "the charger input power limit (the SMC gives mW)",
+		Metric: "applesmc_ac_input_limit_watts",
+		Help:   "The power limit the Apple SMC sets on the charger input, in watts; 0 on battery.",
+		Labels: []Label{{"key", "ACPW"}},
+		Checks: []string{
+			"2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: ACIC × the port's lowest voltage (D?VM: 2904 mA × 19 V = 55176, 2176 × 19 = 41344), lower for a few seconds after plugging in (13794 = 2904 × 4.75 V, before the adapter went up from 5 V); 0 on battery",
+			"2026-12-11, macbook1-3: 55176 mW (= 2904 mA × 19 V) on the charger, 0 for the 5 minutes unplugged, 55176 again on it (macbook1 read 13794 mW for a moment first, as on the 13,2)",
+			"2026-12-11, macbook4 (11,5): 85000 mW on its 85 W adapter, 0 unplugged, 85000 again on it",
+		},
+		Unchecked: []string{
+			"Whether the SMC holds DC in to it: DC in never came near it (at most 39 W).",
+		},
+	},
+	{
+		Name: "AC-W", Type: "si8",
+		Means:  "the USB-C port the charger is in (-1 on battery)",
+		Metric: "applesmc_ac_port",
+		Help:   "The port the Apple SMC draws charger power through, numbered as the SMC does; -1 on battery.",
+		Labels: []Label{{"key", "AC-W"}},
+		Sources: []Source{
+			{smcKeys, "AC adapter winner port"},
+		},
+		Checks: []string{
+			"2026-12-10, MacBookPro13,2 on macOS: the charger moved through all four ports, and AC-W followed it (1 top left, 2 bottom left, 3 top right, 4 bottom right); with two adapters, the one offering more; -1 on battery",
+			"2026-12-11, macbook1-3: the port whose adapter voltage (D?VR) is non-zero (3, 3 and 2); -1 for the 5 minutes unplugged, the same port again after",
+			"2026-12-11, macbook4 (11,5, MagSafe 2): no AC-W key, so no series there",
+		},
+		Unchecked: []string{
+			"Moving the charger between ports on the hosts while recording (macbook1 was dumped in two ports, 2026-12-09, but AC-W wasn't compared).",
+		},
+	},
+	{
+		Name: "MSLD", Type: "ui8",
+		Means:  "the lid is closed (1) or open (0)",
+		Metric: "applesmc_lid_closed",
+		Help:   "1 if the Apple SMC's lid switch reads closed, 0 if open.",
+		Labels: []Label{{"key", "MSLD"}},
+		Checks: []string{
+			"2026-12-11, MacBookPro13,2 on macOS: 0 with the lid open, 1 from closing it until it slept, 0 when it was opened again",
+			"2026-12-11, macbook1-4 (13,3, 14,3, 11,5): 1 on all four, lids closed",
+			"2026-12-11, macbook3 (14,3) and macbook4 (11,5): 0 with the lid opened",
+		},
+		Unchecked: []string{
+			"Closing and opening the lid while recording on the hosts (only a dump each way so far), and opening the lid on macbook1 and macbook2.",
+		},
+	},
+	{
+		Name: "LDSD", Type: "ui8",
+		Means:  "the built-in display's state (3 on, 0 off)",
+		Metric: "applesmc_display_state",
+		Help:   "The built-in display's state as the Apple SMC reports it: 3 on, 0 off; no other value has been seen.",
+		Labels: []Label{{"key", "LDSD"}},
+		Checks: []string{
+			"2026-12-11, MacBookPro13,2 on macOS: 3 with the display on, 0 from closing the lid until it slept, 3 when it was opened again",
+			"2026-12-11, macbook1-3 (13,3, 14,3): 0 with the lids closed",
+			"2026-12-11, macbook3 (14,3): 3 with the lid opened",
+			"2026-12-11, macbook4 (11,5): no LDSD key, so no series there",
+		},
+		Unchecked: []string{
+			"Whether Linux blanking the console with the lid open (bl_power, DPMS) moves it.",
+		},
+	},
 }
 
 // LabelNames returns k's label names, in order.
@@ -166,9 +247,14 @@ func Markdown() string {
 		fmt.Fprintf(&b, "| `%s` | `%s` | %s | `%s` |\n", k.Name, k.Type, k.Means, Series(k))
 	}
 	for _, k := range All {
-		fmt.Fprintf(&b, "\n### `%s`: %s\n\nPublished:\n\n", k.Name, k.Means)
-		for _, s := range k.Sources {
-			fmt.Fprintf(&b, "- %s: %q\n", s.Where, s.Says)
+		fmt.Fprintf(&b, "\n### `%s`: %s\n\n", k.Name, k.Means)
+		if len(k.Sources) == 0 {
+			b.WriteString("Published: nothing found; the checks below are the only evidence.\n")
+		} else {
+			b.WriteString("Published:\n\n")
+			for _, s := range k.Sources {
+				fmt.Fprintf(&b, "- %s: %q\n", s.Where, s.Says)
+			}
 		}
 		b.WriteString("\nChecked:\n\n")
 		for _, c := range k.Checks {

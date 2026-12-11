@@ -99,7 +99,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	slog.Info("scanned the SMC", "took", time.Since(start).Round(time.Millisecond))
-	prometheus.MustRegister(collector.New(reader, keys.All, logger))
+	prometheus.MustRegister(collector.New(reader, presentKeys(reader, keys.All, logger), logger))
 	srv := &http.Server{
 		Addr:              *listen,
 		Handler:           handler(logger, *debug),
@@ -125,6 +125,26 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return 1
 	}
 	return 0
+}
+
+// presentKeys is the keys of ks this machine has, by the startup scan.
+// Models differ (the 11,5 has no AC-W or LDSD): a key the machine lacks is
+// left out for good, logged once, rather than failing every scrape and
+// rescanning the SMC each time.
+func presentKeys(r interface{ Has(string) bool }, ks []keys.Key, logger *slog.Logger) []keys.Key {
+	var present []keys.Key
+	var missing []string
+	for _, k := range ks {
+		if r.Has(k.Name) {
+			present = append(present, k)
+		} else {
+			missing = append(missing, k.Name)
+		}
+	}
+	if len(missing) > 0 {
+		logger.Info("keys this machine doesn't have, left out", "keys", missing)
+	}
+	return present
 }
 
 // openPort opens the SMC: the applesmc sysfs directory at path, or with an

@@ -79,6 +79,26 @@ func TestReadMissingKey(t *testing.T) {
 	}
 }
 
+func TestHas(t *testing.T) {
+	f := &fakePort{keys: powerKeys(t)}
+	r := NewReader(f)
+	if r.Has("PDTR") {
+		t.Error("Has(PDTR) before any scan")
+	}
+	if err := r.Scan(); err != nil {
+		t.Fatal(err)
+	}
+	if !r.Has("PDTR") || !r.Has("AC-W") {
+		t.Error("Has misses a scanned key")
+	}
+	if r.Has("ID0R") {
+		t.Error("Has(ID0R): not on this machine")
+	}
+	if f.counts != 1 {
+		t.Errorf("%d scans, want 1: Has doesn't rescan", f.counts)
+	}
+}
+
 func TestReadNaN(t *testing.T) {
 	r := newScanned(t, &fakePort{keys: powerKeys(t)})
 	if _, err := r.Read("NANK", "flt"); !errors.Is(err, ErrNotFinite) {

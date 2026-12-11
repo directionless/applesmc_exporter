@@ -36,10 +36,28 @@ const header = `
 `
 
 func TestCollectAll(t *testing.T) {
-	r := fakeReader{"PDTR": 31.11, "PSTR": 26.79, "VD0R": 19.124, "ID0R": 1.418, "PC0R": 15.18}
+	r := fakeReader{
+		"PDTR": 31.11, "PSTR": 26.79, "VD0R": 19.124, "ID0R": 1.418, "PC0R": 15.18,
+		"ACIC": 2904, "ACPW": 55176, "AC-W": 3, "MSLD": 1, "LDSD": 0,
+	}
 	reg := prometheus.NewPedanticRegistry()
 	reg.MustRegister(New(r, keys.All, quiet))
 	want := header + `
+# HELP applesmc_ac_input_limit_amps The current limit the Apple SMC sets on the charger input, in amps; 0 on battery.
+# TYPE applesmc_ac_input_limit_amps gauge
+applesmc_ac_input_limit_amps{key="ACIC"} 2.904
+# HELP applesmc_ac_input_limit_watts The power limit the Apple SMC sets on the charger input, in watts; 0 on battery.
+# TYPE applesmc_ac_input_limit_watts gauge
+applesmc_ac_input_limit_watts{key="ACPW"} 55.176
+# HELP applesmc_ac_port The port the Apple SMC draws charger power through, numbered as the SMC does; -1 on battery.
+# TYPE applesmc_ac_port gauge
+applesmc_ac_port{key="AC-W"} 3
+# HELP applesmc_display_state The built-in display's state as the Apple SMC reports it: 3 on, 0 off; no other value has been seen.
+# TYPE applesmc_display_state gauge
+applesmc_display_state{key="LDSD"} 0
+# HELP applesmc_lid_closed 1 if the Apple SMC's lid switch reads closed, 0 if open.
+# TYPE applesmc_lid_closed gauge
+applesmc_lid_closed{key="MSLD"} 1
 applesmc_dc_in_amps{key="ID0R"} 1.418
 applesmc_dc_in_volts{key="VD0R"} 19.124
 applesmc_power_watts{key="PC0R",measure="cpu_input"} 15.18
@@ -47,7 +65,11 @@ applesmc_power_watts{key="PDTR",measure="dc_in"} 31.11
 applesmc_power_watts{key="PSTR",measure="system"} 26.79
 applesmc_scrape_success 1
 `
-	names := []string{"applesmc_dc_in_amps", "applesmc_dc_in_volts", "applesmc_power_watts", "applesmc_scrape_success"}
+	names := []string{
+		"applesmc_dc_in_amps", "applesmc_dc_in_volts", "applesmc_power_watts", "applesmc_scrape_success",
+		"applesmc_ac_input_limit_amps", "applesmc_ac_input_limit_watts", "applesmc_ac_port",
+		"applesmc_display_state", "applesmc_lid_closed",
+	}
 	if err := testutil.GatherAndCompare(reg, strings.NewReader(want), names...); err != nil {
 		t.Error(err)
 	}
@@ -68,6 +90,24 @@ applesmc_scrape_success 0
 `
 	names := []string{"applesmc_dc_in_amps", "applesmc_dc_in_volts", "applesmc_power_watts", "applesmc_scrape_success"}
 	if err := testutil.GatherAndCompare(reg, strings.NewReader(want), names...); err != nil {
+		t.Error(err)
+	}
+}
+
+func TestCollectScales(t *testing.T) {
+	ks := []keys.Key{{
+		Name: "ACIC", Type: "ui16", Scale: 0.001,
+		Metric: "applesmc_test_amps", Help: "test",
+		Labels: []keys.Label{{Name: "key", Value: "ACIC"}},
+	}}
+	reg := prometheus.NewPedanticRegistry()
+	reg.MustRegister(New(fakeReader{"ACIC": 2904}, ks, quiet))
+	want := `
+# HELP applesmc_test_amps test
+# TYPE applesmc_test_amps gauge
+applesmc_test_amps{key="ACIC"} 2.904
+`
+	if err := testutil.GatherAndCompare(reg, strings.NewReader(want), "applesmc_test_amps"); err != nil {
 		t.Error(err)
 	}
 }

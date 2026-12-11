@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/directionless/applesmc_exporter/pkg/keys"
 )
 
 // fetch GETs path and returns the status code and body.
@@ -168,5 +170,25 @@ func TestKeysWithoutSample(t *testing.T) {
 	var out, errOut bytes.Buffer
 	if code := run([]string{"-smc-path", fakeSMC(t), "PDTR"}, &out, &errOut); code != 2 {
 		t.Errorf("exit %d, want 2", code)
+	}
+}
+
+type hasSet map[string]bool
+
+func (h hasSet) Has(key string) bool { return h[key] }
+
+func TestPresentKeys(t *testing.T) {
+	var buf bytes.Buffer
+	ks := []keys.Key{{Name: "PDTR"}, {Name: "AC-W"}, {Name: "LDSD"}, {Name: "MSLD"}}
+	got := presentKeys(hasSet{"PDTR": true, "MSLD": true}, ks, newLogger(&buf, false))
+	var names []string
+	for _, k := range got {
+		names = append(names, k.Name)
+	}
+	if strings.Join(names, " ") != "PDTR MSLD" {
+		t.Errorf("kept %v, want PDTR MSLD", names)
+	}
+	if !strings.Contains(buf.String(), "AC-W") || !strings.Contains(buf.String(), "LDSD") {
+		t.Errorf("log doesn't name the missing keys:\n%s", buf.String())
 	}
 }

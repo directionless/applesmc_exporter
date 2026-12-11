@@ -63,6 +63,9 @@ func (c *collector) Collect(ch chan<- prometheus.Metric) {
 			ok = false
 			continue
 		}
+		if k.Scale != 0 {
+			v *= k.Scale
+		}
 		values := make([]string, len(k.Labels))
 		for i, l := range k.Labels {
 			values[i] = l.Value

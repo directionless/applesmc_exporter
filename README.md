@@ -8,7 +8,9 @@
 
 A Prometheus exporter for the power readings of Intel Macs running Linux:
 power in from the charger, its voltage and current, total system power,
-and the power into the CPU, read from the Apple SMC at scrape time.
+and the power into the CPU, read from the Apple SMC at scrape time. Also
+the charger's input limits and port, and whether the lid is closed and
+the display on, for Macs run as headless servers.
 
 **A stopgap.** Linux's `applesmc` driver exposes the SMC's temperatures,
 fans and fan speeds through hwmon, which node-exporter already collects,
@@ -73,7 +75,9 @@ Releases carry GitHub build provenance:
 
 ## Metrics
 
-- The keys below, as gauges, labelled with the SMC `key`.
+- The keys below, as gauges, labelled with the SMC `key`. A key this
+  machine doesn't have (the 11,5 has no `AC-W` or `LDSD`) is left out for
+  good, named once in the startup log.
 - `applesmc_scrape_success`: 1 when every key was read this scrape, else 0.
 - `applesmc_scrape_duration_seconds`: how long the SMC reads took.
 - `service_build_info` and `service_last_activity_timestamp_seconds{activity="read"}`
@@ -87,7 +91,9 @@ is 0 W on battery).
 
 Every key is in [`pkg/keys/keys.go`](pkg/keys/keys.go) with the published
 sources that name it and the checks made on the hardware. A key goes in
-only with both. This section is generated from that table.
+only with a source and a check, or, when nobody has published it, checks
+on more than one machine; those keys say so. This section is generated
+from that table.
 
 <!-- keys:begin -->
 | Key | Type | Means | Series |
@@ -97,6 +103,11 @@ only with both. This section is generated from that table.
 | `VD0R` | `flt` | voltage in from the charger | `applesmc_dc_in_volts{key="VD0R"}` |
 | `ID0R` | `flt` | current in from the charger | `applesmc_dc_in_amps{key="ID0R"}` |
 | `PC0R` | `flt` | power into the CPU package's regulators | `applesmc_power_watts{key="PC0R",measure="cpu_input"}` |
+| `ACIC` | `ui16` | the charger input current limit (the SMC gives mA) | `applesmc_ac_input_limit_amps{key="ACIC"}` |
+| `ACPW` | `ui32` | the charger input power limit (the SMC gives mW) | `applesmc_ac_input_limit_watts{key="ACPW"}` |
+| `AC-W` | `si8` | the USB-C port the charger is in (-1 on battery) | `applesmc_ac_port{key="AC-W"}` |
+| `MSLD` | `ui8` | the lid is closed (1) or open (0) | `applesmc_lid_closed{key="MSLD"}` |
+| `LDSD` | `ui8` | the built-in display's state (3 on, 0 off) | `applesmc_display_state{key="LDSD"}` |
 
 ### `PDTR`: power in from the charger (DC in)
 
@@ -194,6 +205,79 @@ Not yet checked:
 
 - VP0R × IC0R on 14,3 (IC0R wasn't recorded there).
 - Whether it covers the CPU package alone or other loads on the same regulators; GPU load wasn't tried on the hosts.
+
+### `ACIC`: the charger input current limit (the SMC gives mA)
+
+Published: nothing found; the checks below are the only evidence.
+
+Checked:
+
+- 2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: about 96.8% of the adapter's offered current (D?IR at the port in use), capped at 2904 mA (45 W, 2.25 A offered: 2176 mA; 87 W, 4.3 A: 2904); 0 on battery
+- 2026-12-11, macbook1-3 (13,3, 14,3), each on an adapter offering 20 V 3 A: 2904 mA on the charger, 0 for the 5 minutes unplugged, 2904 again on it
+- 2026-12-11, macbook4 (11,5, MagSafe 2, 85 W adapter): 4096 mA on the charger, 0 unplugged, 4096 again on it
+
+Not yet checked:
+
+- Whether the SMC holds DC in to it: DC in never came near it (at most 2.18 A, on macbook2).
+
+### `ACPW`: the charger input power limit (the SMC gives mW)
+
+Published: nothing found; the checks below are the only evidence.
+
+Checked:
+
+- 2026-12-10, MacBookPro13,2 on macOS, the 87 W adapter in each port and the 45 W in two: ACIC × the port's lowest voltage (D?VM: 2904 mA × 19 V = 55176, 2176 × 19 = 41344), lower for a few seconds after plugging in (13794 = 2904 × 4.75 V, before the adapter went up from 5 V); 0 on battery
+- 2026-12-11, macbook1-3: 55176 mW (= 2904 mA × 19 V) on the charger, 0 for the 5 minutes unplugged, 55176 again on it (macbook1 read 13794 mW for a moment first, as on the 13,2)
+- 2026-12-11, macbook4 (11,5): 85000 mW on its 85 W adapter, 0 unplugged, 85000 again on it
+
+Not yet checked:
+
+- Whether the SMC holds DC in to it: DC in never came near it (at most 39 W).
+
+### `AC-W`: the USB-C port the charger is in (-1 on battery)
+
+Published:
+
+- acidanthera/VirtualSMC, Docs/SMCKeys.txt: "AC adapter winner port"
+
+Checked:
+
+- 2026-12-10, MacBookPro13,2 on macOS: the charger moved through all four ports, and AC-W followed it (1 top left, 2 bottom left, 3 top right, 4 bottom right); with two adapters, the one offering more; -1 on battery
+- 2026-12-11, macbook1-3: the port whose adapter voltage (D?VR) is non-zero (3, 3 and 2); -1 for the 5 minutes unplugged, the same port again after
+- 2026-12-11, macbook4 (11,5, MagSafe 2): no AC-W key, so no series there
+
+Not yet checked:
+
+- Moving the charger between ports on the hosts while recording (macbook1 was dumped in two ports, 2026-12-09, but AC-W wasn't compared).
+
+### `MSLD`: the lid is closed (1) or open (0)
+
+Published: nothing found; the checks below are the only evidence.
+
+Checked:
+
+- 2026-12-11, MacBookPro13,2 on macOS: 0 with the lid open, 1 from closing it until it slept, 0 when it was opened again
+- 2026-12-11, macbook1-4 (13,3, 14,3, 11,5): 1 on all four, lids closed
+- 2026-12-11, macbook3 (14,3) and macbook4 (11,5): 0 with the lid opened
+
+Not yet checked:
+
+- Closing and opening the lid while recording on the hosts (only a dump each way so far), and opening the lid on macbook1 and macbook2.
+
+### `LDSD`: the built-in display's state (3 on, 0 off)
+
+Published: nothing found; the checks below are the only evidence.
+
+Checked:
+
+- 2026-12-11, MacBookPro13,2 on macOS: 3 with the display on, 0 from closing the lid until it slept, 3 when it was opened again
+- 2026-12-11, macbook1-3 (13,3, 14,3): 0 with the lids closed
+- 2026-12-11, macbook3 (14,3): 3 with the lid opened
+- 2026-12-11, macbook4 (11,5): no LDSD key, so no series there
+
+Not yet checked:
+
+- Whether Linux blanking the console with the lid open (bl_power, DPMS) moves it.
 <!-- keys:end -->
 
 ## Reading the SMC
@@ -232,8 +316,8 @@ Where the evidence comes from. The raw readings are in [`dumps/`](dumps/).
 | Host | Model | OS | What ran |
 |---|---|---|---|
 | macbook1 | MacBookPro13,3 (15", 2016) | Proxmox, Linux | the exporter, `-dump`, charger moved between ports, `rapl-check`, `unplug-check` |
-| macbook2, macbook3 | MacBookPro14,3 (15", 2017) | Proxmox, Linux | the exporter, `-dump`, `rapl-check`, `unplug-check` |
-| macbook4 | MacBookPro11,5 (15", mid 2015) | Proxmox, Linux | `rapl-check`, `unplug-check` |
+| macbook2, macbook3 | MacBookPro14,3 (15", 2017) | Proxmox, Linux | the exporter, `-dump` (macbook3 lid closed and open), `rapl-check`, `unplug-check` |
+| macbook4 | MacBookPro11,5 (15", mid 2015) | Proxmox, Linux | `-dump` lid closed and open, `rapl-check`, `unplug-check` |
 | (a spare) | MacBookPro13,2 (13", 2016) | macOS 12.7.6 | `-dump`, keys against `powermetrics` and `ioreg` under CPU, GPU and charger changes, four adapters (45-140 W) in each port, discharge and charging, USB devices, a heat pack, sleep; every key classified in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md) |
 
 The same key can have a different type on another model (`PSTR` is `sp87`
@@ -270,10 +354,18 @@ known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
   "Left side" / "Right side" are from `F0ID` / `F1ID`.
 - USB-C (13,2): `D1`-`D4` are the ports (top left, bottom left, top right,
   bottom right). `D?VR` / `D?IR` are each attached adapter's offered
-  voltage and current, not measurements; `AC-W` is the port in use (-1 on
-  battery), the bigger adapter when two are attached. `ACIC` / `ACPW` are
-  the input current and power limits, about 97% of the offer, capped at
-  3 A on that model. `D?in` / `D?is` are the adapter's name and serial.
+  voltage and current, not measurements; `AC-W` (exported) is the port
+  in use, the bigger adapter when two are attached. `D?in` / `D?is` are
+  the adapter's name and serial.
+- Lid (13,2, macbook3, macbook4): `NOPB` reads 128 while the lid is
+  closed and 0 open, like `MSLD`, but nothing names it. `LDSB` is the
+  brightness macOS sets (0-255); on Linux it stays 0 with the screen on,
+  so it isn't exported. `CLWK` (time since wake) is stuck on the hosts, at
+  0 or 65535.
+- `MSTc` / `MSTi` (CPU and GPU thermal limit levels) went 0 → 5 and 0 → 1
+  on the 13,2 at its thermal limit. On the hosts they've only been seen at
+  0, once with the 11,5's die at 97 °C: not yet checked under sustained
+  load.
 
 `scripts/unplug-check` (Linux, root) records the charger, battery and
 power keys next to power_supply while the charger is unplugged and
@@ -288,7 +380,8 @@ them; [scripts/atlas](scripts/atlas/README.md) has the workflow.
 ## Adding a key
 
 1. Add a row to `All` in `pkg/keys/keys.go`, with its sources, the checks
-   that confirm it, and what's still unchecked.
+   that confirm it, and what's still unchecked. A key in a unit other than
+   the metric's (mA, mW) gets a `Scale`.
 2. `go test ./pkg/keys -update` regenerates the section above.
 3. `make check`.
 

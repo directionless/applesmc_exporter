@@ -14,9 +14,22 @@ import (
 var update = flag.Bool("update", false, "rewrite README.md's key section from the table")
 
 func TestEveryKeyHasEvidence(t *testing.T) {
+	// A published source and a check; or, for a key nobody has published,
+	// checks on more than one machine.
 	for _, k := range All {
-		if len(k.Sources) == 0 || len(k.Checks) == 0 {
-			t.Errorf("%s: needs at least one source and one check, has %d and %d", k.Name, len(k.Sources), len(k.Checks))
+		switch {
+		case len(k.Checks) == 0:
+			t.Errorf("%s: no checks", k.Name)
+		case len(k.Sources) == 0 && len(k.Checks) < 2:
+			t.Errorf("%s: no published source, so it needs at least two checks, has %d", k.Name, len(k.Checks))
+		}
+	}
+}
+
+func TestScaleOnlyWithUnit(t *testing.T) {
+	for _, k := range All {
+		if k.Scale != 0 && k.Scale != 1 && !strings.Contains(k.Means, "SMC gives") {
+			t.Errorf("%s: scaled by %v, so Means must say what unit the SMC gives", k.Name, k.Scale)
 		}
 	}
 }
@@ -58,6 +71,11 @@ func TestMetricNames(t *testing.T) {
 		`applesmc_dc_in_volts{key="VD0R"}`,
 		`applesmc_dc_in_amps{key="ID0R"}`,
 		`applesmc_power_watts{key="PC0R",measure="cpu_input"}`,
+		`applesmc_ac_input_limit_amps{key="ACIC"}`,
+		`applesmc_ac_input_limit_watts{key="ACPW"}`,
+		`applesmc_ac_port{key="AC-W"}`,
+		`applesmc_lid_closed{key="MSLD"}`,
+		`applesmc_display_state{key="LDSD"}`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("series:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -97,6 +115,9 @@ func TestMarkdownCoversEvidence(t *testing.T) {
 			if !strings.Contains(md, s) {
 				t.Errorf("Markdown lacks %q", s)
 			}
+		}
+		if len(k.Sources) == 0 && !strings.Contains(md, "### `"+k.Name+"`: "+k.Means+"\n\nPublished: nothing found") {
+			t.Errorf("Markdown doesn't say %s is unpublished", k.Name)
 		}
 		for _, s := range k.Sources {
 			if !strings.Contains(md, s.Where) || !strings.Contains(md, s.Says) {
