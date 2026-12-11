@@ -350,3 +350,13 @@ Where they changed (recordings, or "dumps": between full dumps), and the load th
   battery's discharge.
 - On the charger `PSTR` excludes charging: `PSTR` + `B0AP` = 97.7% of DC
   in while charging at 15 W.
+
+## Not yet tested
+
+- A long discharge (to about 25%) and recharge to full, against `ioreg`
+  AppleSmartBattery, to decode `BRTH`/`BRTM`, `BTIL`, `BIMX`,
+  `BTVI`/`BTVS`, `B0RI`, `B0TF` and `CHGC`/`CHGI`/`CHII`.
+- A restart (last, after everything else), for `MSSD`/`MSWr`.
+- From the existing recordings, no hands needed: which sensor each `ADC?`
+  channel feeds, the `LC*` counters, the fan curve (`F?Tg` against
+  temperature).
