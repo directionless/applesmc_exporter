@@ -4,7 +4,10 @@
   (see [atlas/README.md](atlas/README.md)).
 - `unplug-check`: Linux, as root: unplug-and-replug check against
   `power_supply`.
-- `rapl-check`: Linux: CPU power keys against RAPL.
+- `rapl-check`: Linux, as root: CPU power keys against RAPL, stepping CPU
+  load and then holding it for 5 minutes, with the charger limit, `MSTc` /
+  `MSTi` and the kernel's throttle counts, frequency and power limits, to
+  see what limits the machine under load.
 - `redact-dump`: blank the adapter serial (`D?is`) in a `-dump`.
 - `gpuload.swift`: macOS Metal load: `swiftc -O -o gpuload scripts/gpuload.swift`.
 - `smc-keyinfo.c`: macOS: print SMCKeys.txt-style header lines (type,

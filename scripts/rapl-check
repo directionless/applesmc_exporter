@@ -3,7 +3,14 @@
 # counters, once a second, while stepping CPU load, so keys like PCPT can be
 # checked against the package power Linux reads itself. Linux, root, bash 4+.
 #
-#   sudo scripts/rapl-check [OUT]       # about 6 minutes; writes OUT (.tsv)
+#   sudo scripts/rapl-check [OUT]       # about 11 minutes; writes OUT (.tsv)
+#
+# The last load step holds every CPU busy for 5 minutes, to find what limits
+# the machine when power stops rising: the charger (ACPW, against DC in),
+# the SMC's thermal limit (MSTc), or the CPU's own (Linux's throttle counts,
+# its frequency, the RAPL power limits). Those are recorded too, next to
+# the keys. PHASES overrides the steps ("load:seconds ...", load = how many
+# `yes` to run; "max" is one per CPU).
 #
 # Stop applesmc_exporter first: it moves the driver's key_at_index too.
 # Rows a concurrent writer disturbed are marked (name check after the read)
@@ -12,9 +19,9 @@ set -eu
 
 SMC=${SMC:-/sys/devices/platform/applesmc.768}
 OUT=${1:-rapl-check-$(hostname)-$(date +%Y%m%d-%H%M%S).tsv}
-KEYS="PCPT PCPC PCPG PC0R PSTR PDTR PPBR VP0R IPBR VCAC VCSC VCTC TC0F TC0E TC0P TCXC TCGC TG0P TG0D TPCD F0Ac F1Ac"
-# phase:seconds; the number is how many `yes` to run.
-PHASES="0:60 1:60 2:60 4:60 8:60 0:60"
+KEYS="PCPT PCPC PCPG PC0R PSTR PDTR ID0R PPBR VP0R IPBR VCAC VCSC VCTC TC0F TC0E TC0P TCXC TCGC TG0P TG0D TPCD F0Ac F1Ac MSTc MSTi ACIC ACPW"
+PHASES=${PHASES:-"0:60 1:60 2:60 4:60 max:300 0:120"}
+NCPU=$(nproc)
 
 die() { echo "rapl-check: $*" >&2; exit 1; }
 [ "$(id -u)" = 0 ] || die "needs root (key_at_index and energy_uj are root-only)"
@@ -50,11 +57,35 @@ for z in /sys/class/powercap/intel-rapl:*; do
 	if [ -r "$z/energy_uj" ]; then zones="$zones $z"; fi
 done
 
+# What Linux sees of throttling: thermal-throttle event counts (core
+# summed over CPUs; package from cpu0, as it's per package), the mean
+# frequency in kHz, and the package's RAPL power limits in uW (PL1, PL2; and
+# the MMIO interface's PL1, which firmware can set apart from the MSR's).
+kernel_cols="core_throttles pkg_throttles freq_khz pl1_uw pl2_uw mmio_pl1_uw"
+cat_or_na() { cat "$1" 2>/dev/null || echo NA; }
+kernel() {
+	local core=0 f sum=0 nf=0 c
+	for f in /sys/devices/system/cpu/cpu[0-9]*/thermal_throttle/core_throttle_count; do
+		[ -r "$f" ] && core=$((core + $(cat "$f")))
+	done
+	for f in /sys/devices/system/cpu/cpu[0-9]*/cpufreq/scaling_cur_freq; do
+		[ -r "$f" ] && { c=$(cat "$f"); sum=$((sum + c)); nf=$((nf + 1)); }
+	done
+	printf '%s\t%s\t%s\t%s\t%s\t%s' "$core" \
+		"$(cat_or_na /sys/devices/system/cpu/cpu0/thermal_throttle/package_throttle_count)" \
+		"$([ "$nf" -gt 0 ] && echo $((sum / nf)) || echo NA)" \
+		"$(cat_or_na /sys/class/powercap/intel-rapl:0/constraint_0_power_limit_uw)" \
+		"$(cat_or_na /sys/class/powercap/intel-rapl:0/constraint_1_power_limit_uw)" \
+		"$(cat_or_na /sys/class/powercap/intel-rapl-mmio:0/constraint_0_power_limit_uw)"
+}
+
 {
 	echo "# rapl-check on $(hostname), $(cat /sys/class/dmi/id/product_name 2>/dev/null || echo unknown), kernel $(uname -r), $(date -Is)"
 	for k in $found; do echo "# key $k index ${idx[$k]} type ${typ[$k]}"; done
 	for z in $zones; do echo "# zone ${z##*/} $(cat "$z/name") max_energy_range_uj $(cat "$z/max_energy_range_uj")"; done
+	echo "# cpus $NCPU, phases $PHASES"
 	printf 'time\tload'
+	for c in $kernel_cols; do printf '\t%s' "$c"; done
 	for z in $zones; do printf '\t%s' "${z##*/}"; done
 	for k in $found; do printf '\t%s' "$k"; done
 	echo
@@ -62,7 +93,7 @@ done
 
 sample() { # $1 = load label
 	local line k z
-	line="$(date +%s.%N)	$1"
+	line="$(date +%s.%N)	$1	$(kernel)"
 	for z in $zones; do line="$line	$(cat "$z/energy_uj")"; done
 	for k in $found; do
 		echo "${idx[$k]}" > "$SMC/key_at_index"
@@ -82,6 +113,7 @@ trap cleanup EXIT INT TERM
 echo "rapl-check: keys:$found; zones: ${zones:-none}; writing $OUT" >&2
 for p in $PHASES; do
 	load=${p%%:*} secs=${p##*:}
+	[ "$load" = max ] && load=$NCPU
 	pids=""
 	for ((j = 0; j < load; j++)); do yes > /dev/null & pids="$pids $!"; done
 	echo "rapl-check: load $load for ${secs}s" >&2

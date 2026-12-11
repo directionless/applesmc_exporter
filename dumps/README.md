@@ -23,10 +23,18 @@ complete, then only the rows that changed).
   driver can't read (most are zero-length).
 - `macbook{3,4}-lidopen-2026-12-11.txt`: the same, later, with the lid
   open. macbook4 was on battery in its dump (`ACEN` 0, `PDTR` 0).
+- `macbook3-cable-2026-12-11.tsv`: `-sample 1s AC-W ACIC ACPW D1IR D2IR
+  D3IR D4IR` on macbook3 (its 140 W adapter) as its USB-C cable was swapped
+  for a 5 A one; the rows the user kept, before and after.
 - `rapl-macbook{1..4}-2026-12-11.tsv`: `scripts/rapl-check` runs (power,
   voltage and temperature keys, raw bytes, next to the RAPL energy
   counters, at 1 Hz while stepping CPU load). The hosts were Kubernetes
   nodes in service, so idle includes their pods.
+- `rapl-macbook3-140w-2026-12-11.tsv`: the extended `scripts/rapl-check`
+  on macbook3, its 140 W adapter on a 5 A cable (79.5 W input limit):
+  load steps 0, 1, 2, 4, then all 8 CPUs for 5 minutes and 2 minutes'
+  cooldown, with `MSTc`, `MSTi`, `ACIC`, `ACPW` and the kernel's throttle
+  counts, frequency and RAPL limits. A Kubernetes node in service.
 - `mbp13_2-battery-2026-12-11.tsv` and `.events`: the 13,2 on macOS at
   1 Hz, decoded values, a unix-ms column first; the 76 of 231 recorded keys
   that changed. On battery from 89%, a brightness and disk sweep, plugged
