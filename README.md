@@ -1,5 +1,11 @@
 # applesmc_exporter
 
+> [!NOTE]
+> This project, code and documentation alike, was generated with an LLM.
+> It has been tested only as far as the status note below says.
+> Caveat emptor: check it yourself before you rely on it.
+
+
 A Prometheus exporter for the power readings of Intel Macs running Linux:
 power in from the charger, its voltage and current, total system power,
 and the power into the CPU, read from the Apple SMC at scrape time.
