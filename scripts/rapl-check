@@ -1,0 +1,95 @@
+#!/bin/bash
+# rapl-check: record SMC power/temperature keys next to Intel RAPL energy
+# counters, once a second, while stepping CPU load, so keys like PCPT can be
+# checked against the package power Linux reads itself. Linux, root, bash 4+.
+#
+#   sudo scripts/rapl-check [OUT]       # about 6 minutes; writes OUT (.tsv)
+#
+# Stop applesmc_exporter first: it moves the driver's key_at_index too.
+# Rows a concurrent writer disturbed are marked (name check after the read)
+# rather than trusted. Raw bytes only; decoding happens afterwards.
+set -eu
+
+SMC=${SMC:-/sys/devices/platform/applesmc.768}
+OUT=${1:-rapl-check-$(hostname)-$(date +%Y%m%d-%H%M%S).tsv}
+KEYS="PCPT PCPC PCPG PC0R PSTR PDTR PPBR VP0R IPBR VCAC VCSC VCTC TC0F TC0E TC0P TCXC TCGC TG0P TG0D TPCD F0Ac F1Ac"
+# phase:seconds; the number is how many `yes` to run.
+PHASES="0:60 1:60 2:60 4:60 8:60 0:60"
+
+die() { echo "rapl-check: $*" >&2; exit 1; }
+[ "$(id -u)" = 0 ] || die "needs root (key_at_index and energy_uj are root-only)"
+[ -d "$SMC" ] || die "no applesmc at $SMC"
+# -f: process names are cut to 15 characters, too short for this one.
+if pgrep -f '(^|/)applesmc_exporter( |$)' >/dev/null; then
+	die "applesmc_exporter is running; stop it first (systemctl stop applesmc_exporter)"
+fi
+
+hex() { od -An -tx1 -v "$1" | tr -d ' \n'; }
+
+# Find each key's index and type.
+declare -A idx typ
+n=$(cat "$SMC/key_count")
+for ((i = 0; i < n; i++)); do
+	echo "$i" > "$SMC/key_at_index"
+	name=$(cat "$SMC/key_at_index_name")
+	case " $KEYS " in *" $name "*)
+		idx[$name]=$i
+		typ[$name]=$(cat "$SMC/key_at_index_type" | tr -d ' ')
+		;;
+	esac
+done
+found=""
+for k in $KEYS; do
+	if [ -n "${idx[$k]:-}" ]; then found="$found $k"; fi
+done
+[ -n "$found" ] || die "none of the keys found"
+
+# RAPL zones: package, and its subzones (core, uncore/GPU, dram).
+zones=""
+for z in /sys/class/powercap/intel-rapl:*; do
+	if [ -r "$z/energy_uj" ]; then zones="$zones $z"; fi
+done
+
+{
+	echo "# rapl-check on $(hostname), $(cat /sys/class/dmi/id/product_name 2>/dev/null || echo unknown), kernel $(uname -r), $(date -Is)"
+	for k in $found; do echo "# key $k index ${idx[$k]} type ${typ[$k]}"; done
+	for z in $zones; do echo "# zone ${z##*/} $(cat "$z/name") max_energy_range_uj $(cat "$z/max_energy_range_uj")"; done
+	printf 'time\tload'
+	for z in $zones; do printf '\t%s' "${z##*/}"; done
+	for k in $found; do printf '\t%s' "$k"; done
+	echo
+} > "$OUT"
+
+sample() { # $1 = load label
+	local line k z
+	line="$(date +%s.%N)	$1"
+	for z in $zones; do line="$line	$(cat "$z/energy_uj")"; done
+	for k in $found; do
+		echo "${idx[$k]}" > "$SMC/key_at_index"
+		v=$(hex "$SMC/key_at_index_data")
+		[ "$(cat "$SMC/key_at_index_name")" = "$k" ] || v=moved
+		line="$line	$v"
+	done
+	echo "$line" >> "$OUT"
+}
+
+pids=""
+cleanup() {
+	if [ -n "$pids" ]; then kill $pids 2>/dev/null || true; fi
+}
+trap cleanup EXIT INT TERM
+
+echo "rapl-check: keys:$found; zones: ${zones:-none}; writing $OUT" >&2
+for p in $PHASES; do
+	load=${p%%:*} secs=${p##*:}
+	pids=""
+	for ((j = 0; j < load; j++)); do yes > /dev/null & pids="$pids $!"; done
+	echo "rapl-check: load $load for ${secs}s" >&2
+	end=$((SECONDS + secs))
+	while [ $SECONDS -lt $end ]; do
+		sample "$load"
+		sleep 1
+	done
+	cleanup
+done
+echo "rapl-check: done, $(($(wc -l < "$OUT"))) lines in $OUT" >&2

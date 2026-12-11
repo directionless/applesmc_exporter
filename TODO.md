@@ -196,20 +196,61 @@ For the homelab dashboard: TC0P is a proximity sensor (slow, reads about 9-19
 °C under the die), not the die; TC0F/TC0E are the die temperature as macOS
 reports it, if 14,3 has them. TG0P is the Radeon's proximity sensor on 14,3
 (no counterpart here). Which keys are the dashboard's "Left side" /
-"Right side"? TaLC/TaRC (airflow) and Th2H/Th1H (fin stacks) are both
-left/right pairs and behave very differently.
+"Right side"? The fans (F0ID/F1ID name them so), not TaLC/TaRC (airflow)
+or Th2H/Th1H (fin stacks), the left/right temperature pairs.
 
 Still open:
 
 - PPBR's 1.7 W on the charger with a full battery.
-- Everything above on 14,3: PCPT/PCPC/PCPG against RAPL needs no hands;
-  battery and port checks follow the same recipe (record at 1 Hz, act,
-  read the transitions).
+- Battery and port checks on 14,3 follow the same recipe (record at 1 Hz,
+  act, read the transitions). RAPL: done, below.
+
+## RAPL against the SMC on the hosts (2026-12-11)
+
+`scripts/rapl-check` on macbook1-4 (Proxmox, kernel 7.0.2-6-pve; k8s
+nodes, not drained, so idle carries pod load). DMI names macbook1
+**MacBookPro13,3** (15", 2016), macbook2-3 MacBookPro14,3, macbook4
+MacBookPro11,5. The earlier "macbook1-3" checks therefore span 13,3 and
+14,3, not one model. Files `rapl-macbook{1..4}.tsv`, kept out of git. Load
+0/1/2/4/8 `yes`, 60 s each, then idle; 1 Hz; no rows disturbed.
+
+Steady (last 30 s per phase), RAPL watts from energy_uj deltas:
+
+| host | idle pkg / PCPT | 4× pkg / PCPT | core vs PCPC (idle / 4×) | uncore, PCPG |
+|---|---|---|---|---|
+| macbook1 13,3 | 11.82 / 11.88 | 32.24 / 32.18 | 9.27 / 9.33, 29.59 / 29.53 | 0, 0 |
+| macbook2 14,3 | 14.98 / 14.93 | 35.02 / 35.01 | 10.88 / 10.83, 30.79 / 30.78 | 0, 0 |
+| macbook3 14,3 | 10.72 / 10.61 | 37.52 / 37.51 | 6.88 / 6.78, 33.49 / 33.48 | 0, 0 |
+| macbook4 11,5 | 9.91 / 9.91 | 43.26 / 43.21 | 2.12 / 2.12, 30.73 / 30.68 | 0, 0 |
+
+- `PCPT` (sp87 here, sp78 on 13,2) = RAPL package (`intel-rapl:0`) within
+  0.16 W in every phase on all four; per sample, slope 0.97-0.995, r
+  0.975-0.996 at the best lag (same second; macbook1 one row earlier).
+- `PCPC` = RAPL core (`intel-rapl:0:0`), the same closeness.
+- `PCPG` = 0 with RAPL uncore 0: headless, the iGPU idle. Consistent with
+  13,2's GPU-only PCPG, but only checked at zero here.
+- So PCPT/PCPC are RAPL as the SMC reads it. node-exporter's rapl
+  collector (on by default) has those already, if it can read energy_uj
+  (root-only since kernel 5.10); check that before exporting them twice.
+- `PC0R` = 1.07-1.29 × PCPT (idle highest): the CPU's input side, VR losses
+  included, which RAPL doesn't see. New information; type flt.
+- `PPBR` = `VP0R` × `IPBR` here too (macbook4 13.0 V × 0.36 A = 4.7 W). On
+  the charger with a full battery it's steady per host: 1.4, 1.8, 2.1,
+  4.7 W, rising a little under load. Same puzzle as the 13,2's 1.7 W.
+- `PSTR` ≈ `PDTR` (within 0.2 W at steady load, battery full, not charging).
+- `VCAC` 0.9-1.0 V idle → 1.1 V loaded; `VCSC` about 0.9 flat; `VCTC` 0.
+  11,5 has none of the three.
+- Under 4-8× load `TC0F` reaches 100-101 °C on the 14,3s and 11,5 and the
+  package drops from 4× to 8× (35.0 → 33.7, 43.3 → 40.1 W): thermal
+  throttling. Fans top out at 5927/5490 rpm (14,3) and 6156/5700 (11,5).
 
 ## Asked for by the homelab overview dashboard
 
-It curates TC0P, TG0P and the two hwmon temps labelled "Left side" /
-"Right side" from node-exporter's applesmc hwmon data. Evidence for what
+It curates TC0P, TG0P and two applesmc hwmon series labelled "Left side" /
+"Right side" (gathered from elsewhere; unverified). Those labels are the
+fans': the driver labels fanN from F?ID, and on the 13,2 F0ID is "Left
+side", F1ID "Right side" (speeds F0Ac/F1Ac, fpe2 rpm), so they're fan
+speeds, not temperatures. Evidence for what
 those T* keys mean (sources + checks, as for the power keys) would ground
 them; this exporter still won't export temps.
 
