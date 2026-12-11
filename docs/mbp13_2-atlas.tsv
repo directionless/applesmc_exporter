@@ -1,0 +1,875 @@
+# MacBookPro13,2 key atlas, 2026-12-11: every key, its class, our finding, and the names published for it. See mbp13_2-keys.md.
+key	type	len	class	ours	moves_in	follows	range	istat	apple	vsmc	stats
+#KEY	ui32	4	flat-unknown				873..873				
+$Adr	ui32	4	flat-unknown				768..768				
+$Num	ui8	1	flat-named				1..1			smc-count	
++LKS	flag	1	unrecorded-unknown								
+AC-A	flag	1	unrecorded-unknown								
+AC-D	ui8	0	unrecorded-unknown								
+AC-E	flag	0	unrecorded-unknown								
+AC-I	ui16	2	confirmed	counter, steps at plug events	run2,run3,run4,batt,hands+dumps		4301..4469				
+AC-N	ui8	1	flat-named				4..4			AC adapter number of ports	
+AC-R	ui8	1	flat-unknown				0..0				
+AC-U	flag	1	unrecorded-unknown								
+AC-V	hex_	4	unrecorded-unknown								
+AC-W	si8	1	confirmed	port in use, -1 on battery; bigger adapter wins	run2,run3,run4,batt+dumps		-1..4			AC adapter winner port	
+AC-h	ui8	1	moves-unknown		run2,run3,run4,batt,hands+dumps		239..255				
+AC-l	ui8	1	moves-unknown		hands+dumps		225..226				
+AC-p	ui8	1	moves-unknown		run3,run4+dumps		0..5				
+AC-s	ui16	2	moves-unknown		run2,run4+dumps		0..5				
+AC-t	ui16	2	moves-unknown		run2,run3,run4+dumps		8..19				
+ACDI	ui16	2	confirmed	copy of ACIC	run2,run4,batt		0..2904				
+ACEN	ui8	1	confirmed	1 on AC, 0 on battery	run2,run4,batt		0..1				
+ACFP	flag	1	unrecorded-unknown								
+ACIC	ui16	2	confirmed	input current limit, ~96.8% of offer, cap 3 A	run2,run4,batt		0..2904				
+ACIN	flag	1	unrecorded-unknown								
+ACLM	ui16	2	flat-unknown				2944..2944				
+ACPW	ui32	4	confirmed	input power limit = ACIC x D?VM	run2,run4,batt		0..55176				
+ACVM	flag	1	unrecorded-unknown								
+ADC0	ui16	2	moves-unknown		idle,hands,hot+dumps	gpu+0.97 sys+0.97 cpu+0.92	38..1422				
+ADC1	ui16	2	moves-unknown		idle,hands,hot+dumps		2910..2918				
+ADC2	ui16	2	moves-unknown		idle,hands,hot+dumps		16..21				
+ADC3	ui16	2	moves-unknown		idle,hands,hot+dumps	gpu+0.97 sys+0.96 cpu+0.92	34..754				
+ADC4	ui16	2	moves-unknown		idle,hands,hot+dumps	gpu-0.95 sys-0.95 cpu-0.89	3541..3598				
+ADC5	ui16	2	moves-unknown		idle,hands,hot+dumps	cpu_temp-0.94	1608..1718				
+ADC6	ui16	2	moves-unknown		idle,hands,hot+dumps		10..14				
+ADC7	ui16	2	moves-unknown		idle,hands,hot+dumps		5..9				
+ADC8	ui16	2	moves-unknown		idle,hands,hot+dumps		9..14				
+ADC9	ui16	2	moves-unknown		idle,hands,hot+dumps	gpu+0.85 sys+0.82	1..9				
+ADCa	ui16	2	moves-unknown		idle,hands,hot+dumps		4..9				
+ADCb	ui16	2	moves-unknown		idle,hands,hot+dumps		4..8				
+ADCc	ui16	2	moves-unknown		idle,hands,hot+dumps	gpu+0.97 sys+0.97 cpu+0.91	24..716				
+ADCd	ui16	2	moves-unknown		idle,hands,hot+dumps		11..16				
+ADCe	ui16	2	moves-unknown		hot		0..1				
+ADCf	ui16	2	moves-unknown		idle,hands,hot+dumps		5..10				
+ADCg	ui16	2	moves-unknown		idle,hands,hot+dumps		12..19				
+ADCh	ui16	2	moves-unknown		idle,hands,hot+dumps		0..4				
+ADCi	ui16	2	moves-unknown		idle,hands,hot+dumps		5..16				
+ADCj	ui16	2	moves-unknown		idle,hands,hot+dumps		1..12				
+ADCk	ui16	2	moves-unknown		idle,hands,hot+dumps	cpu+0.87	802..1454				
+ADCl	ui16	2	moves-unknown		idle,hands,hot+dumps	gpu+0.98 sys+0.96 cpu+0.83	0..1408				
+ADCm	ui16	2	moves-unknown		idle,hands,hot+dumps	gpu+0.98 sys+0.95 cpu+0.83	4..764				
+ADCn	ui16	2	moves-unknown		idle,hands,hot+dumps		5..9				
+ADSC	hex_	1	unrecorded-unknown								
+ATCT	ui32	4	flat-unknown				0..0				
+ATPS	ui8	1	flat-unknown				3..3				
+ATVB	ui8	1	flat-unknown				3..3				
+AUPO	ui8	1	flat-unknown				0..0				
+AUWT	ui16	2	flat-unknown				550..550				
+B0AC	si16	2	confirmed	battery current mA, signed	run2,run3,run4,batt,idle,hands+dumps	bright-0.94 dc_in+0.84	-2522..1540		Battery Actual current. (A)	Battery Actual Amperage (mA)	
+B0AP	flt	4	confirmed	battery power W, signed	run2,run3,run4,batt,idle,hands+dumps	batt_i+1.00 bright-0.94 dc_in+0.86	-28.2301..19.3455				
+B0AV	ui16	2	confirmed	battery voltage mV	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	batt_i+0.98 bright-0.93 dc_in+0.82	10948..12711		Battery Actual Voltage. (mV)	Battery Actual Voltage (mV)	
+B0Al	ui16	2	flat-unknown				65535..65535				
+B0Am	ui8	1	flat-unknown				16..16				
+B0Ar	ui8	1	flat-unknown				0..0				
+B0As	ui8	1	flat-unknown				0..0				
+B0At	ui16	2	flat-unknown				2400..2400				
+B0Au	ui16	2	flat-unknown				2400..2400				
+B0BI	hex_	1	unrecorded-named							Battery Info (?)	
+B0CI	hex_	2	unrecorded-unknown								
+B0CT	ui16	2	confirmed	cycle count			144..144			Battery Cycle Count	
+B0DC	ui16	2	confirmed	design capacity			4315..4315				
+B0FC	ui16	2	confirmed	full charge capacity	run2,run4,batt,hands+dumps		3094..3230		Battery full charge capacity. (mAh)	Battery Full Charge Capacity (mA*h) // it's not the designed capacity, but last full charge capacity, so B0RM/B0FC should be equal to 1 when battery is fully charged	
+B0FG	hex_	2	moves-unknown		+dumps						
+B0LI	ui16	2	flat-unknown				3456..3456				
+B0OS	hex_	2	moves-named		+dumps					Battery Extended Operation Status (kBExtendedOperationStatusCmd)	
+B0PS	hex_	2	unrecorded-named							Battery Extended PF Status (kBExtendedPFStatusCmd)	
+B0R1	hex_	32	unrecorded-unknown								
+B0R2	hex_	32	unrecorded-unknown								
+B0R3	hex_	32	unrecorded-unknown								
+B0RI	ui16	2	moves-unknown		hands+dumps		0..3667				
+B0RM	ui16	2	confirmed	remaining capacity	run2,run3,run4,batt,idle,hands+dumps	bright-0.81	2564..3223		Battery remain capacity. (mAh)	Battery Remaining Capacity (mA*h)	
+B0RS	ui16	2	flat-named				125..125			Battery Res Scale (kResScale)	
+B0RV	ui16	2	flat-unknown				12720..12720				
+B0St	hex_	2	moves-named		+dumps					Battery Status	
+B0TF	ui16	2	moves-named		batt,idle,hands+dumps	dc_in-0.83	0..65535			Battery Average Time to Full	
+BALG	ui8	1	flat-unknown				0..0				
+BATP	flag	1	unrecorded-unknown								
+BBAD	flag	1	unrecorded-named							Battery Bad	
+BBIF	ui8	1	moves-unknown		run2,run4,batt		0..74				
+BBIN	flag	1	unrecorded-named							Battery inside	
+BC1V	ui16	2	confirmed	cell 1 voltage, mV	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	batt_i+0.98 bright-0.93 dc_in+0.82	3668..4235			Battery Cell 1 Voltage	
+BC2V	ui16	2	confirmed	cell 2 voltage, mV	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	batt_i+0.98 bright-0.92 dc_in+0.83	3624..4241			Battery Cell 2 Voltage	
+BC3V	ui16	2	confirmed	cell 3 voltage, mV	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	batt_i+0.98 bright-0.93 dc_in+0.82	3656..4238			Battery Cell 3 Voltage	
+BCLM	ui8	1	flat-unknown				100..100				
+BCMV	ui16	2	confirmed	highest of the three cell voltages (BC1V-BC3V), mV	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	batt_i+0.98 bright-0.94 dc_in+0.84	3668..4241				
+BDD1	ui8	1	moves-unknown		run2,batt,idle,hands+dumps		13..26				
+BDD2	ui8	1	moves-unknown		run2,batt,idle,hands+dumps		12..26				
+BDD3	ui8	1	moves-unknown		run2,batt,idle,hands+dumps		12..26				
+BDVT	hex_	1	unrecorded-unknown								
+BEMB	flag	1	unrecorded-named							Be mobile	
+BFCT	ui16	2	flat-unknown				65..65				
+BFLO	ui8	1	flat-unknown				13..13				
+BFWC	ui16	2	moves-unknown		+dumps		8723..8979				
+BIMX	ui16	2	moves-unknown		ts1,run2,run3,run4,batt,idle,hands,hot+dumps		4394..6659				
+BIPD	ui16	2	flat-unknown				0..0				
+BITV	ui16	2	flat-unknown				0..0				
+BL0A	hex_	32	moves-unknown		+dumps						
+BL0B	hex_	32	moves-unknown		+dumps						
+BLPT	hex_	20	unrecorded-unknown								
+BLTA	si16	2	flat-unknown				-2304..-2304				
+BLTO	ui32	4	moves-unknown		+dumps		3.76179e+07..3.92987e+09				
+BLTP	hex_	16	unrecorded-unknown								
+BNCM	ui8	0	unrecorded-unknown								
+BNCR	ui8	1	confirmed	copy of CHNC	run2,run3,run4,batt,hands+dumps		0..24			Battery Not Charging Reason	
+BNum	ui8	1	flat-unknown				1..1				
+BPII	sp78	2	confirmed	battery current A	run2,run3,run4,batt,idle,hands+dumps	batt_i-0.99 bright+0.91 dc_in-0.84	-1.50391..2.46094				
+BPIT	sp78	2	flat-unknown				7.69922..7.69922				
+BQCC	si16	2	confirmed	charge passed mAh (ioreg PassedCharge)	run2,run3,run4,batt,idle,hands+dumps	bright+0.85	-480..115			Battery Passed Charge (kPassedCharge)	
+BQD1	ui16	2	moves-named		+dumps		3616..4000			Battery Cell 1 Depth of Discharge (kDOD0)	
+BQD2	ui16	2	moves-named		ts1+dumps		3648..4072			Battery Cell 2 Depth of Discharge (kDOD1)	
+BQD3	ui16	2	moves-named		ts1+dumps		3640..4032			Battery Cell 3 Depth of Discharge (kDOD2)	
+BQX1	ui16	2	flat-named				4041..4041			Battery Cell 1 Absolute Capacity (QmaxCell0)	
+BQX2	ui16	2	flat-named				3924..3924			Battery Cell 2 Absolute Capacity (QmaxCell1)	
+BQX3	ui16	2	flat-named				3985..3985			Battery Cell 3 Absolute Capacity (QmaxCell2)	
+BROS	ui16	2	moves-unknown		run2,run4,batt		0..150				
+BRSC	ui16	2	moves-named		run2,batt,idle,hands+dumps		82..100			Battery State of Charge	
+BRTC	ui8	1	flat-unknown				18..18				
+BRTE	ui8	1	flat-unknown				0..0				
+BRTG	ui8	1	flat-unknown				15..15				
+BRTH	si8	1	moves-unknown		run2,run4,batt		1..5				
+BRTM	si8	1	moves-unknown		run2,run4,batt		-1..5				
+BRTP	ui16	2	moves-unknown		run2,run4		0..1				
+BSAC	hex_	1	unrecorded-unknown								
+BSIn	hex_	1	moves-unknown		+dumps						
+BTFU	flag	1	unrecorded-unknown								
+BTIL	ui16	2	moves-unknown		run2,run4,batt+dumps	dc_in-0.83	472..3456				
+BTTI	ui8	1	moves-unknown		run2+dumps		1..2				
+BTVI	ui8	1	moves-unknown		run2,batt+dumps	dc_in+0.82	0..3				
+BTVR	ui8	1	flat-unknown				1..1				
+BTVS	fp1f	2	moves-unknown		batt+dumps	dc_in+0.82	0.743408..0.769196				
+BTVT	ui8	1	flat-unknown				1..1				
+BVVC	ui32	4	flat-unknown				3.35544e+07..3.35544e+07				
+BVVL	ui16	2	flat-unknown				36880..36880				
+BVVM	ui16	2	flat-unknown				36880..36880				
+BWLM	ui8	1	flat-unknown				0..0				
+Bvt0	Flag	1	unrecorded-unknown								
+Bvt1	ui32	4	moves-unknown		+dumps		3.76179e+07..3.92987e+09				
+Bvt2	flt	4	flat-unknown				-0.1..-0.1				
+Bvt3	flt	4	flat-unknown				0.1..0.1				
+Bvt4	flt	4	flat-unknown				0..0				
+Bvt5	flt	4	flat-unknown				0..0				
+Bvt6	flt	4	flat-unknown				0.11..0.11				
+Bvt7	flt	4	flat-unknown				4.24..4.24				
+Bvt8	flt	4	flat-unknown				4.24..4.24				
+Bvt9	Flag	1	unrecorded-unknown								
+Bvta	hex_	16	unrecorded-unknown								
+Bvtb	ui32	4	flat-unknown				0..0				
+Bvtc	Flag	0	unrecorded-unknown								
+Bvtd	ui32	0	unrecorded-unknown								
+Bvte	ui8*	0	unrecorded-unknown								
+Bvtf	flt	0	unrecorded-unknown								
+Bvtg	flt	0	unrecorded-unknown								
+Bvth	flt	0	unrecorded-unknown								
+Bvti	flt	0	unrecorded-unknown								
+Bvtj	flt	0	unrecorded-unknown								
+Bvtk	flt	0	unrecorded-unknown								
+Bvtl	flt	0	unrecorded-unknown								
+Bvtm	flt	0	unrecorded-unknown								
+Bvtn	flt	0	unrecorded-unknown								
+Bvto	ui8*	0	unrecorded-unknown								
+Bvtp	ui8*	0	unrecorded-unknown								
+C2HD	hex_	4	unrecorded-unknown								
+C2HP	hex_	2	unrecorded-unknown								
+C2TD	ch8*	32	unrecorded-unknown								
+C2TM	ch8*	0	unrecorded-unknown								
+C2TP	hex_	1	unrecorded-unknown								
+CH0B	hex_	1	moves-unknown		+dumps						
+CHBI	ui16	2	confirmed	charge current requested mA	batt,idle,hands+dumps	dc_in+0.84	0..1536		Battery charge current. (mAh) (CHBI) // usrsse2: should be mA, not mAh	Battery Charging Current (kChargingCurrent, mA)	
+CHBV	ui16	2	moves-named		hands+dumps		12712..12720			Battery Charging Voltage (kChargingVoltage, mV)	
+CHGC	ui16	2	moves-unknown		batt,hands+dumps		7170..55434				
+CHGD	flag	0	unrecorded-unknown								
+CHGI	ui16	2	moves-unknown		batt,idle,hands+dumps	dc_in+0.84	0..768				
+CHGV	ui16	2	moves-unknown		hands+dumps		12712..12720				
+CHII	ui16	2	moves-unknown		batt		0..1452				
+CHIM	flag	1	unrecorded-unknown								
+CHIT	ui16	2	flat-unknown				0..0				
+CHNC	ui8	1	confirmed	not-charging reason (ioreg NotChargingReason)	batt,hands+dumps		0..24				
+CLKT	ui32	4	moves-unknown		idle,hands,hot+dumps		34741..38570				
+CLSD	ui16	2	flat-unknown				0..0				
+CLWK	ui16	2	confirmed	time since wake, ~100 counts/s, saturates at 65535	hands,hot+dumps		0..65535			Clock since Wake	
+CPL1	sp78	0	unrecorded-unknown								
+CPL2	sp78	0	unrecorded-unknown								
+CPL3	ui32	0	unrecorded-unknown								
+CPL4	sp78	0	unrecorded-unknown								
+CPPL	sp78	2	flat-unknown				28..28				
+CPTX	sp78	2	flat-unknown				100..100				
+CRCA	ui32	4	flat-named				3.87955e+09..3.87955e+09			CRC Application Expected	
+CRCB	ui32	4	flat-named				3.48439e+09..3.48439e+09			CRC Base Flasher Expected	
+CRCC	ui32	4	flat-named				2.67333e+09..2.67333e+09			CRC CV Expected	
+CRCF	ui32	4	flat-named				3.33861e+09..3.33861e+09			CRC Full Actual	
+CRCK	ui32	4	flat-named				0..0			CRC Key Status	
+CRCR	ui32	4	flat-named				9.69911e+08..9.69911e+08			CRC Reset Vectors Expected	
+CRCS	ui32	4	flat-unknown				4.18048e+09..4.18048e+09				
+CRCU	ui32	4	flat-named				3.49376e+09..3.49376e+09			CRC Update Flasher Expected	
+CRCa	ui32	4	flat-named				3.87955e+09..3.87955e+09			CRC Application Actual	
+CRCb	ui32	4	flat-named				3.48439e+09..3.48439e+09			CRC Base Flasher Actual	
+CRCc	ui32	4	flat-named				2.67333e+09..2.67333e+09			CRC CV Actual	
+CRCr	ui32	4	flat-named				9.69911e+08..9.69911e+08			CRC Reset Vectors Actual	
+CRCs	ui32	4	flat-unknown				4.18048e+09..4.18048e+09				
+CRCu	ui32	4	flat-named				3.49376e+09..3.49376e+09			CRC Update Flasher	
+D1CA	ui16	2	confirmed	attach count, port 1	+dumps		9..10				
+D1CD	ui16	2	confirmed	detach count, port 1	hands+dumps		9..10				
+D1CR	ui16	2	confirmed	USB-PD contract count, port 1	+dumps		232..232				
+D1Cd	hex_	14	unrecorded-unknown								
+D1IC	ui16	2	flat-unknown				65535..65535				
+D1IR	ui16	2	confirmed	port 1 offered mA	run2,run4		0..4300				
+D1JA	ui32	4	flat-unknown				7500..7500				
+D1JB	ui32	4	confirmed	power allotted to an attached device, mW (15000 attached, 7500 not), port 1	hands+dumps		7500..15000				
+D1JD	{jst	17	moves-unknown		+dumps						
+D1JR	ui32	0	unrecorded-unknown								
+D1JS	ui32	0	unrecorded-unknown								
+D1LR	ui8	1	confirmed	power-source state: 0 powering us, 2 adapter attached not chosen, 1 none (a USB device is still 1)	run4		0..1				
+D1VC	ui16	2	flat-unknown				0..0				
+D1VM	ui16	2	confirmed	the attached adapter's lowest voltage, mV	run2,run4		0..19000				
+D1VR	ui16	2	confirmed	port 1 (top left) adapter offered mV	run2,run4		0..20000				
+D1VX	ui16	2	confirmed	the attached adapter's highest voltage, mV	run2,run4		0..21000				
+D1if	ch8*	12	moves-unknown		+dumps						
+D1ih	ch8*	12	unrecorded-unknown								
+D1ii	ch8*	32	moves-unknown		+dumps						
+D1im	ch8*	32	unrecorded-unknown								
+D1in	ch8*	32	moves-unknown		+dumps						
+D1is	ch8*	32	moves-unknown		+dumps						
+D2CA	ui16	2	confirmed	attach count, port 2	hands+dumps		3..4				
+D2CD	ui16	2	confirmed	detach count, port 2	hands+dumps		3..4				
+D2CR	ui16	2	confirmed	USB-PD contract count, port 2	+dumps		106..106				
+D2Cd	hex_	14	unrecorded-unknown								
+D2IC	ui16	2	flat-unknown				65535..65535				
+D2IR	ui16	2	confirmed	port 2 offered mA	run2,run4		0..4300			AC port current (in mA)	
+D2JA	ui32	4	moves-unknown		hands		7500..15000				
+D2JB	ui32	4	confirmed	the same, port 2	hands+dumps		7500..15000				
+D2JD	{jst	17	moves-unknown		+dumps						
+D2JR	ui32	0	unrecorded-unknown								
+D2JS	ui32	0	unrecorded-unknown								
+D2LR	ui8	1	confirmed	the same, port 2	run4		0..1				
+D2VC	ui16	2	flat-unknown				0..0				
+D2VM	ui16	2	confirmed	adapter min mV	run2,run4		0..19000			AC port minimal voltage (in mV)	
+D2VR	ui16	2	confirmed	port 2 (bottom left) offered mV	run2,run4		0..20000			AC port voltage (in mV)	
+D2VX	ui16	2	confirmed	adapter max mV	run2,run4		0..21000			AC port maximum voltage (in mV)	
+D2if	ch8*	12	moves-named		+dumps					AC port firmware version	
+D2ih	ch8*	12	unrecorded-named							AC port hardware version	
+D2ii	ch8*	32	moves-named		+dumps					AC port power adapter id	
+D2im	ch8*	32	unrecorded-named							AC port power adapter manufacturer id	
+D2in	ch8*	32	moves-named		+dumps					AC port power adapter name	
+D2is	ch8*	32	moves-named		+dumps					AC port serial number	
+D3CA	ui16	2	confirmed	attach count, port 3	hands+dumps		31..33				
+D3CD	ui16	2	confirmed	detach count, port 3	hands+dumps		31..33				
+D3CR	ui16	2	confirmed	USB-PD contract count, port 3	+dumps		937..937				
+D3Cd	hex_	14	moves-unknown		+dumps						
+D3IC	ui16	2	flat-unknown				65535..65535				
+D3IR	ui16	2	confirmed	port 3 offered mA	run2,run3,run4+dumps		0..4700			AC port current (in mA)	
+D3JA	ui32	4	moves-unknown		hands		7500..15000				
+D3JB	ui32	4	confirmed	the same, port 3	hands+dumps		7500..15000				
+D3JD	{jst	17	moves-unknown		+dumps						
+D3JR	ui32	0	unrecorded-unknown								
+D3JS	ui32	0	unrecorded-unknown								
+D3LR	ui8	1	confirmed	the same, port 3	run3,run4+dumps		0..1				
+D3VC	ui16	2	flat-unknown				0..0				
+D3VM	ui16	2	confirmed	adapter min mV	run2,run3,run4+dumps		0..19000			AC port minimal voltage (in mV)	
+D3VR	ui16	2	confirmed	port 3 (top right) offered mV	run2,run3,run4+dumps		0..20000			AC port voltage (in mV)	
+D3VX	ui16	2	confirmed	adapter max mV	run2,run3,run4+dumps		0..21000			AC port maximum voltage (in mV)	
+D3if	ch8*	12	moves-named		+dumps					AC port firmware version	
+D3ih	ch8*	12	unrecorded-named							AC port hardware version	
+D3ii	ch8*	32	moves-named		+dumps					AC port power adapter id	
+D3im	ch8*	32	unrecorded-named							AC port power adapter manufacturer id	
+D3in	ch8*	32	moves-named		+dumps					AC port power adapter name	
+D3is	ch8*	32	moves-named		+dumps					AC port serial number	
+D4CA	ui16	2	confirmed	attach count, port 4	+dumps		12..12				
+D4CD	ui16	2	confirmed	detach count, port 4	+dumps		12..12				
+D4CR	ui16	2	confirmed	USB-PD contract count, port 4 (+2 over a sleep/wake on the charger)	hands+dumps		771..773				
+D4Cd	hex_	14	unrecorded-unknown								
+D4IC	ui16	2	flat-unknown				65535..65535				
+D4IR	ui16	2	confirmed	port 4 offered mA	run2,run3,batt+dumps		0..4300			AC port current (in mA)	
+D4JA	ui32	4	flat-unknown				7500..7500				
+D4JB	ui32	4	confirmed	the same, port 4			7500..7500				
+D4JD	{jst	17	unrecorded-unknown								
+D4JR	ui32	0	unrecorded-unknown								
+D4JS	ui32	0	unrecorded-unknown								
+D4LR	ui8	1	confirmed	the same, port 4	run3,batt+dumps		0..2				
+D4VC	ui16	2	flat-unknown				0..0				
+D4VM	ui16	2	confirmed	adapter min mV	run2,run3,batt+dumps		0..19000			AC port minimal voltage (in mV)	
+D4VR	ui16	2	confirmed	port 4 (bottom right) offered mV	run2,run3,batt+dumps		0..20000			AC port voltage (in mV)	
+D4VX	ui16	2	confirmed	adapter max mV	run2,run3,batt+dumps		0..21000			AC port maximum voltage (in mV)	
+D4if	ch8*	12	moves-named		+dumps					AC port firmware version	
+D4ih	ch8*	12	unrecorded-named							AC port hardware version	
+D4ii	ch8*	32	moves-named		+dumps					AC port power adapter id	
+D4im	ch8*	32	unrecorded-named							AC port power adapter manufacturer id	
+D4in	ch8*	32	moves-named		+dumps					AC port power adapter name	
+D4is	ch8*	32	moves-named		+dumps					AC port serial number	
+DBGE	ui8	1	flat-unknown				0..0				
+DBGP	ui8	1	flat-unknown				4..4				
+DBGT	ui8	1	flat-unknown				0..0				
+DICT	flag	1	unrecorded-unknown								
+DID0	ui32	4	flat-unknown				4.02981e+08..4.02981e+08				
+DID1	ui32	4	flat-unknown				2.82905e+08..2.82905e+08				
+DM0C	hex_	2	unrecorded-unknown								
+DM0E	flag	1	unrecorded-unknown								
+DM0F	ui8	1	flat-unknown				0..0				
+DM0I	{hdi	14	unrecorded-unknown								
+DM0M	ui8	1	flat-unknown				0..0				
+DM0P	ui8	1	flat-unknown				2..2				
+DM0R	ui8	1	flat-unknown				0..0				
+DM0S	ui8	1	moves-unknown		hands+dumps		1..2				
+DM0W	ui8	1	flat-unknown				0..0				
+DM0h	ui8	1	moves-unknown		idle,hands,hot+dumps		1..235				
+DM0r	ui8	1	flat-unknown				0..0				
+DM0w	ui8	1	flat-unknown				0..0				
+DME!	hex_	1	unrecorded-unknown								
+DMFR	hex_	2	unrecorded-unknown								
+DMFV	flag	1	unrecorded-unknown								
+DMP!	hex_	1	unrecorded-unknown								
+DMS!	hex_	1	unrecorded-unknown								
+DPB0	ui8	1	flat-unknown				3..3				
+DPB1	ui8	1	flat-unknown				4..4				
+DPBR	ui16	2	confirmed	display backlight drive, ~5.4 x LDSB, 2-4 s behind	idle,hands,hot+dumps		0..65535				
+DPLM	{lim	0	unrecorded-unknown								
+DSAS	flag	1	unrecorded-unknown								
+DT0A	sp78	2	confirmed	threshold 80			80..80				
+DT0B	sp78	2	confirmed	threshold 85			85..85				
+DT0C	sp78	2	confirmed	threshold 115			115..115				
+DT0a	sp78	2	flat-unknown				5..5				
+DT0b	sp78	2	flat-unknown				0..0				
+DT0c	sp78	2	flat-unknown				0..0				
+DULI	ui8	0	unrecorded-unknown								
+DULT	ui8	1	flat-unknown				70..70				
+DURR	ui8	1	flat-unknown				4..4				
+DUST	ui8	1	flat-unknown				0..0				
+DUTC	flag	1	moves-unknown		+dumps						
+DUTI	ui8	0	unrecorded-unknown								
+DUTT	ui8	1	flat-unknown				45..45				
+ECIP	hex_	0	unrecorded-unknown								
+ECIT	ui8	0	unrecorded-unknown								
+EECC	ui32	0	unrecorded-unknown								
+EECT	ui32	4	flat-unknown				4.29497e+09..4.29497e+09				
+ENV0	ui8	1	moves-unknown		hands+dumps		2..3				
+EPCA	ui32	4	flat-unknown				45056..45056				
+EPCF	flag	1	unrecorded-unknown								
+EPCI	ui32	4	flat-unknown				1.53154e+08..1.53154e+08				
+EPCV	ui16	2	flat-unknown				1..1				
+EPMA	ch8*	4	unrecorded-unknown								
+EPMI	ui8	1	flat-unknown				0..0				
+EPUA	ui32	4	flat-unknown				43008..43008				
+EPUF	flag	1	unrecorded-unknown								
+EPUI	ui32	4	flat-unknown				1.53092e+08..1.53092e+08				
+EPUV	ui16	2	flat-unknown				1..1				
+ERCE	flag	1	unrecorded-unknown								
+ERCR	ui16	2	flat-unknown				10..10				
+ERCS	flag	1	unrecorded-unknown								
+EVCT	hex_	2	confirmed	event counter: went up at sleep	+dumps						
+EVHF	ch8*	28	unrecorded-named							Event buffer filtering(?)	
+EVMD	ui32	0	unrecorded-unknown								
+EVRD	ch8*	32	moves-unknown		+dumps						
+EVSL	ui8	1	flat-unknown				0..0				
+EVVR	ui8	1	flat-unknown				1..1				
+F0Ac	fpe2	2	confirmed	fan 0 rpm (Left side)	therm,hot+dumps	cpu_temp+0.88	0..3955	Left Fan	Fan0 Actual RPM(F0Ac)		
+F0ID	{fds	16	confirmed	fan 0 label							
+F0Mn	fpe2	2	confirmed	fan 0 min rpm (1250, where the fans start)			1250..1250				
+F0Mt	ui16	2	flat-unknown				0..0				
+F0Mx	fpe2	2	confirmed	fan 0 max rpm (6336)			6336..6336				
+F0Tg	fpe2	2	confirmed	fan 0 target rpm	therm,hot+dumps	cpu_temp+0.88	0..3957				
+F0VT	sp78	2	moves-unknown		hot+dumps	cpu_temp+0.87	0..39.5469				
+F1Ac	fpe2	2	confirmed	fan 1 rpm (Right side)	therm,hot+dumps	cpu_temp+0.87	0..4278	Right Fan	Fan1 Actual RPM(F1Ac)		
+F1ID	{fds	16	confirmed	fan 1 label							
+F1Mn	fpe2	2	confirmed	fan 1 min rpm			1350..1350				
+F1Mt	ui16	2	flat-unknown				0..0				
+F1Mx	fpe2	2	confirmed	fan 1 max rpm			6864..6864				
+F1Tg	fpe2	2	confirmed	fan 1 target rpm	therm,hot+dumps	cpu_temp+0.88	0..4273				
+FNum	ui8	1	flat-unknown				2..2				
+FOFC	ui32	4	moves-unknown		+dumps		31..31				
+FOf0	sp78	2	flat-unknown				8..8				
+FOf1	sp78	2	flat-unknown				6..6				
+FOf2	sp78	2	flat-unknown				18..18				
+FOf3	sp78	2	flat-unknown				0..0				
+FOf4	sp78	2	flat-unknown				0..0				
+FOff	ui8	1	flat-unknown				1..1				
+FOn0	sp78	2	flat-unknown				6..6				
+FOn1	sp78	2	flat-unknown				4..4				
+FOn2	sp78	2	flat-unknown				5..5				
+FOn3	sp78	2	flat-unknown				0..0				
+FPDc	fp79	2	moves-unknown		hands,hot+dumps	cpu_temp+0.82	0..34.1797				
+FRmn	ui16	2	flat-unknown				0..0				
+FRmp	ui16	2	moves-unknown		hot+dumps		0..1				
+FS! 	ui16	2	unrecorded-unknown								
+FSDc	ui16	2	moves-unknown		idle,hands,hot+dumps		0..65280				
+G3AO	ui32	4	flat-unknown				0..0				
+G3NO	ui8	0	unrecorded-unknown								
+G3WD	flag	1	unrecorded-unknown								
+HBKP	ch8*	32	unrecorded-named							Hard-drive Backup Key Password	
+HBKT	ui32	4	flat-unknown				345600..345600				
+HC0N	ui8	1	flat-unknown				20..20				
+HC0T	ui8	1	flat-unknown				4..4				
+HDBS	ui8	1	moves-unknown		hands+dumps		0..1				
+HDST	hex_	4	unrecorded-unknown								
+HDSW	hex_	4	moves-unknown		+dumps						
+HI0N	ui8	1	flat-unknown				16..16				
+HI0T	ui8	1	flat-unknown				0..0				
+HI1N	ui8	1	flat-unknown				16..16				
+HI1T	ui8	1	flat-unknown				0..0				
+HNVD	ui16	2	flat-unknown				0..0				
+I18C	flt	4	flat-named				0..0	1.8V			
+IAPC	flt	4	flat-named				0..0	Wireless	WLAN lowside current (Amps)		
+IB0L	flt	4	flat-named				0..0	Battery			
+IBAC	sp78	2	confirmed	battery current A, positive discharge	run2,run3,run4,batt,idle,hands+dumps	batt_i-0.99 bright+0.92 dc_in-0.84	-1.50391..2.46094		Battery Current (Amps)		Battery
+IBLR	flt	4	flat-named				0..0	Display Backlight			
+IBSC	flt	4	moves-unknown		ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu+0.98 bright+0.94 sys+0.92 batt_i-0.80	0.0172811..6.44719				
+IBTC	flt	4	flat-named				0..0	Bluetooth			
+IC0R	flt	4	confirmed	CPU regulator input current	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu+0.99 sys+0.99 gpu+0.97 dc_in+0.95	0.108848..3.37361	CPU GPU/VCCIO/MEM	CPU highside current (Amps)		CPU High side
+ICAC	flt	4	flat-named				0..0	CPU IA Core			
+ICAM	flt	4	flat-named				0..0	CPU IA Core (IMON)			
+ICEC	flt	4	flat-named				0..0	CPU VccEDRAM			
+ICEc	ui16	2	moves-unknown		ts1,run2,run3,run4,batt,idle,hands,hot+dumps		4..9				
+ICGC	flt	4	flat-named				0..0	Intel GPU			
+ICGM	flt	4	flat-named				0..0	Intel GPU (IMON)			
+ICMC	flt	4	flat-named				0..0	Camera	Camera S2 Current (Amps)		
+ICSC	flt	4	flat-named				0..0	CPU VCCSA			
+ID0R	flt	4	confirmed	DC in current	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	dc_in+1.00 cpu+0.99 sys+0.99 gpu+0.98 bright+0.96 batt_i+0.83	0.000904798..2.50925	DC In (AMON)	DCIN/Adapter Current (SPS! force bit 3) (Amps)		DC In
+ID0r	ui16	2	confirmed	raw unfiltered ID0R, ~3 mA/count	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	gpu+0.97 sys+0.97 dc_in+0.90 cpu+0.89	0..723				
+IF3C	flt	4	flat-unknown				0..0				
+IF5C	flt	4	flat-unknown				0..0				
+IHCC	flt	4	flat-named				0..0	SSD 3.3V			
+IHNC	flt	4	flat-named				0..0	SSD NAND			
+IIDC	flt	4	flat-unknown				0..0				
+IKBC	flt	4	flat-named				0..0	Keyboard Backlight			
+ILDC	flt	4	flat-named				0..0	Display	LCD Panel Current  (Amps)		
+IM0C	flt	4	flat-named				0..0	1.2V (CPU & Memory)	1.2V to CPU/MEM lowside current (Amps)		
+IM0c	ui16	2	moves-unknown		ts1,run2,run3,run4,batt,idle,hands,hot+dumps	gpu+0.84	1..9				
+IM1C	flt	4	flat-named				0..0	1.8V Memory	1.8V S3 lowside current (Amps)		
+IM1c	ui16	2	moves-unknown		ts1,run2,run3,run4,batt,idle,hands,hot+dumps		4..18				
+IMCC	flt	4	flat-named				0..0	1.2V CPU			
+IO3R	flt	4	flat-named				0..0	3.3V Other	Current other 3.3V High. (Amps)		
+IO3r	ui16	2	moves-unknown		ts1,run2,run3,run4,batt,idle,hands,hot+dumps		9..14				
+IO5R	flt	4	flat-named				0..0	5V Other	Battery current BMON. (Amps)		
+IO5r	ui16	2	moves-unknown		ts1,run2,run3,run4,batt,idle,hands,hot+dumps		5..9				
+IPBR	flt	4	confirmed	current for PPBR	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu+0.99 bright+0.96 sys+0.92 batt_i-0.86	0.131302..2.53267	Battery (BMON)	Battery current BMON. (Amps)		
+IPBr	ui16	2	confirmed	raw unfiltered IPBR	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	batt_i-0.82	16..449				
+IS1C	flt	4	flat-named				0..0	1.0V Southbridge IO			
+ISCC	flt	4	flat-named				0..0	Platform Controller Hub PC			
+IT3C	flt	4	flat-named				0..0	Keyboard/Trackpad			
+ITAR	flt	4	flat-named				0..0	Trackpad Actuator			
+IULC	flt	4	flat-named				0..0	Left Thunderbolt			
+IURC	flt	4	flat-named				0..0	Right Thunderbolt			
+KDD0	hex_	32	unrecorded-unknown								
+KDD1	hex_	32	unrecorded-unknown								
+KDFT	ui8	1	flat-unknown				4..4				
+KDTP	ui8	1	flat-unknown				1..1				
+KINC	ui16	2	moves-unknown		+dumps		65..65				
+KINV	ch8*	4	unrecorded-unknown								
+KINX	hex_	4	unrecorded-unknown								
+LAcN	ui8	0	unrecorded-unknown								
+LAtN	ui16	0	unrecorded-unknown								
+LC2D	ui16	2	moves-unknown		idle,hands,hot+dumps		31313..37991				
+LC2E	ui16	2	moves-unknown		idle,hands,hot+dumps		31313..37991				
+LCCC	ui8	1	flat-unknown				0..0				
+LCCN	ui8	1	moves-unknown		idle,hands,hot+dumps		10..251				
+LCCQ	ui8	1	moves-unknown		idle,hands,hot+dumps		1..253				
+LCKA	ui8	1	flat-unknown				247..247				
+LCKN	ui8	1	moves-unknown		idle,hands,hot+dumps		0..255				
+LCLD	ui16	2	flat-unknown				0..0				
+LCLG	ui8	1	flat-unknown				0..0				
+LCSA	ui8	1	moves-unknown		idle,hands,hot+dumps		3..253				
+LCTN	ui8	1	moves-unknown		idle,hands,hot+dumps		0..255				
+LCTQ	ui8	1	moves-unknown		idle,hands,hot+dumps		0..255				
+LDCR	ui32	0	unrecorded-unknown								
+LDEN	ui16	2	flat-unknown				0..0				
+LDI2	ui8	1	flat-unknown				1..1				
+LDKN	ui8	1	flat-named				2..2			Returns device generation, which is 2 for new SMC. The key is missing on old SMC but is supposed to be 1.	
+LDLG	ui8	0	unrecorded-named							Log Dialogue	
+LDLT	ui8	1	flat-unknown				1..1				
+LDS4	ui8	1	flat-unknown				0..0				
+LDSB	ui8	1	confirmed	display brightness set, 0-255	hands,hot+dumps		0..204				
+LDSD	ui8	1	confirmed	display state: 3 on, 0 off	hands+dumps		0..3				
+LDSE	ui8	1	flat-unknown				0..0				
+LDSP	flag	0	unrecorded-unknown								
+LDT1	ui8	1	flat-unknown				0..0				
+LDT2	ui16	2	flat-unknown				0..0				
+LDT4	ui32	4	flat-unknown				0..0				
+LDTF	ui16	2	flat-unknown				0..0				
+LDWE	ui32	4	flat-unknown				15631..15631				
+LIDB	flag	1	unrecorded-unknown								
+LPMC	ui32	4	moves-unknown		+dumps		1.05029e+07..1.05029e+07				
+LVME	flag	0	unrecorded-unknown								
+LVMS	ui8	0	unrecorded-unknown								
+MACA	ui32	4	flat-unknown				0..0				
+MACM	flag	1	unrecorded-unknown								
+MACR	ch8*	0	unrecorded-unknown								
+MD0R	ui8	1	flat-unknown				0..0				
+MD0W	ui8	1	flat-unknown				0..0				
+MDr!	ui8	1	flat-unknown				0..0				
+MDw!	ui8	1	flat-unknown				0..0				
+MFIX	ui8	1	flat-unknown				0..0				
+MFSD	ui8	0	unrecorded-unknown								
+MSAL	hex_	1	unrecorded-unknown								
+MSAc	fp88	2	moves-unknown		hot+dumps		0..6				
+MSAf	fp6a	2	flat-unknown				0..0				
+MSAg	fp88	2	moves-unknown		hot		0..1				
+MSAj	fp88	2	moves-unknown		hot		0..4				
+MSBC	ui16	2	flat-unknown				0..0				
+MSBP	ui16	2	moves-unknown		+dumps		163..163				
+MSBc	ui16	2	moves-unknown		hands+dumps		0..484				
+MSBp	ui16	2	moves-unknown		+dumps		163..163				
+MSC0	ui32	4	moves-unknown		hands+dumps		9.81186e+06..9.81191e+06				
+MSDW	flag	0	unrecorded-unknown								
+MSEP	flag	1	unrecorded-unknown								
+MSF0	ui16	2	flat-unknown				0..0				
+MSF1	ui8	1	flat-unknown				0..0				
+MSF2	ui8	1	flat-unknown				0..0				
+MSF8	ui8	1	flat-unknown				0..0				
+MSF9	ui8	1	flat-unknown				0..0				
+MSFA	ch8*	4	unrecorded-unknown								
+MSFB	ch8*	0	unrecorded-unknown								
+MSFC	ui8	1	flat-unknown				0..0				
+MSFD	ch8*	32	unrecorded-unknown								
+MSFE	ui8	1	flat-unknown				0..0				
+MSFL	ch8*	4	unrecorded-unknown								
+MSFM	ui8	1	flat-unknown				0..0				
+MSFN	ui8	1	flat-unknown				0..0				
+MSFV	flt	4	flat-unknown				0..0				
+MSFW	flag	1	unrecorded-named							Set to 1 when the previously reported [MSPP] value was below 7.	
+MSG3	flag	1	unrecorded-unknown								
+MSLB	flt	4	flat-unknown				0..0				
+MSLC	ui8	1	moves-unknown		hot+dumps		0..6				
+MSLD	ui8	1	confirmed	lid switch: 1 closed	hands+dumps		0..1				
+MSLE	ui8	1	flat-unknown				1..1				
+MSLF	ui8	1	moves-unknown		hot		0..1				
+MSLG	ui8	1	moves-unknown		hot		0..1				
+MSLP	ui8	1	flat-unknown				0..0				
+MSLS	ui8	1	flat-unknown				0..0				
+MSMD	ui8	1	flat-unknown				1..1				
+MSMF	ui8	1	flat-unknown				3..3				
+MSMN	ui8	1	moves-unknown		hands+dumps		18..19				
+MSN0	ui16	2	flat-unknown				1..1				
+MSPA	fp6a	2	flat-unknown				0..0				
+MSPB	flag	1	unrecorded-unknown								
+MSPC	ui8	1	flat-named				20..20			Reads and writes the number of available "Power states" for the CPU.	
+MSPI	ui8	1	flat-unknown				16..16				
+MSPP	ui8	1	flat-named				0..0			System Power State (from BridgeOS _PE_smc_stashed_x86_power_state)	
+MSPR	ui16	2	flat-named				1..1			Abstract System State (from BridgeOS _PE_smc_stashed_x86_system_state)	
+MSPS	hex_	2	unrecorded-named							Consists of current and previous [MSPP] condition. E.g. 00 01 or 00 04. Could also be ui16.	
+MSPT	hex_	5	unrecorded-unknown								
+MSQC	hex_	2	unrecorded-named							Full power nap / silent run state, defaults to zero. See [WKTP].	
+MSQL	ui8	1	flat-unknown				2..2				
+MSQM	ui8	1	moves-unknown		hands		1..4				
+MSQN	flag	1	unrecorded-unknown								
+MSQO	ui8	1	flat-unknown				120..120				
+MSQS	flag	1	unrecorded-unknown								
+MSQW	ui16	2	moves-unknown		hands+dumps		124..155				
+MSRC	ui32	4	flat-unknown				2..2				
+MSSD	si8	1	flat-named				0..0			Stores the last known Shut-down cause.	
+MSSF	ui32	4	flat-unknown				0..0				
+MSSG	ui32	4	flat-unknown				0..0				
+MSSP	si8	1	flat-unknown				5..5				
+MSSR	flag	1	unrecorded-unknown								
+MSSS	{mss	1	moves-unknown		+dumps						
+MSSW	flag	1	unrecorded-named							Works as a flag influencing [MSSD] interpretation in AppleSMC::smcPublishShutdownCause.	
+MSTC	ui16	2	flat-unknown				0..0				
+MSTD	ui16	2	flat-unknown				0..0				
+MSTS	ui8	1	flat-unknown				4..4				
+MSTc	ui8	1	confirmed	CPU thermal limit level: 0, then 2-5 with the die at 93-95 C	hot+dumps		0..6		CPU Plimit		
+MSTe	ui8	1	flat-unknown				0..0				
+MSTf	ui8	1	flat-named				0..0		Forced Idle Limit		
+MSTi	ui8	1	confirmed	GPU limit: flickered to 1 at the thermal limit	hot		0..1		2nd GPU Plimit		
+MSTj	ui8	1	moves-unknown		hot		0..1				
+MSWA	fp6a	2	flat-unknown				0..0				
+MSWE	ui8	1	flat-unknown				0..0				
+MSWF	ui16	2	flat-unknown				1000..1000				
+MSWO	ui16	2	flat-unknown				1000..1000				
+MSWP	ui8	1	flat-unknown				0..0				
+MSWd	flag	1	unrecorded-unknown								
+MSWo	flag	1	unrecorded-unknown								
+MSWr	ui8	1	flat-named				0..0			Machine State Wake Reason (?)	
+MSX0	ui16	2	moves-unknown		hands		22..16446				
+MSX2	ui8	1	flat-unknown				3..3				
+MSX9	ui8	1	moves-unknown		hands		0..64				
+MSXA	ch8*	4	unrecorded-unknown								
+MSXC	ch8*	4	unrecorded-unknown								
+MSXD	ch8*	16	unrecorded-unknown								
+MSXH	ch8*	16	unrecorded-unknown								
+MSXK	ch8*	32	moves-unknown		+dumps						
+MSXL	ch8*	16	unrecorded-unknown								
+MSXN	ui8	1	flat-unknown				42..42				
+MSXP	ui32	4	flat-unknown				0..0				
+MSXS	ch8*	4	unrecorded-unknown								
+MSXT	ui32	4	flat-unknown				4.29497e+09..4.29497e+09				
+MSXb	ui8	1	flat-unknown				0..0				
+MSXc	ch8*	4	unrecorded-unknown								
+MSXd	ch8*	16	unrecorded-unknown								
+MSXh	ch8*	16	unrecorded-unknown								
+MSXk	ch8*	32	moves-unknown		+dumps						
+MSXl	ch8*	16	unrecorded-unknown								
+MSXm	ui16	2	flat-unknown				8..8				
+MSXn	ui8	1	flat-unknown				79..79				
+MSXs	ui32	4	flat-unknown				1.69091e+07..1.69091e+07				
+MSXt	ch8*	16	unrecorded-unknown								
+MSa!	hex_	1	unrecorded-unknown								
+MSac	ui8	1	moves-unknown		hot+dumps		0..6				
+MSaf	ui8	1	flat-unknown				0..0				
+MSag	ui8	1	moves-unknown		hot		0..1				
+MSaj	ui8	1	moves-unknown		hot		0..1				
+MSap	ui8	1	flat-unknown				0..0				
+MSbo	flag	1	unrecorded-unknown								
+MSt0	flt	4	moves-unknown		hot+dumps		0..19.8065				
+MSt1	flt	4	flat-unknown				0..0				
+MSt2	flt	4	flat-unknown				0..0				
+MT0c	flt	4	moves-unknown		hot+dumps		0..6				
+MT0g	flt	4	moves-unknown		hot		0..1				
+MT0t	flt	4	moves-unknown		hot+dumps		0..1				
+MT1c	flt	4	flat-unknown				0..0				
+MT1g	flt	4	flat-unknown				0..0				
+MT1t	flt	4	flat-unknown				0..0				
+MT2c	flt	4	flat-unknown				0..0				
+MT2g	flt	4	flat-unknown				0..0				
+MT2t	flt	4	flat-unknown				0..0				
+MTBc	flt	4	flat-unknown				0..0				
+MTBg	flt	4	flat-unknown				0..0				
+MTBt	flt	4	flat-unknown				0..0				
+NACK	ui8	0	unrecorded-unknown								
+NATJ	ui8	1	flat-named				0..0			Ninja Action Timer Job	
+NATi	ui16	2	flat-unknown				0..0				
+NOPB	ui8	1	confirmed	unknown: 0, 128 while the lid was closed	hands		0..128				
+NTOK	ui8	0	unrecorded-named							Interrupt OK	
+ONMI	ui8	1	flat-unknown				0..0				
+OOBC	ui16	2	flat-unknown				0..0				
+OOBR	hex_	32	unrecorded-unknown								
+OOBS	hex_	32	unrecorded-unknown								
+OOBT	hex_	2	unrecorded-unknown								
+OOBW	hex_	21	unrecorded-unknown								
+OSSS	hex_	32	unrecorded-unknown								
+OSWD	ui16	2	moves-named		idle,hands,hot+dumps		0..30			Operating System Watchdog Reboot timer	
+P18C	flt	4	flat-unknown				0..0				
+PAPC	flt	4	flat-named				0..0		Airport Power   (watts)		
+PB0L	flt	4	flat-unknown				0..0				
+PBLR	flt	4	flat-named				0..0				Display Backlight
+PBTC	flt	4	flat-unknown				0..0				
+PC0R	flt	4	confirmed	CPU regulator input power = VP0R x IC0R	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	1.30088..43.1177	CPU Highside (PBUS)	CPU High Side Power	Average CPU High side power (IC0R * VD0R) in watts	CPU Computing high side
+PCAC	flt	4	flat-named				0..0	CPU Core		CPU core in watts	CPU A core power (PCAC)
+PCAM	flt	4	flat-named				0..0	CPU Core (IMON)		CPU core (IMON) in watts	CPU Core (IMON)
+PCEC	flt	4	flat-named				0..0	CPU VccEDRAM		CPU VccEDRAM power in watts	CPU VccEDRAM
+PCGC	flt	4	flat-named				0..0	Intel GPU		Intel GPU (IMON) power in watts	Intel GPU
+PCGM	flt	4	flat-named				0..0	Intel GPU (IMON)		Intel GPU (IMON) power in watts	Intel GPU (IMON)
+PCMC	flt	4	flat-named				0..0		S2 Camera Power (Watts)		
+PCPC	sp78	2	confirmed	CPU core power = RAPL core	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	dc_in+0.95 sys+0.92 gpu+0.86	0..16.8828	CPU Package Core	CPU package core power (PECI) (Watts)	CPU package core power (PECI) in watts	CPU Package
+PCPG	sp78	2	confirmed	iGPU power (GPU load only)	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	sys+0.98 dc_in+0.89 cpu+0.86	0..18.7812	CPU Package GPU	CPU package Gfx power (PECI) (Watts)	CPU package Gfx power (PECI) in watts	GPU Intel Graphics
+PCPT	sp78	2	confirmed	CPU package power = RAPL package	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	0..37.3828	CPU Package Total	CPU package total power (PECI) (Watts)	CPU package total power (PECI) in watts	CPU Package total
+PCSC	flt	4	flat-named				0..0	CPU VCCSA		CPU VCCSA Power in watts	
+PD0R	flt	4	confirmed	DC in power = VD0R x ID0R (13,2 name for PDTR)	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	cpu+0.99 gpu+0.98 sys+0.98 batt_i+0.84	0..50.0764	USBC/MPM Input	DCIN/Adapter Rail Power (Watts)		
+PF3C	flt	4	flat-unknown				0..0				
+PF5C	flt	4	flat-unknown				0..0				
+PHCC	flt	4	flat-named				0..0	SSD 3.3V S5			
+PHDC	flt	4	flat-named				0..0		SSD Power  (Watts)		
+PHNC	flt	4	flat-named				0..0	NAND 2.7V S4			
+PIDC	flt	4	flat-unknown				0..0				
+PKBC	flt	4	flat-unknown				0..0				
+PLDC	flt	4	flat-named				0..0		LCD Panel Power (Watts)		
+PM0C	flt	4	flat-named				0..0	Memory 1.2V S3	Average Memory power (IM0C * 1.5V) (SPS! force bit 12) (Watts)		
+PM1C	flt	4	flat-named				0..0	Memory 1.8V	DDR Power (CPU & Memory) (Watts)		
+PMCC	flt	4	flat-named				0..0	CPU/Memory 1.2V			
+PO3R	flt	4	flat-named				0..0	3.3V S4	Other 3.3V High Side Power   (Watts)		
+PO5R	flt	4	flat-named				0..0	5V S4	Other 5V High Side Power   (Watts)		
+PPBR	flt	4	confirmed	VP0R x IPBR; tracks discharge on battery, 1.7 W on AC; unexplained	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu+0.99 bright+0.96 sys+0.91 batt_i-0.86	1.57969..28.2287	Battery (BMON)	PBus (BMON) Batt Dischg Power (Watts)		Battery
+PS1C	flt	4	flat-named				0..0	Southbridge IO 1.0V			
+PSCC	flt	4	flat-unknown				0..0				
+PSTR	sp78	2	confirmed	system total power, 1 s delayed, excludes charging	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	gpu+0.98 bright+0.94 cpu+0.92	2.25391..51.4102	System Total	System Total Power Consumed (Delayed 1 Second) (Watts)	System Total Power Consumed (Delayed 1 Second) in watts	System Total
+PTAR	flt	4	flat-named				0..0	Trackpad Actuator			
+PULC	flt	4	flat-unknown				0..0				
+PURC	flt	4	flat-unknown				0..0				
+PZ0E	flt	4	flat-named				40..40		Zone 0 Target Power		
+PZ0F	flt	4	moves-named		ts1,run2,run3,run4,batt,idle,hands,hot+dumps	sys+0.98 gpu+0.98 cpu+0.92 cpu_temp+0.81	2.191..41.1156		Zone 0 Filtered Power		
+PZ0G	flt	4	confirmed	copy of PC0R	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu+1.00 gpu+0.98 sys+0.98 dc_in+0.96	1.30088..43.1177		Zone 0 average power (Watts)		
+PZ0T	flt	4	moves-named		hot+dumps		0..19.8612		Zone 0 Abstract Throttle		
+PZ1E	flt	4	moves-named		hands+dumps		9.29..9.29003		Zone 1 Target Power		
+PZ1F	flt	4	moves-named		ts1,run2,run3,run4,batt,idle,hands,hot+dumps	batt_i-0.80	0.124542..2.81318		Zone 1 Filtered Power		
+PZ1G	flt	4	confirmed	copy of IPBR	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu+0.98 bright+0.96 sys+0.91 batt_i-0.86	0.131302..2.53267		Zone 1 average power (Watts)		
+PZ1T	flt	4	flat-named				0..0		Zone 1 Abstract Throttle		
+PZ2E	flt	4	moves-named		hands+dumps		59.2893..59.29		Zone 2 Target Power		
+PZ2F	flt	4	moves-named		ts1,run2,run3,run4,batt,idle,hands,hot+dumps	gpu-0.89 sys-0.85 bright+0.81	0.0177116..55.6512		Zone 2 Filtered Power		
+PZ2G	flt	4	moves-named		ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu+0.98 bright+0.94 sys+0.91	0.0172811..6.44719		Zone 2 average power (Watts)		
+PZ2T	flt	4	flat-named				0..0		Zone 2 Abstract Throttle		
+QCEC	si8	1	flat-unknown				0..0				
+QCFE	flt	4	flat-unknown				0..0				
+QCHA	flt	4	moves-unknown		hot+dumps		0..0.416992				
+QCHE	flt	4	moves-unknown		hot+dumps		0..0.255435				
+QCHa	si8	1	moves-unknown		hot+dumps		-1..7				
+QCLA	flt	4	moves-unknown		hot+dumps	cpu_temp+0.91	0..1				
+QCLE	flt	4	moves-unknown		hot+dumps	cpu_temp+0.85	0..0.532245				
+QCLV	ui8	1	moves-unknown		hot+dumps	cpu_temp+0.91	0..101				
+QCLa	si8	1	moves-unknown		hot+dumps	cpu_temp+0.90	-1..2				
+QCLv	flt	4	moves-unknown		hot+dumps	cpu_temp+0.91	0..0.404802				
+QCPE	flt	4	flat-unknown				0..0				
+QECI	ui8	1	flat-unknown				0..0				
+QECS	ui8	1	flat-unknown				0..0				
+QENA	flag	1	unrecorded-unknown								
+QENN	flag	1	unrecorded-unknown								
+QERI	hex_	4	unrecorded-unknown								
+QERR	hex_	4	unrecorded-unknown								
+QERS	hex_	4	unrecorded-unknown								
+QFL!	hex_	1	unrecorded-unknown								
+QIEC	si8	1	flat-unknown				0..0				
+QIFE	flt	4	flat-unknown				0..0				
+QIHA	flt	4	flat-unknown				0..0				
+QIHE	flt	4	flat-unknown				0..0				
+QIHa	si8	1	flat-unknown				-1..-1				
+QILA	flt	4	flat-unknown				0..0				
+QILE	flt	4	moves-unknown		hot+dumps	cpu_temp+0.85	0..0.532245				
+QILV	ui8	1	moves-unknown		hot+dumps	cpu_temp+0.85	0..27				
+QILa	si8	1	flat-unknown				-1..-1				
+QILv	flt	4	moves-unknown		hot+dumps	cpu_temp+0.85	0..0.106449				
+QIPE	flt	4	flat-unknown				0..0				
+QVER	ui8	1	flat-unknown				1..1				
+RBr 	ch8*	8	unrecorded-unknown								
+REV 	{rev	6	unrecorded-unknown								
+RMde	char	1	unrecorded-unknown								
+RPlt	ch8*	8	unrecorded-unknown								
+RSvn	ui32	4	flat-unknown				0..0				
+RVBF	{rev	6	unrecorded-unknown								
+RVCR	{rev	6	unrecorded-named							Revision Crash Version	
+RVUF	{rev	6	unrecorded-unknown								
+SACT	ui16	2	flat-unknown				0..0				
+SAPN	ui8	1	moves-unknown		hands,hot+dumps		0..1				
+SAS!	hex_	4	unrecorded-unknown								
+SBF 	hex_	4	unrecorded-unknown								
+SBFC	flag	0	unrecorded-unknown								
+SBFD	hex_	4	unrecorded-unknown								
+SBFE	flag	1	unrecorded-unknown								
+SBFF	hex_	4	unrecorded-unknown								
+SBFL	hex_	4	unrecorded-unknown								
+SBFN	hex_	4	unrecorded-unknown								
+SBFU	hex_	4	unrecorded-unknown								
+SBFV	hex_	4	moves-unknown		+dumps						
+SBS!	ui16	0	unrecorded-unknown								
+SBSF	ui32	0	unrecorded-unknown								
+SCIA	ui16	2	flat-unknown				1016..1016				
+SCII	ui8	1	flat-unknown				3..3				
+SCIL	ui8	1	flat-unknown				0..0				
+SCXC	sp78	2	flat-unknown				100..100				
+SDAF	ui16	2	flat-unknown				0..0				
+SDAS	ui16	2	flat-unknown				0..0				
+SECD	flag	1	unrecorded-unknown								
+SECN	ch8*	32	moves-unknown		+dumps						
+SECS	ch8*	0	unrecorded-unknown								
+SECl	flag	1	unrecorded-unknown								
+SECs	flag	1	unrecorded-unknown								
+SFBR	ui8	1	flat-named				4..4			Fan cooling preference bit mask	
+SIP 	ui8	1	unrecorded-unknown								
+SIPB	flag	1	unrecorded-unknown								
+SIS!	hex_	4	unrecorded-unknown								
+SIT!	hex_	4	unrecorded-unknown								
+SLP0	ui8	1	flat-unknown				0..0				
+SLPE	ui8	1	flat-unknown				0..0				
+SLPS	flag	1	unrecorded-unknown								
+SMBC	hex_	0	unrecorded-unknown								
+SMBG	ui8	0	unrecorded-unknown								
+SMBR	hex_	0	unrecorded-unknown								
+SMBS	hex_	0	unrecorded-unknown								
+SMBW	hex_	0	unrecorded-unknown								
+SPDO	ui8	1	flat-unknown				1..1				
+SPF!	hex_	0	unrecorded-unknown								
+SPH0	ui16	2	flat-unknown				0..0				
+SPHE	ui8	1	flat-unknown				0..0				
+SPHR	ui32	4	flat-unknown				0..0				
+SPHS	ui8	1	flat-unknown				0..0				
+SPHT	ui16	2	flat-unknown				0..0				
+SPHZ	ui8	0	unrecorded-unknown								
+SPP!	hex_	0	unrecorded-unknown								
+SPT!	hex_	0	unrecorded-unknown								
+SPU!	hex_	4	unrecorded-unknown								
+SPV!	hex_	4	unrecorded-unknown								
+SPW!	hex_	4	unrecorded-unknown								
+SRS!	hex_	4	unrecorded-unknown								
+STDK	ui16	2	flat-unknown				0..0				
+STFD	flag	1	unrecorded-unknown								
+SWER	hex_	1	unrecorded-unknown								
+TA0V	sp78	2	moves-named		therm,idle,hands,hot+dumps		15.3867..16.8828		Ambient virtual temp (DegC)		
+TB0T	sp78	2	confirmed	battery temp	therm,batt,idle,hands,hot+dumps		25.2969..33.8984		Battery Temp(TB0T)		
+TB1T	sp78	2	confirmed	battery cell under the left palm rest	therm,batt,idle,hands,hot+dumps		23.2969..28.1992	Battery Sensor 1	Battery Thermistor 0(TB1T)		Battery
+TB2T	sp78	2	confirmed	battery temp	therm,batt,idle,hands,hot+dumps		25.2969..33.8984	Battery Sensor 2	Battery Thermistor 1(TB2T)		Battery 2
+TBXT	sp78	2	confirmed	battery temp max	therm,batt,idle,hands,hot+dumps		25.2969..33.8984		Battery temp (Same as TB0T) (DegC)		
+TC0E	sp78	2	confirmed	CPU die temp, ~2 C under TC0F	therm,idle,hands,hot+dumps	cpu_temp+1.00	-127..92.8516		CPU PECI Die filtered temp (DegC)	CPU PECI Die filtered temp in C°, 1 per physical CPU	CPU diode virtual
+TC0F	sp78	2	confirmed	CPU die temp = powermetrics	therm,idle,hands,hot+dumps		-127..95.668		CPU PECI Die filtered and adjusted temp for fan/power control (DegC)	CPU PECI Die filtered and adjusted temp for fan/power control in C°, 1 per physical CPU	CPU diode filtered
+TC0P	sp78	2	confirmed	CPU proximity, slow	therm,idle,hands,hot+dumps	cpu_temp+0.99	31.3125..76.0625	CPU Proximity	CPU proximity temp (DegC)	CPU Proximity Temperature in C°, 1 per physical CPU	CPU proximity
+TC1C	sp78	2	confirmed	core 1 temp	therm,idle,hands,hot+dumps	cpu_temp+0.95 sys+0.88 gpu+0.88 cpu+0.84	34..96	CPU Digital Core 1	CPU Core 0 temp (PECI) (DegC)	CPU Core Temperature from PECI in C°, 1 per physical core	CPU Core %
+TC2C	sp78	2	confirmed	core 2 temp	therm,idle,hands,hot+dumps	cpu_temp+0.94 sys+0.89 gpu+0.88 cpu+0.85	34..97	CPU Digital Core 2	CPU Core 1 temp (PECI) (DegC)	CPU Core Temperature from PECI in C°, 1 per physical core	CPU Core %
+TCFC	ui16	2	confirmed	PECI die-temp filter coefficient: 32 steady, drops to 3-4 on a fast rise	therm,idle,hands,hot+dumps		3..33024		CPU PECI die temp filter coeff	CPU PECI die temp filter coeff	CPU Core %
+TCGC	sp78	2	confirmed	GPU temp on die	therm,idle,hands,hot+dumps	cpu_temp+0.97 gpu+0.88 sys+0.88	35..89	Intel GPU	CPU Gfx Core absolute cooked temp (PECI) (DegC)	CPU Gfx Core absolute cooked temp, in C°	CPU Core %
+TCMX	sp78	2	confirmed	max of CPU core temps	therm,idle,hands,hot+dumps	cpu_temp+0.95 sys+0.88 gpu+0.88 cpu+0.84	35..97		Max PECI reported temp  (DegC)		
+TCMc	sp78	2	confirmed	eDRAM temp: 0 at idle (powered down), 45-81 C under load	therm,hands,hot+dumps	gpu+0.99 sys+0.97 cpu+0.97	0..81		CPU eDRAM Hot Indicator(PECI) (DegC)		CPU core %
+TCSA	sp78	2	confirmed	system agent temp	therm,idle,hands,hot+dumps	cpu_temp+0.97 sys+0.86 gpu+0.86	31..85	CPU System Agent Core	CPU System Agent Core temp (PECI) (DegC)		
+TCTD	sp78	2	moves-named		therm,idle,hands,hot+dumps		-127..1.375		CPU PECI die temp Trend (DegC)		
+TCXC	sp78	2	confirmed	max of CPU core temps	therm,idle,hands,hot+dumps	cpu_temp+0.95 sys+0.89 gpu+0.88 cpu+0.84	35..95.6406	CPU Core (PECI)	CPU PECI die temp  (DegC)		CPU Core %
+TH0A	sp78	2	confirmed	SSD; warms a little under the right rear	therm,idle,hands,hot+dumps		-127..32.25	SSD Proximity	Drive OOBv3 absolute cooked temp A (DegC)		Disk % (A)
+TH0B	sp78	2	moves-named		therm,idle,hands,hot+dumps		-127..31.75	NAND Proximity 1	Drive OOBv3 absolute cooked temp B (DegC)		Disk % (B)
+TH0C	sp78	2	moves-named		therm,idle,hands,hot+dumps	cpu_temp+0.88	-127..32.375	NAND Proximity 2	Drive OOBv3 absolute cooked temp C (DegC)		Disk % (C)
+TH0F	sp78	2	moves-named		therm,idle,hands,hot+dumps		-55.9805..-10		Drive OOBv3 relative filtered temp Max (DegC)		
+TH0R	sp78	2	moves-named		therm,idle,hands,hot+dumps		-127..-47.75		Drive 0 OOBv3 relative cooked temp Max (DegC)		
+TH0a	sp78	2	moves-named		therm,idle,hands,hot+dumps		-127..32.25		Drive 0 OOBv3 absolute raw temp A (DegC)		
+TH0b	sp78	2	moves-named		therm,idle,hands,hot+dumps		-127..31.75		Drive 0 OOBv3 absolute raw temp B (DegC)		
+TH0c	sp78	2	moves-named		therm,idle,hands,hot+dumps	cpu_temp+0.88	-127..32.375		Drive 0 OOBv3 absolute raw temp C (DegC)		
+TH0x	sp78	2	flat-named				-127..-127		Drive 0 OOBv3 temp Max  (DegC)		NAND
+TM0P	sp78	2	confirmed	memory proximity, slow	therm,idle,hands,hot+dumps	cpu_temp+0.94	30.5625..65.0625	Memory Proximity	Dimm Proximity temp(DegC)		
+TPCD	sp78	2	confirmed	chipset die temp, follows CPU	therm,idle,hands,hot+dumps	cpu_temp+0.99 gpu+0.82 sys+0.82	-127..77	Platform Controller Hub Die	PCH Die temp (DegC)		
+TSDO	sp78	2	flat-unknown				0..0				
+TSDV	sp78	2	flat-unknown				-127..-127				
+TTLD	sp78	2	confirmed	left Thunderbolt controller die: warms with a device in D1/D2, and under the left rear	therm,idle,hands,hot+dumps		24.875..39.75	Left Thunderbolt Die			Thunderbolt left
+TTRD	sp78	2	confirmed	right Thunderbolt controller die: warms with a device in D3, and under the right rear	therm,idle,hands,hot+dumps		23.9375..38.0625	Right Thunderbolt Die			Thunderbolt right
+TW0P	sp78	2	flat-named				-127..-127	Airport Proximity	Wireless proximity (DegC)		Airport
+TaLC	sp78	2	confirmed	airflow left: warms under the left rear	therm,idle,hands,hot+dumps		26.5..34.3125	Airflow Left Side			
+TaRC	sp78	2	confirmed	airflow right: warms under the right rear	therm,idle,hands,hot+dumps	cpu_temp+0.86	24.375..31.875	Airflow Right Side			
+Th1H	sp78	2	confirmed	fin stack right	therm,idle,hands,hot+dumps	cpu_temp+0.91	29.875..62.6875	Fin Stack Proximity Right	Finstack proximity temp (SIT! force bit 14) (DegC)		Heatpipe %
+Th2H	sp78	2	confirmed	fin stack left	therm,idle,hands,hot+dumps	cpu_temp+0.96	29..67.9375	Fin Stack Proximity Left	Fin Stack Temp(Th2H)		Heatpipe %
+Ts0P	sp78	2	confirmed	skin near the trackpad: +8 C with heat on the trackpad, +0.4 C from the left palm rest	therm,idle,hands,hot+dumps		22.6875..32.625	Palm Rest	Palm Rest Temp (DegC)		
+Ts0S	sp78	2	confirmed	synthetic skin, follows Ts0P	therm,idle,hands,hot+dumps		26.0859..39.0703		Synthetic bottom skin (DegC)		
+Ts1P	sp78	2	confirmed	trackpad (actuator)	therm,idle,hands,hot+dumps		21.1875..35.6875	Trackpad Actuator	Actuator Temp (DegC)		
+Ts1S	sp78	2	confirmed	synthetic skin, follows Ts1P	therm,idle,hands,hot+dumps		26.7148..40.5938		Synthetic Top skin (DegC)		
+UFIS	ui32	4	flat-unknown				0..0				
+UREV	ui8	1	flat-unknown				177..177				
+URPP	ui32	4	flat-unknown				51..51				
+URWD	ui32	4	flat-unknown				0..0				
+USR0	ui32	4	flat-unknown				4.29497e+09..4.29497e+09				
+USR1	ui32	4	flat-unknown				4.29497e+09..4.29497e+09				
+USR2	ui32	4	flat-unknown				4.29497e+09..4.29497e+09				
+USR3	ui32	4	flat-unknown				9.66679e+07..9.66679e+07				
+VCAC	flt	4	confirmed	CPU core voltage	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	cpu+0.98 sys+0.93 dc_in+0.91 gpu+0.85	0.482887..1.04615	CPU IA Core			CPU IA
+VCGC	flt	4	confirmed	iGPU voltage	ts1,run2,run3,run4,therm,batt,idle,hands,hot+dumps	gpu+1.00 sys+0.97 dc_in+0.88 cpu+0.85	3.57617e-05..1.0321	Intel GPU			CPU Core %
+VCSC	flt	4	moves-named		ts1,run2,run3,run4,batt,idle,hands,hot+dumps		0.00479779..0.00497088	CPU VCCSA			CPU System Agent
+VD0R	flt	4	confirmed	DC in voltage	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	cpu-0.99 gpu-0.98 sys-0.97 cpu_temp-0.80	0..20.5413	DC In	DC In voltage. (SPS! force bit 4) (Volts)		DC In
+VP0R	flt	4	confirmed	internal bus voltage (12.8 V on AC, battery V on battery)	ts1,run2,run3,run4,batt,idle,hands,hot+dumps	bright-0.98 cpu-0.96 sys-0.87 gpu-0.86	10.9549..12.8026	PBus	PBus rail Voltage. (Volts)		12V rail
+VSCC	flt	4	flat-named				0..0	Southbridge VCC			
+WCPD	ui8	1	flat-unknown				0..0				
+WCPW	ui8	1	flat-unknown				0..0				
+WKEN	ui8	1	flat-unknown				0..0				
+WKTP	ui8	1	flat-named				0..0			Wake Power Type	
+WOr0	si8	1	moves-unknown		hot+dumps	cpu_temp+0.86	-1..2				
+WOw0	si8	1	flat-unknown				-1..-1				
+WPo0	si8	1	moves-unknown		hot+dumps	gpu+0.84 sys+0.81	-1..0				
+ZPEN	hex_	1	unrecorded-unknown								
+hSci	ui8	0	unrecorded-unknown								
+hSdn	flt	4	flat-unknown				0..0				
+hSia	ui16	0	unrecorded-unknown								
+hSii	ui8	0	unrecorded-unknown								
+hSij	ui8	0	unrecorded-unknown								
+hSta	hex_	3	unrecorded-unknown								
+hSup	flt	4	flat-unknown				0..0				
+mSTC	flt	4	flat-unknown				0..0				
+mSTD	flt	4	flat-unknown				0..0				
+mSTK	flt	4	flat-unknown				0..0				
+tt11	flt	4	flat-unknown				0..0				
+tt12	flt	4	flat-unknown				0..0				
+tt13	flt	4	flat-unknown				0..0				
+tt14	flt	4	flat-unknown				0..0				
+tt15	flt	4	flat-unknown				0..0				
+tt16	flt	4	flat-unknown				0..0				
+tt17	flt	4	flat-unknown				0..0				
+tt18	flt	4	flat-unknown				0..0				
+tt1j	flt	4	flat-unknown				0..0				
+ttcm	ui16	2	flat-unknown				0..0				
+ttcn	ui8	1	flat-unknown				0..0				
+zBDC	flag	1	unrecorded-unknown								
+zDBG	ui8	1	flat-unknown				3..3				
+zDBI	flag	0	unrecorded-unknown								
+zDSF	flag	1	unrecorded-unknown								
+zKLG	hex_	5	unrecorded-unknown								
+zKLI	hex_	2	unrecorded-unknown								
+zLDG	hex_	5	unrecorded-unknown								
+zLDI	hex_	0	unrecorded-unknown								
+zMOJ	flag	1	unrecorded-unknown								
+zRS0	ui8	1	flat-unknown				0..0				
+zSEN	flag	1	unrecorded-unknown								

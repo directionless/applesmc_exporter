@@ -19,3 +19,12 @@ blanked with `scripts/redact-dump`; nothing else is changed.
   that changed. On battery from 89%, a brightness and disk sweep, plugged
   in at 86%, not charging (Optimized Battery Charging) until "Charge to
   Full Now", then charging. `.events` has the unix time of each step.
+- `mbp13_2-hands-2026-12-11.tsv` and `.events`: the 13,2 at 0.5 Hz, the
+  161 of 616 numeric keys that changed: a USB 3 stick in D1, D2, D3; audio;
+  screen brightness; keyboard backlight; camera; a heat pack on the palm
+  rests, trackpad and underside; the lid closed until it slept. Times are
+  from the user's messages, a few seconds late, except the USB times (from
+  the kernel log) and the lid times (from MSLD and the gap while asleep).
+- `mbp13_2-hot-2026-12-11.tsv` and `.events`: the same keys at 0.5 Hz
+  through 4 minutes of full CPU and GPU load and the cooldown: the fans,
+  the thermal limits.

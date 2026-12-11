@@ -1,0 +1,37 @@
+1796999784 start; charger D4 bottom right; USB device already in D1 top left
+1796999789 usb in D1
+1796999838 usb out
+1796999844 usb in D2
+1796999893 usb out
+1796999905 usb in D3
+1796999965 usb out
+1797000039 audio quiet baseline
+1797000059 audio playing
+1797000101 audio stopped
+1797000126 audio end
+1797000232 screen brightness off (by message; LDSB shows the moment)
+1797000251 screen brightness low
+1797000269 screen brightness high
+1797000309 screen brightness end
+1797000398 keyboard backlight off
+1797000444 keyboard backlight middle
+1797000479 keyboard backlight full
+1797000514 keyboard backlight end
+1797000559 camera on
+1797000613 camera off
+1797000643 camera end
+1797000722 heat left palm rest
+1797000801 heat off 1
+1797000905 heat right palm rest
+1797000965 heat off 2
+1797001052 heat trackpad
+1797001125 heat off 3
+1797001224 bottom left rear
+1797001358 bottom centre
+1797001476 bottom off
+1797001519 bottom right rear
+1797001616 bottom off 2
+1797001720 lid closed (MSLD 1)
+1797001742 asleep (no samples until wake)
+1797001791 awake, lid open
+1797001842 stop

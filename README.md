@@ -226,7 +226,7 @@ Where the evidence comes from. The raw readings are in [`dumps/`](dumps/).
 | macbook1 | MacBookPro13,3 (15", 2016) | Proxmox, Linux | the exporter, `-dump`, charger moved between ports, `rapl-check` |
 | macbook2, macbook3 | MacBookPro14,3 (15", 2017) | Proxmox, Linux | the exporter, `-dump`, `rapl-check` |
 | macbook4 | MacBookPro11,5 (15", mid 2015) | Proxmox, Linux | `rapl-check` |
-| (a spare) | MacBookPro13,2 (13", 2016) | macOS 12.7.6 | `-dump`, keys against `powermetrics` and `ioreg` under CPU, GPU and charger changes, four adapters (45-140 W) in each port |
+| (a spare) | MacBookPro13,2 (13", 2016) | macOS 12.7.6 | `-dump`, keys against `powermetrics` and `ioreg` under CPU, GPU and charger changes, four adapters (45-140 W) in each port, discharge and charging, USB devices, a heat pack, sleep; every key classified in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md) |
 
 The same key can have a different type on another model (`PSTR` is `sp87`
 on the hosts and `sp78` on the 13,2), and names differ (the 13,2's DC in
@@ -235,7 +235,8 @@ is `PD0R`, not `PDTR`). The exporter checks each key's type when it reads.
 ## Other findings
 
 Known, but not exported, because something else already has them or
-they aren't understood well enough:
+they aren't understood well enough. For the 13,2, every key and what's
+known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
 
 - `PCPT` and `PCPC` are the RAPL package and core power
   (`/sys/class/powercap/intel-rapl:0`, `:0:0`), within 0.16 W on all four
