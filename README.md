@@ -9,9 +9,9 @@
 A Prometheus exporter for the power readings of Intel Macs running Linux:
 power in from the charger, its voltage and current, total system power,
 and the power into the CPU, read from the Apple SMC at scrape time. Also
-the charger's input limits and port, and whether the lid is closed and
-the display on, and whether the SMC is holding the CPU back for heat,
-for Macs run as headless servers.
+what the charger offers, its input limits and port, whether the lid is
+closed and the display on, and whether the SMC is holding the CPU back
+for heat, for Macs run as headless servers.
 
 **A stopgap.** Linux's `applesmc` driver exposes the SMC's temperatures,
 fans and fan speeds through hwmon, which node-exporter already collects,
@@ -102,7 +102,11 @@ At the port in use (`AC-W`), the charger offered 3000 mA (`D2IR`). A USB-C
 cable carries more than 3 A only if it's marked as a 5 A cable, and this
 one wasn't. On a 5 A cable the offer went to 4700 mA and the limit to
 79.5 W (4184 mA, the 14,3's own cap). Nothing else on the machine shows
-this; for a 14,3, `applesmc_ac_input_limit_watts < 79` catches it.
+this. Both are exported now: for a 14,3, `applesmc_ac_input_limit_watts
+< 79` says the limit is low, and `max by (instance)
+(applesmc_charger_offer_amps) <= 3` says why: the cable or the charger
+offers no more than 3 A. (With one charger attached, the port in use is
+the only one offering anything.)
 
 Under CPU load alone it made no difference: heat held macbook3 at
 57-58 W either way. A machine held by its charger instead (macbook1, at
@@ -132,6 +136,14 @@ from that table.
 | `MSLD` | `ui8` | the lid is closed (1) or open (0) | `applesmc_lid_closed{key="MSLD"}` |
 | `LDSD` | `ui8` | the built-in display's state (3 on, 0 off) | `applesmc_display_state{key="LDSD"}` |
 | `MSTc` | `ui8` | how hard the SMC is limiting the CPU for heat (0 not at all) | `applesmc_cpu_limit_level{key="MSTc"}` |
+| `D1VR` | `ui16` | the voltage the charger on a USB-C port offers (the SMC gives mV) | `applesmc_charger_offer_volts{key="D1VR",port="1"}` |
+| `D2VR` | `ui16` | the voltage the charger on a USB-C port offers (the SMC gives mV) | `applesmc_charger_offer_volts{key="D2VR",port="2"}` |
+| `D3VR` | `ui16` | the voltage the charger on a USB-C port offers (the SMC gives mV) | `applesmc_charger_offer_volts{key="D3VR",port="3"}` |
+| `D4VR` | `ui16` | the voltage the charger on a USB-C port offers (the SMC gives mV) | `applesmc_charger_offer_volts{key="D4VR",port="4"}` |
+| `D1IR` | `ui16` | the current the charger on a USB-C port offers (the SMC gives mA) | `applesmc_charger_offer_amps{key="D1IR",port="1"}` |
+| `D2IR` | `ui16` | the current the charger on a USB-C port offers (the SMC gives mA) | `applesmc_charger_offer_amps{key="D2IR",port="2"}` |
+| `D3IR` | `ui16` | the current the charger on a USB-C port offers (the SMC gives mA) | `applesmc_charger_offer_amps{key="D3IR",port="3"}` |
+| `D4IR` | `ui16` | the current the charger on a USB-C port offers (the SMC gives mA) | `applesmc_charger_offer_amps{key="D4IR",port="4"}` |
 
 ### `PDTR`: power in from the charger (DC in)
 
@@ -326,6 +338,44 @@ Not yet checked:
 - What each level does; the scale differs by model.
 - The 13,3 at its thermal limit: on a 3 A cable it never got there.
 - How the SMC limits the CPU: the RAPL power limits (PL1 100 W, PL2 125 W) didn't change.
+
+### `D1VR`, `D2VR`, `D3VR`, `D4VR`: the voltage the charger on a USB-C port offers (the SMC gives mV)
+
+Published:
+
+- acidanthera/VirtualSMC, Docs/SMCKeys.txt, for D2VR-D4VR (D1VR isn't listed): "AC port voltage (in mV)"
+
+Checked:
+
+- 2026-12-10, MacBookPro13,2 on macOS, four adapters, one and two at a time, in each port: each port reads its attached adapter's USB-PD offer, in use or not (20 V, with 2.25 A from the 45 W adapter, 3 A from the 61 W, 4.3 A from the 87 W, 4.7 A from the 140 W); 5 V 3 A for a moment after attaching; 0 with no adapter
+- 2026-12-11, MacBookPro13,2: a USB stick in three ports and a bus-powered USB-C display left every port's offer unchanged: a device the Mac powers doesn't set it
+- 2026-12-11, macbook1-3 (13,3, 14,3): 20 V 3 A at the port in use (AC-W), 0 at the other three; all 0 for the 5 minutes unplugged, back after
+- 2026-12-11, macbook3 (14,3): its 140 W adapter offered 3000 mA through one cable and 4700 mA through a 5 A cable: the offer is what the adapter and the cable together allow
+- 2026-12-11, macbook4 (11,5, MagSafe 2): no such keys, so no series there
+
+Not yet checked:
+
+- Two adapters at once on the hosts.
+- Which physical port each number is on the 15" models (on the 13,2: 1 top left, 2 bottom left, 3 top right, 4 bottom right).
+
+### `D1IR`, `D2IR`, `D3IR`, `D4IR`: the current the charger on a USB-C port offers (the SMC gives mA)
+
+Published:
+
+- acidanthera/VirtualSMC, Docs/SMCKeys.txt, for D2IR-D4IR (D1IR isn't listed): "AC port current (in mA)"
+
+Checked:
+
+- 2026-12-10, MacBookPro13,2 on macOS, four adapters, one and two at a time, in each port: each port reads its attached adapter's USB-PD offer, in use or not (20 V, with 2.25 A from the 45 W adapter, 3 A from the 61 W, 4.3 A from the 87 W, 4.7 A from the 140 W); 5 V 3 A for a moment after attaching; 0 with no adapter
+- 2026-12-11, MacBookPro13,2: a USB stick in three ports and a bus-powered USB-C display left every port's offer unchanged: a device the Mac powers doesn't set it
+- 2026-12-11, macbook1-3 (13,3, 14,3): 20 V 3 A at the port in use (AC-W), 0 at the other three; all 0 for the 5 minutes unplugged, back after
+- 2026-12-11, macbook3 (14,3): its 140 W adapter offered 3000 mA through one cable and 4700 mA through a 5 A cable: the offer is what the adapter and the cable together allow
+- 2026-12-11, macbook4 (11,5, MagSafe 2): no such keys, so no series there
+
+Not yet checked:
+
+- Two adapters at once on the hosts.
+- Which physical port each number is on the 15" models (on the 13,2: 1 top left, 2 bottom left, 3 top right, 4 bottom right).
 <!-- keys:end -->
 
 ## Reading the SMC
@@ -401,10 +451,9 @@ known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
   die. Temperatures and fans come through hwmon already; the fan labels
   "Left side" / "Right side" are from `F0ID` / `F1ID`.
 - USB-C (13,2): `D1`-`D4` are the ports (top left, bottom left, top right,
-  bottom right). `D?VR` / `D?IR` are each attached adapter's offered
-  voltage and current, not measurements; `AC-W` (exported) is the port
-  in use, the bigger adapter when two are attached. `D?in` / `D?is` are
-  the adapter's name and serial.
+  bottom right). `D?in` / `D?is` are the adapter's name and serial
+  (`D?in` decodes to text, such as "140W USB-C Power Adapter"). `D?VM` /
+  `D?VX` are the adapter's lowest and highest voltage.
 - Lid (13,2, macbook3, macbook4): `NOPB` reads 128 while the lid is
   closed and 0 open, like `MSLD`, but nothing names it. `LDSB` is the
   brightness macOS sets (0-255); on Linux it stays 0 with the screen on,

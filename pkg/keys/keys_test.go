@@ -77,6 +77,14 @@ func TestMetricNames(t *testing.T) {
 		`applesmc_lid_closed{key="MSLD"}`,
 		`applesmc_display_state{key="LDSD"}`,
 		`applesmc_cpu_limit_level{key="MSTc"}`,
+		`applesmc_charger_offer_volts{key="D1VR",port="1"}`,
+		`applesmc_charger_offer_volts{key="D2VR",port="2"}`,
+		`applesmc_charger_offer_volts{key="D3VR",port="3"}`,
+		`applesmc_charger_offer_volts{key="D4VR",port="4"}`,
+		`applesmc_charger_offer_amps{key="D1IR",port="1"}`,
+		`applesmc_charger_offer_amps{key="D2IR",port="2"}`,
+		`applesmc_charger_offer_amps{key="D3IR",port="3"}`,
+		`applesmc_charger_offer_amps{key="D4IR",port="4"}`,
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("series:\n%s\nwant:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
@@ -125,5 +133,22 @@ func TestMarkdownCoversEvidence(t *testing.T) {
 				t.Errorf("Markdown lacks source %+v", s)
 			}
 		}
+	}
+}
+
+func TestMarkdownMergesSharedEvidence(t *testing.T) {
+	ev := Key{Means: "same", Sources: []Source{{"s", "x"}}, Checks: []string{"c"}}
+	a, b, c := ev, ev, ev
+	a.Name, b.Name, c.Name = "D1VR", "D2VR", "OTHR"
+	c.Means = "different"
+	md := keySection([]Key{a, b, c})
+	if !strings.Contains(md, "\n### `D1VR`, `D2VR`: same\n") {
+		t.Errorf("keys with the same evidence aren't one section:\n%s", md)
+	}
+	if strings.Count(md, "\n### ") != 2 {
+		t.Errorf("want 2 sections, got %d:\n%s", strings.Count(md, "\n### "), md)
+	}
+	if strings.Count(md, "| `D") != 2 {
+		t.Errorf("the table should still list every key:\n%s", md)
 	}
 }

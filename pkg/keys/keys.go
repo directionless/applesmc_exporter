@@ -7,6 +7,7 @@ package keys
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 )
 
@@ -42,7 +43,7 @@ const (
 )
 
 // All is every key the exporter serves, in the order it serves them.
-var All = []Key{
+var All = append([]Key{
 	{
 		Name: "PDTR", Type: "flt", Means: "power in from the charger (DC in)",
 		Metric: "applesmc_power_watts", Help: powerHelp,
@@ -245,6 +246,46 @@ var All = []Key{
 			"How the SMC limits the CPU: the RAPL power limits (PL1 100 W, PL2 125 W) didn't change.",
 		},
 	},
+}, chargerOffers()...)
+
+// chargerOffers is D1VR-D4VR, then D1IR-D4IR: what the charger on each
+// USB-C port offers, one series per port, with the same evidence for all
+// four.
+func chargerOffers() []Key {
+	checks := []string{
+		"2026-12-10, MacBookPro13,2 on macOS, four adapters, one and two at a time, in each port: each port reads its attached adapter's USB-PD offer, in use or not (20 V, with 2.25 A from the 45 W adapter, 3 A from the 61 W, 4.3 A from the 87 W, 4.7 A from the 140 W); 5 V 3 A for a moment after attaching; 0 with no adapter",
+		"2026-12-11, MacBookPro13,2: a USB stick in three ports and a bus-powered USB-C display left every port's offer unchanged: a device the Mac powers doesn't set it",
+		"2026-12-11, macbook1-3 (13,3, 14,3): 20 V 3 A at the port in use (AC-W), 0 at the other three; all 0 for the 5 minutes unplugged, back after",
+		"2026-12-11, macbook3 (14,3): its 140 W adapter offered 3000 mA through one cable and 4700 mA through a 5 A cable: the offer is what the adapter and the cable together allow",
+		"2026-12-11, macbook4 (11,5, MagSafe 2): no such keys, so no series there",
+	}
+	unchecked := []string{
+		"Two adapters at once on the hosts.",
+		"Which physical port each number is on the 15\" models (on the 13,2: 1 top left, 2 bottom left, 3 top right, 4 bottom right).",
+	}
+	var ks []Key
+	for _, q := range []struct{ suffix, what, unit, smcUnit, says, metric string }{
+		{"VR", "voltage", "volts", "mV", "AC port voltage (in mV)", "applesmc_charger_offer_volts"},
+		{"IR", "current", "amps", "mA", "AC port current (in mA)", "applesmc_charger_offer_amps"},
+	} {
+		for port := 1; port <= 4; port++ {
+			name := fmt.Sprintf("D%d%s", port, q.suffix)
+			ks = append(ks, Key{
+				Name: name, Type: "ui16", Scale: 0.001,
+				Means:  fmt.Sprintf("the %s the charger on a USB-C port offers (the SMC gives %s)", q.what, q.smcUnit),
+				Metric: q.metric,
+				Help: fmt.Sprintf("The %s the charger on each USB-C port offers, as the Apple SMC reports it, in %s: "+
+					"its USB-PD offer through that cable, not a measurement; 0 with no charger. port is numbered as applesmc_ac_port.", q.what, q.unit),
+				Labels: []Label{{"key", name}, {"port", fmt.Sprint(port)}},
+				Sources: []Source{
+					{smcKeys + ", for D2" + q.suffix + "-D4" + q.suffix + " (D1" + q.suffix + " isn't listed)", q.says},
+				},
+				Checks:    checks,
+				Unchecked: unchecked,
+			})
+		}
+	}
+	return ks
 }
 
 // LabelNames returns k's label names, in order.
@@ -266,14 +307,25 @@ func Series(k Key) string {
 }
 
 // Markdown is the README's key section: a table, then each key's evidence.
-func Markdown() string {
+func Markdown() string { return keySection(All) }
+
+// keySection is Markdown for ks. Consecutive keys with the same meaning and
+// evidence (one per USB-C port, say) share one section.
+func keySection(ks []Key) string {
 	var b strings.Builder
 	b.WriteString("| Key | Type | Means | Series |\n|---|---|---|---|\n")
-	for _, k := range All {
+	for _, k := range ks {
 		fmt.Fprintf(&b, "| `%s` | `%s` | %s | `%s` |\n", k.Name, k.Type, k.Means, Series(k))
 	}
-	for _, k := range All {
-		fmt.Fprintf(&b, "\n### `%s`: %s\n\n", k.Name, k.Means)
+	for i := 0; i < len(ks); {
+		k := ks[i]
+		names := []string{"`" + k.Name + "`"}
+		j := i + 1
+		for ; j < len(ks) && sameEvidence(k, ks[j]); j++ {
+			names = append(names, "`"+ks[j].Name+"`")
+		}
+		i = j
+		fmt.Fprintf(&b, "\n### %s: %s\n\n", strings.Join(names, ", "), k.Means)
 		if len(k.Sources) == 0 {
 			b.WriteString("Published: nothing found; the checks below are the only evidence.\n")
 		} else {
@@ -294,4 +346,9 @@ func Markdown() string {
 		}
 	}
 	return b.String()
+}
+
+func sameEvidence(a, b Key) bool {
+	return a.Means == b.Means && slices.Equal(a.Sources, b.Sources) &&
+		slices.Equal(a.Checks, b.Checks) && slices.Equal(a.Unchecked, b.Unchecked)
 }
