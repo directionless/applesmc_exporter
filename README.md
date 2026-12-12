@@ -88,6 +88,28 @@ A key that can't be read, has an unexpected type, or decodes to NaN is
 left out of that scrape, never reported as 0: 0 is a real reading (DC in
 is 0 W on battery).
 
+### Example: a big charger on a small cable
+
+macbook3 had run on a 140 W charger for months, yet
+`applesmc_ac_input_limit_watts` read 55.2, the same as the hosts on 61 W
+chargers. The charger keys showed why (stop the exporter first, on Linux):
+
+```
+applesmc_exporter -sample 1s AC-W ACIC ACPW D1IR D2IR D3IR D4IR
+```
+
+At the port in use (`AC-W`), the charger offered 3000 mA (`D2IR`). A USB-C
+cable carries more than 3 A only if it's marked as a 5 A cable, and this
+one wasn't. On a 5 A cable the offer went to 4700 mA and the limit to
+79.5 W (4184 mA, the 14,3's own cap). Nothing else on the machine shows
+this; for a 14,3, `applesmc_ac_input_limit_watts < 79` catches it.
+
+Under CPU load alone it made no difference: heat held macbook3 at
+57-58 W either way. A machine held by its charger instead (macbook1, at
+97% of its limit, its die cooling) shows as
+`applesmc_power_watts{measure="dc_in"} / applesmc_ac_input_limit_watts`
+staying near 1.
+
 ## Keys, and why we believe them
 
 Every key is in [`pkg/keys/keys.go`](pkg/keys/keys.go) with the published
