@@ -35,6 +35,9 @@ complete, then only the rows that changed).
   load steps 0, 1, 2, 4, then all 8 CPUs for 5 minutes and 2 minutes'
   cooldown, with `MSTc`, `MSTi`, `ACIC`, `ACPW` and the kernel's throttle
   counts, frequency and RAPL limits. A Kubernetes node in service.
+- `rapl-macbook{1,4}-sustained-2026-12-11.tsv`: the same run on macbook1
+  (3 A, 55.2 W input limit) and macbook4 (85 W MagSafe). Named apart from
+  the morning's `rapl-macbook{1,4}-2026-12-11.tsv`, the earlier script.
 - `mbp13_2-battery-2026-12-11.tsv` and `.events`: the 13,2 on macOS at
   1 Hz, decoded values, a unix-ms column first; the 76 of 231 recorded keys
   that changed. On battery from 89%, a brightness and disk sweep, plugged

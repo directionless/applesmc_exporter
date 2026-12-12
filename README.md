@@ -233,10 +233,12 @@ Checked:
 - 2026-12-11, macbook1-3: 55176 mW (= 2904 mA × 19 V) on the charger, 0 for the 5 minutes unplugged, 55176 again on it (macbook1 read 13794 mW for a moment first, as on the 13,2)
 - 2026-12-11, macbook3: 79496 mW (= 4184 mA × 19 V) once its 140 W adapter was on a 5 A cable, up from 55176 on a 3 A one
 - 2026-12-11, macbook4 (11,5): 85000 mW on its 85 W adapter, 0 unplugged, 85000 again on it
+- 2026-12-11, macbook1 (13,3), 5 minutes with all CPUs busy: DC in held at 53-54 W (median 53.6, 97% of 55.2) while the die cooled from 97.4 to 93.5 °C with the fans below their maximum and MSTc at 0: held back by power, not heat, and the only limit near it is ACPW
 
 Not yet checked:
 
-- Whether the SMC holds DC in to it. Under full CPU load the hosts were held by heat first: macbook3 levelled off at 57-58 W with its limit at 55.2 W and at 79.5 W alike, at 100 °C with the fans at full speed (2026-12-11). CPU and GPU load together, or charging a flat battery under load, may reach it.
+- That ACPW is what held macbook1: the test is a 5 A cable, as on macbook3, and DC in rising past 55 W.
+- Why macbook3 drew 56.9 W against 55.2 W on its 3 A cable (2026-12-11, at 100 °C, held by heat): either the hold isn't exact or DC in and ACPW are measured differently.
 
 ### `AC-W`: the USB-C port the charger is in (-1 on battery)
 
@@ -294,11 +296,13 @@ Checked:
 - 2026-12-11, MacBookPro13,2 on macOS, CPU and GPU at full load: 0 for the first 56 s, then between 1 and 6 with the die at 93-95 °C, rising and falling, until the load stopped
 - 2026-12-11, macbook1-4: 0 in every dump (idle), and on macbook4 (11,5) once with the die at 97 °C
 - 2026-12-11, macbook3 (14,3), all 8 CPUs busy for 5 minutes: 0 through 40 s at 100.9 °C with the fans at full speed and Linux counting 100-300 thermal-throttle events a second; then 0 to 31 in 25 s, held at 31 until the load stopped, 0 by the first sample after. At 31 the CPU dropped to about 40 W for a second every few seconds, the die eased to 98 °C, and Linux's throttle counts all but stopped: the SMC had taken over
+- 2026-12-11, macbook4 (11,5), the same run: 0 until about 25 s after the die reached 100 °C with the fans at their maximum (6158 rpm), then 0 to 29 in about 20 s, held at 29 until the load stopped, 0 within 15 s after. At 29 the CPU fell to 800 MHz for stretches; Linux's throttle counts kept climbing throughout, about 400 a second
+- 2026-12-11, macbook1 (13,3), the same run: 0 throughout; it never reached its thermal limit (the die peaked at 97.4 °C and cooled to 93.5 °C with the fans below their maximum), held back by power instead (see ACPW)
 
 Not yet checked:
 
 - What each level does; the scale differs by model.
-- Sustained load on the 13,3 and the 11,5.
+- The 13,3 at its thermal limit: on a 3 A cable it never got there.
 - How the SMC limits the CPU: the RAPL power limits (PL1 100 W, PL2 125 W) didn't change.
 <!-- keys:end -->
 
@@ -387,10 +391,12 @@ known of it is in [docs/mbp13_2-keys.md](docs/mbp13_2-keys.md).
 - `MSTi` ("2nd GPU Plimit") went 0 → 1 on the 13,2 at its thermal limit,
   and 0 → 15 on macbook3 alongside `MSTc` under CPU load alone, with the
   discrete GPU idle: not understood, so not exported.
-- Under full CPU load the 15" hosts are held by heat, not the charger:
-  macbook3 levelled off at 57-58 W on a 55 W and a 79.5 W input limit
-  alike, the die at 100 °C and the fans at full speed
-  (`dumps/rapl-macbook3-140w-2026-12-11.tsv`).
+- Five minutes of full CPU load (`dumps/rapl-macbook*-140w-*`,
+  `*-sustained-*`): macbook3 (14,3) and macbook4 (11,5) were held by
+  heat, at 100 °C with the fans at full speed, at 57-58 W and 64-70 W,
+  well under their input limits (79.5 W, 85 W). macbook1 (13,3) was held
+  by power instead: 53.6 W, 97% of its 55.2 W input limit, with the die
+  cooling and the fans below their maximum.
 
 `scripts/unplug-check` (Linux, root) records the charger, battery and
 power keys next to power_supply while the charger is unplugged and
